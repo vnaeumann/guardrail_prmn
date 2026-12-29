@@ -2,8 +2,8 @@
 
 This file records the dgate benchmark protocol, environment, reproduction
 commands, current measured results and the Pramaan-style run. The canonical
-measured tables remain in [RESULTS.md](RESULTS.md) and were refreshed on
- after the hardening changes and the SLM unknown-label fallback
+measured tables remain in [RESULTS.md](RESULTS.md) and were refreshed
+after the hardening changes and the SLM unknown-label fallback
 using taxonomy v5.1.4. No sealed data was read. No model was retrained or
 quantized.
 

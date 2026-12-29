@@ -28,6 +28,6 @@ The set was authored against the v5.1 edge and pilot style and has been used
 for error analysis and fixes. Treat it as a development benchmark, not an
 untouched holdout or production distribution sample.
 
-Results were refreshed on  after the hardening pass and SLM
+Results were refreshed after the hardening pass and SLM
 unknown-label fallback using taxonomy v5.1.4. Current full default results are
 action 0.972, strict F1 0.953 and exact F1 0.959.

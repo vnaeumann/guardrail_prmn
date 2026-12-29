@@ -64,8 +64,8 @@ credentials must be explicit and missing configuration fails closed.
 
 ## Measured snapshot
 
-Results below are the current measured dgate values using taxonomy v5.1.4,
-refreshed on . Method and full tables are in
+Results below are the current measured dgate values using taxonomy v5.1.4.
+Method and full tables are in
 [RESULTS.md](RESULTS.md).
 
 | Measurement | Value |

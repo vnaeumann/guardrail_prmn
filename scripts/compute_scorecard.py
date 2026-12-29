@@ -99,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
             f"per-type recall for the five added PII types: {', '.join(rec)}; "
             f"{holdout.get('errors', 0)} rows failed closed with SLM errors "
             f"({', '.join(holdout.get('error_classes') or [])}) and returned no spans. "
-            "Refreshed 2026-12-27 after the hardening pass"
+            ""
         )
     trap_note = "hard_negative_overmask/_overblock: dev500 benign_traps allow rows"
     if dev:

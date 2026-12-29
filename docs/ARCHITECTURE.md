@@ -67,7 +67,7 @@ Five PII types added earlier remain canonical and maskable at runtime:
 `CREDIT_SCORE`. `INJECTION`, `CONFIDENTIAL` and `UNSAFE` are row-level
 classes and score as `OTHER` for spans.
 
-All result artifacts in `results/` were refreshed on  using
+All result artifacts in `results/` were refreshed using
 taxonomy v5.1.4. dev500 gold was built under the frozen v5.1.2 conventions.
 See [RESULTS.md](RESULTS.md). Measurements were produced in the DGX Spark
 workspace; see [BENCHMARK.md](BENCHMARK.md#environment). The names `v5.2`,

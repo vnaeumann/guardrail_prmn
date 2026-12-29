@@ -1,6 +1,6 @@
 # dgate results
 
-All internal benchmark numbers below were refreshed on  after
+All internal benchmark numbers below were refreshed after
 the hardening pass and the SLM unknown-label fallback using taxonomy v5.1.4.
 No sealed data was read. No model was retrained or quantized. dev500 was used
 for error analysis and is not a clean holdout. edge and holdout were not used

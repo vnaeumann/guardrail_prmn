@@ -869,7 +869,7 @@ def write_markdown(result: dict) -> None:
         "",
     ]
     lines += ["## Notes", "",
-              "- All stacks scored against the same 500 gold rows under taxonomy v5.1.4; gold was built under the frozen v5.1.2 conventions. Refreshed 2026-12-27 after hardening.",
+              "- All stacks scored against the same 500 gold rows under taxonomy v5.1.4; gold was built under the frozen v5.1.2 conventions.",
               "- dev500 is a synthetic developer benchmark that has been used for error analysis",
               "  and fixes; it is not an untouched holdout or a production distribution sample.",
               "- Span/action CIs in the JSON use 200 bootstrap resamples for stacks; per-slice rows are point estimates.",

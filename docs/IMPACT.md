@@ -3,7 +3,7 @@
 This file separates three kinds of statements:
 
 - **Measured:** values observed in the repository's result artifacts,
-  refreshed on  unless noted.
+  refreshed unless noted.
 - **Derived:** arithmetic computed only from measured dgate and OPF values.
 - **External:** AiNxt Pramaan submission lines. They are not dgate
   measurements and are not re-run in this repository.
