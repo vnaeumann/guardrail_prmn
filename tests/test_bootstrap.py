@@ -33,3 +33,17 @@ def test_bootstrap_rules_only_and_planned_downloads(tmp_path):
     assert calls[0]["allow_patterns"] == ["gliner/*", "mobert8/*", "slm-lora/*"]
     assert calls[1]["repo_id"] == mod.HF_BASE_REPO
     assert calls[1]["local_dir"] == str(tmp_path / "models/Qwen3.5-0.8B")
+
+    # Second run is idempotent when required files exist.
+    for rel in (
+        "gliner/model.onnx",
+        "mobert8/onnx/export.json",
+        "slm-lora/adapter_model.safetensors",
+        "Qwen3.5-0.8B/config.json",
+    ):
+        target = tmp_path / "models" / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(b"ok")
+    calls.clear()
+    assert mod.download_models(tmp_path, snapshot_download=fake_snapshot) == []
+    assert calls == []

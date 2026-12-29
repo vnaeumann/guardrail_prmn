@@ -29,23 +29,34 @@ def download_models(root: Path = ROOT, snapshot_download=None) -> list[str]:
     models_dir.mkdir(parents=True, exist_ok=True)
     downloaded: list[str] = []
 
-    # GLiNER + Mobert8 + optional LoRA copy live in the dgate HF model repo.
-    snapshot_download(
-        repo_id=HF_MODEL_REPO,
-        repo_type="model",
-        local_dir=str(models_dir),
-        allow_patterns=["gliner/*", "mobert8/*", "slm-lora/*"],
-    )
-    downloaded.append(HF_MODEL_REPO)
+    # GLiNER + Mobert8 + LoRA adapter live in the dgate HF model repo.
+    # Skip folders whose required files already exist so setup is idempotent
+    # and does not write through pre-existing local symlinks.
+    patterns: list[str] = []
+    if not (models_dir / "gliner/model.onnx").exists():
+        patterns.append("gliner/*")
+    if not (models_dir / "mobert8/onnx/export.json").exists():
+        patterns.append("mobert8/*")
+    if not (models_dir / "slm-lora/adapter_model.safetensors").exists():
+        patterns.append("slm-lora/*")
+    if patterns:
+        snapshot_download(
+            repo_id=HF_MODEL_REPO,
+            repo_type="model",
+            local_dir=str(models_dir),
+            allow_patterns=patterns,
+        )
+        downloaded.append(HF_MODEL_REPO)
 
     # Base Qwen model is public on Hugging Face and kept separate from the adapter.
     base_dir = models_dir / "Qwen3.5-0.8B"
-    snapshot_download(
-        repo_id=HF_BASE_REPO,
-        repo_type="model",
-        local_dir=str(base_dir),
-    )
-    downloaded.append(HF_BASE_REPO)
+    if not (base_dir / "config.json").exists():
+        snapshot_download(
+            repo_id=HF_BASE_REPO,
+            repo_type="model",
+            local_dir=str(base_dir),
+        )
+        downloaded.append(HF_BASE_REPO)
     return downloaded
 
 
