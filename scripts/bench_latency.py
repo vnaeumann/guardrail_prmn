@@ -34,14 +34,14 @@ from serve.slm_adapter import V51SlmGuard  # noqa: E402
 from serve.mobert8_adapter import Mobert8Scorer  # noqa: E402
 
 GLINER_ONNX = Path(
-    os.environ.get("DGATE_GLINER_ONNX") or ROOT / "runs/m2/edge-epoch2/onnx/model.onnx"
+    os.environ.get("DGATE_GLINER_ONNX") or ROOT / "models/gliner/model.onnx"
 )
 SLM_BASE = os.environ.get("DGATE_SLM_BASE") or str(ROOT / "models/Qwen3.5-0.8B")
 SLM_ADAPTER = Path(
     os.environ.get("DGATE_SLM_ADAPTER") or ROOT / "models/slm-lora"
 )
 MOBERT8_RUN = Path(
-    os.environ.get("DGATE_MOBERT8_RUN") or ROOT / "runs/m1/control-2026-12-13"
+    os.environ.get("DGATE_MOBERT8_RUN") or ROOT / "models/mobert8"
 )
 
 

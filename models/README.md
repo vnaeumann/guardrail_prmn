@@ -1,71 +1,70 @@
 # Models
 
-Models are split into what is small enough to ship in this repository and what
-must be supplied by the deployment.
+Runtime artifacts are hosted at
+[`vnaemann/guardrail_prmn`](https://huggingface.co/vnaemann/guardrail_prmn) on
+Hugging Face. Run `./setup.sh` (or `make setup`) to create `.venv`, install
+dependencies and download everything into the gitignored `models/` paths.
 
-## Included
-
-| Path | What | Size |
-|---|---|---:|
-| `models/slm-lora/` | LoRA adapter for the Qwen3.5-0.8B guardrail SLM | ~42 MB |
-
-The adapter is the fine-tuned LoRA delta; it does not contain the base model
-weights. Training/validation data is in `open-data/slm/` under CC-BY-4.0.
-
-## Install separately
-
-| Artifact | Expected default path | Size | Why not in git |
+| Artifact | Path used by dgate | Size | Source |
 |---|---|---:|---|
-| Qwen3.5-0.8B base model | `models/Qwen3.5-0.8B/` | ~1.7 GB | Large pretrained weights with separate licence |
-| GLiNER ONNX | `runs/m2/edge-epoch2/onnx/model.onnx` | ~1.1 GB | Large binary artifact |
-| Mobert8 runtime | `runs/m1/control-/` | ~1.3 GB | Large encoder/head checkpoint |
+| GLiNER ONNX | `models/gliner/model.onnx` | ~1.5 GB export | HF `vnaemann/guardrail_prmn/gliner/` |
+| Mobert8 runtime | `models/mobert8/` | ~1.9 GB | HF `vnaemann/guardrail_prmn/mobert8/` |
+| SLM LoRA adapter | `models/slm-lora/` | ~42 MB | Included in this repo and HF `slm-lora/` |
+| Qwen3.5-0.8B base | `models/Qwen3.5-0.8B/` | ~1.7 GB | HF `Qwen/Qwen3.5-0.8B` |
 
-Get the base Qwen3.5-0.8B model from your approved model source (for example
-your Hugging Face cache, internal model registry, or a local copy) and place it
-at `models/Qwen3.5-0.8B/`, or point `DGATE_SLM_BASE` at it. The LoRA adapter is
-already at `models/slm-lora/`; set `DGATE_SLM_ADAPTER=models/slm-lora` (default).
+The base Qwen3.5-0.8B model is downloaded separately from the public Hugging
+Face repository and is not redistributed inside this repo.
 
-For the larger detector artifacts, use any deployment mechanism your
-organisation already has: object storage, a release asset, Hugging Face, or
-Git LFS. Then point `DGATE_GLINER_ONNX` and `DGATE_MOBERT8_RUN` at the copied
-paths.
+## Included in git
+
+- `models/slm-lora/` — PEFT LoRA adapter (configuration, weights, chat
+  template; tokenizer comes from the base model).
+- `open-data/slm/` — synthetic SLM training/validation windows under
+  CC-BY-4.0, with manifest and verifier.
+
+## Manual model download
+
+```bash
+hf download vnaemann/guardrail_prmn --local-dir models \
+  --include "gliner/*" "mobert8/*" "slm-lora/*"
+hf download Qwen/Qwen3.5-0.8B --local-dir models/Qwen3.5-0.8B
+make check-models
+```
+
+Or use the bootstrap script:
+
+```bash
+.venv/bin/python scripts/bootstrap.py
+```
 
 ## Three ways to run
 
 1. **Rules-only (no model weights):**
    ```bash
-   pip install -e ".[dev]"
+   .venv/bin/pip install -e ".[dev]"
    .venv/bin/python ./dgate --no-gliner --no-slm --no-mobert8 \
      --text "email a@b.co" --json
    ```
    The gateway is also rules-only when no `DGATE_*` model paths are set.
 
-2. **Rules + SLM (base Qwen3.5-0.8B + included LoRA):**
+2. **Rules + SLM:**
    ```bash
-   pip install -e ".[dev,slm]"
+   .venv/bin/pip install -e ".[dev,slm]"
    export DGATE_SLM_BASE=models/Qwen3.5-0.8B
    export DGATE_SLM_ADAPTER=models/slm-lora
    .venv/bin/python ./dgate --no-gliner --no-mobert8 \
      --text "email a@b.co" --json
    ```
 
-3. **Full stack (also GLiNER and Mobert8):**
+3. **Full stack:**
    ```bash
-   pip install -e ".[dev,models,slm]"
+   .venv/bin/pip install -e ".[dev,models,slm]"
+   export DGATE_GLINER_ONNX=models/gliner/model.onnx
+   export DGATE_MOBERT8_RUN=models/mobert8
    export DGATE_SLM_BASE=models/Qwen3.5-0.8B
    export DGATE_SLM_ADAPTER=models/slm-lora
-   export DGATE_GLINER_ONNX=runs/m2/edge-epoch2/onnx/model.onnx
-   export DGATE_MOBERT8_RUN=runs/m1/control-
    .venv/bin/python ./dgate --text "email a@b.co" --json
    ```
 
-Check which artifacts are present:
-
-```bash
-make check-models
-# or
-.venv/bin/python scripts/check_models.py
-```
-
 Missing artifacts fail closed at runtime; dgate never silently substitutes a
-different model or tokenizer.
+different model or tokenizer. Check setup with `make check-models`.

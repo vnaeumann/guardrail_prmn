@@ -27,7 +27,7 @@ and model window caches, and value-free JSONL audit records. The CLI and scan
 service use the same scanning core. The current measured dgate snapshot on
 dev500 is action accuracy 0.972, strict F1 0.953, exact F1 0.959, PII slice
 168/170 masked, secret slice 110/110 blocked and secret full-value leak 0/136.
-The test suite passes 368 tests including 46 gateway tests.
+The test suite passes 369 tests including 46 gateway tests.
 
 ## Problem solved
 
@@ -305,7 +305,7 @@ Full tables, methods and provenance are in [RESULTS.md](RESULTS.md),
 
 ## Tests/CI
 
-- 368 tests passed; 46 gateway tests.
+- 369 tests passed; 46 gateway tests.
 - Thirteen tokenizer-gated corpus tests skip when the local Qwen tokenizer is
   absent.
 - CI workflow `.github/workflows/ci.yml` runs on Ubuntu with Python 3.12:

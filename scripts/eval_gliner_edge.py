@@ -2,7 +2,7 @@
 """Score the GLiNER ONNX model on a stratified edge sample.
 
     .venv/bin/python scripts/eval_gliner_edge.py \
-        --model runs/m2/edge-epoch2/onnx/model.onnx \
+        --model models/gliner/model.onnx \
         --edge data/dev500/dev500.jsonl \
         --out results/gliner-edge.jsonl --per-slice 100
 """

@@ -5,14 +5,21 @@ gateway. The same `serve.app.scan` pipeline backs all three.
 
 ## Install
 
-From the repository root:
+From the repository root, one command creates the virtual environment, installs the package and downloads the Hugging Face models:
+
+```bash
+./setup.sh
+```
+
+For rules-only setup without downloading models:
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"             # tests + rules-only gateway
-.venv/bin/pip install -e ".[dev,models,slm]"   # optional full detector stack
-make test                                    # 368 tests; tokenizer tests skip if tokenizer absent
+.venv/bin/pip install -e ".[dev]"
+make test
 ```
+
+`./setup.sh` is equivalent to `make setup`; it downloads GLiNER, Mobert8, the LoRA adapter and Qwen3.5-0.8B into `models/`.
 
 Runtime dependencies are `pyyaml`, `numpy` and `cryptography`. Model extras are
 `models` (`onnxruntime`, `transformers`, `gliner`) and `slm` (`torch`, `peft`,
@@ -20,17 +27,17 @@ Runtime dependencies are `pyyaml`, `numpy` and `cryptography`. Model extras are
 
 ## Configure model paths
 
-Run CLI and gateway commands from the repository root. Local model artifacts are not
-committed. On the Spark, `runs` links to `archive/v5.1/runs`; on another
-machine copy artifacts under `runs/` or set explicit paths:
+`./setup.sh` downloads the runtime models into `models/` automatically. The
+defaults used by the CLI and gateway are:
 
 ```bash
-# from repository root
-export DGATE_GLINER_ONNX=runs/m2/edge-epoch2/onnx/model.onnx
-export DGATE_SLM_BASE=models/Qwen3.5-0.8B   # installed separately
+export DGATE_GLINER_ONNX=models/gliner/model.onnx
+export DGATE_SLM_BASE=models/Qwen3.5-0.8B
 export DGATE_SLM_ADAPTER=models/slm-lora
-export DGATE_MOBERT8_RUN=runs/m1/<mobert8-run>
+export DGATE_MOBERT8_RUN=models/mobert8
 ```
+
+Override any path in the environment or `.env` when models live elsewhere.
 
 `DGATE_MOBERT8_MODE` accepts `headtail` (default), `headtail-mid` or `window`.
 Mobert8 is hint-only unless `--mobert8-block` or `DGATE_MOBERT8_BLOCK=1` is

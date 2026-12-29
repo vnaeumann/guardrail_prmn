@@ -46,14 +46,14 @@ SEED = 20261227
 TARGET_KB = (2, 4, 8, 16, 32, 64, 96, 128)
 PER_SIZE = 20
 GLINER_ONNX = Path(
-    os.environ.get("DGATE_GLINER_ONNX") or ROOT / "runs/m2/edge-epoch2/onnx/model.onnx"
+    os.environ.get("DGATE_GLINER_ONNX") or ROOT / "models/gliner/model.onnx"
 )
 SLM_BASE = os.environ.get("DGATE_SLM_BASE") or str(ROOT / "models/Qwen3.5-0.8B")
 SLM_ADAPTER = Path(
     os.environ.get("DGATE_SLM_ADAPTER") or ROOT / "models/slm-lora"
 )
 MOBERT8_RUN = Path(
-    os.environ.get("DGATE_MOBERT8_RUN") or ROOT / "runs/m1/control-2026-12-13"
+    os.environ.get("DGATE_MOBERT8_RUN") or ROOT / "models/mobert8"
 )
 OPF_CHECKPOINT = os.environ.get("DGATE_OPF_CHECKPOINT") or "/tmp/opencode/opf-model/original"
 

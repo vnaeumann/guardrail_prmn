@@ -47,25 +47,19 @@ Model loads are lazy and per process. On the Spark, GLiNER takes about 4.4 s,
 Mobert8 about 4 s and SLM about 10 to 12 s. Later calls reuse them. `--json`
 adds `skipped_detectors` and `slm_skipped`.
 
-Local artifacts are not committed. The CLI reads the same path overrides as
-the gateway: `DGATE_GLINER_ONNX`, `DGATE_SLM_BASE`, `DGATE_SLM_ADAPTER` and
-`DGATE_MOBERT8_RUN`. Defaults are repo-relative except the base model:
+`./setup.sh` downloads the runtime artifacts into `models/` from Hugging Face
+(`vnaemann/guardrail_prmn`) and `Qwen/Qwen3.5-0.8B`. The CLI and gateway read
+the same path overrides: `DGATE_GLINER_ONNX`, `DGATE_SLM_BASE`,
+`DGATE_SLM_ADAPTER` and `DGATE_MOBERT8_RUN`. Defaults are:
 
-- `runs/m2/edge-epoch2/onnx/model.onnx`
-- `models/slm-lora` (local gitignored artifact, not tracked in git; local zip archives were deleted)
-- `runs/m1/<mobert8-run>`
-- base model `DGATE_SLM_BASE` (install Qwen3.5-0.8B separately; Spark path `models/Qwen3.5-0.8B`)
+- `models/gliner/model.onnx`
+- `models/slm-lora` (LoRA adapter, also included in this repository)
+- `models/mobert8`
+- `models/Qwen3.5-0.8B` (base model; installed separately from Hugging Face)
 
 Synthetic SLM training and validation windows are in
-[`open-data/slm/`](../open-data/slm/) under CC-BY-4.0.
-
-On the Spark, create the gitignored symlink. On another machine, copy the
-artifacts under `runs/` or set the environment overrides:
-
-```bash
-# from repository root
-ln -sfn ../archive/v5.1/runs runs        # Spark only
-```
+[`open-data/slm/`](../open-data/slm/) under CC-BY-4.0. Run `make check-models`
+to verify which artifacts are present.
 
 ## Actions
 
@@ -129,9 +123,7 @@ Entries, TTL and overlap are configurable. Valid bearer requests get stats on
 ## Quickstart
 
 ```bash
-# from repository root
-ln -sfn ../archive/v5.1/runs runs        # Spark only
-
+# from repository root (run ./setup.sh first to download models)
 .venv/bin/python ./dgate --text "email a@b.co and Aadhaar 491417776311" --json
 .venv/bin/python ./dgate --file prompt.txt --json
 .venv/bin/python ./dgate --no-gliner --no-slm --no-mobert8 --text "hello" --json

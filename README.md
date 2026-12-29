@@ -5,96 +5,113 @@ detects PII, secrets and prompt injection, masks PII with stable vault-backed
 tags, blocks secrets and injection, and sits in front of an OpenAI-compatible
 model.
 
-The default stack combines deterministic rules, optional GLiNER spans, an
-optional Mobert8 hint gate, a gated Qwen3.5-0.8B LoRA SLM, an approved-context
-cache and an OpenAI-compatible privacy gateway. PII is masked; secrets and hard
-block classes are blocked. Detector, policy, cache, vault, audit or egress
-errors fail closed to `block`.
+The default stack combines deterministic rules, GLiNER spans, an optional
+Mobert8 hint gate, a gated Qwen3.5-0.8B LoRA SLM, an approved-context cache and
+an OpenAI-compatible privacy gateway. PII is masked; secrets and hard block
+classes are blocked. Detector, policy, cache, vault, audit or egress errors fail
+closed to `block`.
 
-## Repository layout
+## Quick start
 
-This is a standard flat Python project: installable package, CLI, tests,
-scripts, docs, open data and runtime artifacts live at the repository root.
-
-| Path | What is here |
-|---|---|
-| `dgate` | Executable CLI entry point (`./dgate --text ...`) |
-| `serve/` | Core scan pipeline, fusion, cascade, caches, gateway, vault, render, signing, cost routing, org lists, audit, HTTP service |
-| `rules/` | Deterministic detectors (India IDs, PAN/Aadhaar/card/UPI/email, secrets, injection, confidential terms, normalization) |
-| `policy/` | Canonical type table, cost matrix, hard-rule policy, model labels/configs and policy tests |
-| `eval/` | Taxonomy, span/action scoring, scorecard and evaluation tests |
-| `slm/`, `model/` | SLM runtime/quote mapping and model chunking helpers |
-| `datagen/` | Synthetic data generators, negative controls, SLM window builder and their tests |
-| `scripts/` | Benchmark runners, dev500/large160/Pramaan-style fixtures, model checker |
-| `tests/` | Top-level CLI, benchmark, dataset and script tests |
-| `docs/` | Architecture, gateway, CLI, benchmark, impact, compliance, governance, accountability, usability, security and submission docs; diagrams and example config |
-| `data/dev500/` | Synthetic dev500 benchmark rows and manifest |
-| `results/` | Compact measured JSON artifacts (no raw prompts or values) |
-| `open-data/slm/` | Open synthetic SLM training/validation windows, manifest, verifier and CC-BY-4.0 licence |
-| `models/` | Included SLM LoRA adapter (`models/slm-lora/`) and model setup notes; large models are installed separately |
-| `runs/` | Local-only gitignored runtime artifacts for GLiNER/Mobert8 |
-| `archive/` | Local-only gitignored historical versions; never pushed |
-| `.github/workflows/` | Optional CI workflow (local example) |
-
-Local environment/config files (`.env`, `truth.txt`, generated data, raw
-prediction streams, caches and virtual environments) are gitignored.
-
-## Install
-
-From the repository root:
+Two commands from a fresh clone:
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"             # tests + rules-only runtime
-.venv/bin/pip install -e ".[dev,models,slm]"   # optional full model stack
-make test
+git clone https://github.com/vnaeumann/guardrail_prmn.git
+cd guardrail_prmn
+./setup.sh
 ```
 
-`make test` runs the test suite without a GPU. Tokenizer-gated corpus tests
-skip when the Qwen tokenizer is not present; the remaining tests run.
+`setup.sh` creates `.venv`, installs the project with model extras, downloads
+GLiNER, Mobert8, the LoRA adapter and the Qwen3.5-0.8B base model from Hugging
+Face into `models/`, and checks that every artifact is present. Models total
+about 5 GB and download into gitignored paths.
 
-## Run without any model weights
+Run the full-stack CLI:
 
-Rules-only mode needs no external model files:
+```bash
+.venv/bin/python ./dgate --text "email a@b.co" --json
+```
+
+No-model smoke test:
 
 ```bash
 .venv/bin/python ./dgate --no-gliner --no-slm --no-mobert8 \
   --text "email a@b.co" --json
 ```
 
-The gateway is also rules-only when no model path variables are set:
+Run the gateway:
 
 ```bash
 cp .env.example .env       # set upstream URL/model/key, auth token, vault key
 .venv/bin/python -m serve.gateway --env-file .env --host 127.0.0.1 --port 8080
 ```
 
-## Models: what ships and how to run the full stack
+## Models
 
-The repository includes the small **LoRA adapter** at `models/slm-lora/`
-(~42 MB). It does **not** include the base Qwen3.5-0.8B weights (~1.7 GB) or the
-large detector artifacts; see [`models/README.md`](models/README.md).
+Models are hosted at
+[`vnaemann/guardrail_prmn`](https://huggingface.co/vnaemann/guardrail_prmn) on
+Hugging Face.
 
-| Mode | Required artifacts | Setup |
+| Artifact | Path after setup | Source |
 |---|---|---|
-| Rules-only | none | `pip install -e ".[dev]"`; use `--no-gliner --no-slm --no-mobert8` or no gateway model env |
-| Rules + SLM | Qwen3.5-0.8B base + included LoRA | Install base at `models/Qwen3.5-0.8B/` (or set `DGATE_SLM_BASE`); set `DGATE_SLM_ADAPTER=models/slm-lora`; `pip install -e ".[dev,slm]"` |
-| Full stack | above + GLiNER ONNX + Mobert8 | Place large artifacts under `runs/` or set `DGATE_GLINER_ONNX` / `DGATE_MOBERT8_RUN` to external object storage, release assets, Hugging Face or Git LFS; `pip install -e ".[dev,models,slm]"` |
+| GLiNER ONNX | `models/gliner/model.onnx` | `vnaemann/guardrail_prmn` (`gliner/`) |
+| Mobert8 runtime | `models/mobert8/` | `vnaemann/guardrail_prmn` (`mobert8/`) |
+| SLM LoRA adapter | `models/slm-lora/` | included in this repo and HF (`slm-lora/`) |
+| Qwen3.5-0.8B base | `models/Qwen3.5-0.8B/` | `Qwen/Qwen3.5-0.8B` on Hugging Face |
 
-The base Qwen3.5-0.8B model must be obtained from your approved model source
-and pointed to by `DGATE_SLM_BASE`. The larger detector artifacts are kept out
-of git because of size; `models/README.md` gives the exact paths and
-alternatives. Missing artifacts fail closed; no model or tokenizer is silently
-substituted. Run `make check-models` to see which artifacts are present.
+`setup.sh` downloads the matching HF files into those paths. On a machine
+where the base model is already installed elsewhere, set `DGATE_SLM_BASE` to
+its path instead. Missing artifacts fail closed; no model or tokenizer is
+silently substituted. To refresh or retry only the downloads:
 
 ```bash
-# full-stack CLI example
-export DGATE_SLM_BASE=models/Qwen3.5-0.8B
-export DGATE_SLM_ADAPTER=models/slm-lora
-export DGATE_GLINER_ONNX=runs/m2/edge-epoch2/onnx/model.onnx
-export DGATE_MOBERT8_RUN=runs/m1/<mobert8-run>
-.venv/bin/python ./dgate --text "email a@b.co" --json
+.venv/bin/python scripts/bootstrap.py
+make check-models
 ```
+
+For rules-only use, run `./setup.sh` with no downloads needed: `pip install -e ".[dev]"`
+and pass `--no-gliner --no-slm --no-mobert8` (or leave gateway model env
+unset). `models/README.md` describes the layout, sizes and alternatives.
+
+Large artifacts are not stored in normal git. The HF repo holds them with
+LFS-friendly downloads; the GitHub repo includes the small LoRA adapter and
+synthetic training data under `open-data/slm/` (CC-BY-4.0).
+
+## Repository layout
+
+| Path | What is here |
+|---|---|
+| `dgate` | Executable CLI entry point |
+| `setup.sh`, `scripts/bootstrap.py` | One-command environment and model setup |
+| `serve/` | Scan pipeline, fusion, cascade, caches, gateway, vault, render, signing, cost routing, org lists, audit, HTTP service |
+| `rules/` | Deterministic detectors (India IDs, PAN/Aadhaar/card/UPI/email, secrets, injection, confidential terms, normalization) |
+| `policy/` | Canonical type table, cost matrix, hard-rule policy, model configs and policy tests |
+| `eval/` | Taxonomy, span/action scoring, scorecard and evaluation tests |
+| `slm/`, `model/` | SLM runtime/quote mapping and model chunking helpers |
+| `datagen/` | Synthetic data generators, negative controls, SLM window builder and tests |
+| `scripts/` | Benchmarks, dev500/large160/Pramaan-style fixtures, bootstrap and model checker |
+| `tests/` | Top-level CLI, benchmark, dataset, setup and script tests |
+| `docs/` | Architecture, gateway, CLI, benchmark, impact, compliance, governance, accountability, usability, security and submission docs; diagrams and example config |
+| `data/dev500/` | Synthetic dev500 benchmark rows and manifest |
+| `results/` | Compact measured JSON artifacts |
+| `open-data/slm/` | Open synthetic SLM training/validation windows, manifest, verifier and CC-BY-4.0 licence |
+| `models/` | Downloaded/runtime models; `models/slm-lora/` is tracked, large weights are gitignored |
+| `archive/` | Local-only historical versions; never pushed |
+
+`.env`, local model weights, `runs/`, `audit/`, generated data, raw prediction
+streams, caches and virtual environments are gitignored.
+
+## Install manually
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev,models,slm]"   # use ".[dev]" for rules-only
+make test
+```
+
+`make setup` is equivalent to `./setup.sh`. `make test` runs the test suite
+without a GPU; tokenizer-gated corpus tests skip when the Qwen tokenizer is
+absent.
 
 ## Gateway
 
@@ -117,7 +134,7 @@ Optional gateway flags: `--confirm-local` requires
 originating principal; `--audit-log PATH` overrides audit output. See
 [`docs/GATEWAY.md`](docs/GATEWAY.md).
 
-## Tests and fixtures
+## Tests and benchmarks
 
 ```bash
 make test
@@ -127,15 +144,9 @@ make check-models
   --out results/pramaan-style-bench.json
 ```
 
-Measurements are recorded on the DGX Spark environment in
+Measurements were recorded on the DGX Spark environment in
 [`docs/BENCHMARK.md`](docs/BENCHMARK.md) and [`docs/RESULTS.md`](docs/RESULTS.md).
 All fixture values are synthetic; no sealed data is read.
-
-## Open data
-
-Synthetic SLM training/validation windows are in
-[`open-data/slm/`](open-data/slm/) under CC-BY-4.0 with a manifest, README and
-verification script (`python3 open-data/slm/verify.py`).
 
 ## Docs
 

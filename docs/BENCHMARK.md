@@ -87,10 +87,9 @@ and holdout summaries requires those local archive files and the existing
 
 ## Reproduction commands
 
-Run from the repository root unless noted. The full model stack needs the
-gitignored local artifacts symlinked or explicit paths through
-`DGATE_GLINER_ONNX`, `DGATE_SLM_BASE`, `DGATE_SLM_ADAPTER` and
-`DGATE_MOBERT8_RUN`.
+Run from the repository root unless noted. The full model stack downloads artifacts into `models/` with `./setup.sh` or
+reads explicit paths through `DGATE_GLINER_ONNX`, `DGATE_SLM_BASE`,
+`DGATE_SLM_ADAPTER` and `DGATE_MOBERT8_RUN`.
 
 ### Tests
 
@@ -286,7 +285,7 @@ Environment: NVIDIA DGX Spark, aarch64, 20 logical CPUs (Cortex-X925/A725),
 
 | Item | Measured value |
 |---|---:|
-| Full test suite | 368 tests passed |
+| Full test suite | 369 tests passed |
 | Gateway/parity test files | 46 tests (`test_pramaan_layer.py` 24, `test_gateway_hardening.py` 14, `test_gateway_parity.py` 8) |
 | Tokenizer-gated corpus tests skipped without local Qwen tokenizer | 13 |
 | Runtime package dependencies | 3 (`pyyaml`, `numpy`, `cryptography`) |

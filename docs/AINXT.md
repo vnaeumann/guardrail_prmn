@@ -35,18 +35,17 @@ cp .env.example .env
 Optional full detector stack:
 
 ```dotenv
-DGATE_GLINER_ONNX=runs/m2/edge-epoch2/onnx/model.onnx
+DGATE_GLINER_ONNX=models/gliner/model.onnx
 DGATE_SLM_BASE=models/Qwen3.5-0.8B
 DGATE_SLM_ADAPTER=models/slm-lora
-DGATE_MOBERT8_RUN=runs/m1/<mobert8-run>
+DGATE_MOBERT8_RUN=models/mobert8
 DGATE_MOBERT8_MODE=headtail
 DGATE_MOBERT8_BLOCK=false
 ```
 
-Install Qwen3.5-0.8B separately. The LoRA adapter is a local gitignored
-artifact and is not tracked in git; local zip archives were deleted. On the
-Spark the base model path is `models/Qwen3.5-0.8B`. Synthetic SLM
-training and validation windows are in
+`./setup.sh` downloads the runtime models from Hugging Face into `models/`.
+The LoRA adapter is included in the repository at `models/slm-lora/` and on
+Hugging Face. Synthetic SLM training and validation windows are in
 [`open-data/slm/`](../open-data/slm/) under CC-BY-4.0. Run the gateway from
 the repository root (or use absolute paths). Without model paths the gateway runs the
 rules-only scanner. Context caching is on by default

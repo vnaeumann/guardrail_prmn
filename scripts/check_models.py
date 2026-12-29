@@ -27,7 +27,7 @@ def model_locations(env: Mapping[str, str] | None = None) -> list[tuple[str, Pat
             "GLiNER ONNX",
             Path(
                 values.get("DGATE_GLINER_ONNX")
-                or ROOT / "runs/m2/edge-epoch2/onnx/model.onnx"
+                or ROOT / "models/gliner/model.onnx"
             ),
             (),
         ),
@@ -35,7 +35,7 @@ def model_locations(env: Mapping[str, str] | None = None) -> list[tuple[str, Pat
             "Mobert8 run",
             Path(
                 values.get("DGATE_MOBERT8_RUN")
-                or ROOT / "runs/m1/control-2026-12-13"
+                or ROOT / "models/mobert8"
             ),
             ("onnx/export.json", "best/model.pt"),
         ),

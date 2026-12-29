@@ -162,7 +162,7 @@ scope of the release.
 
 ## Verification and measurement environment
 
-Tests: 368 tests passed; 46 gateway tests cover vault, restore, org matching,
+Tests: 369 tests passed; 46 gateway tests cover vault, restore, org matching,
 config validation, lanes, egress, audit, HTTP hardening, streaming, tool
 passthrough, prefix caching and concurrency. Thirteen tokenizer-gated corpus
 tests skip when the local Qwen tokenizer is absent.

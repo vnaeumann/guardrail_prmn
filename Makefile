@@ -1,6 +1,9 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: test check-models
+.PHONY: setup test check-models
+
+setup:
+	./setup.sh
 
 test:
 	$(PYTHON) -m pytest -q

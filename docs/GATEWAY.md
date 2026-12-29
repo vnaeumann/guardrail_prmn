@@ -422,7 +422,7 @@ codenames/customers/internal hosts, runtime `update_org_lists`, optional
 confirmation events, display-gate origin/prose/tool-argument restore, PIN
 detector and postal-code exclusion, vault origin sets and request signing.
 
-The full suite's recorded baseline is 368 tests (13 tokenizer-gated corpus
+The full suite's recorded baseline is 369 tests (13 tokenizer-gated corpus
 tests skip without the local Qwen tokenizer).
 
 ## Current scope
@@ -437,5 +437,6 @@ model name in the client request. It replaces the model with the configured
 provider model.
 
 The standalone `./dgate` CLI does not have `--confirm-local`; confirmation is
-a gateway option. Qwen3.5-0.8B base model is installed separately; the LoRA
-adapter is a local gitignored artifact, not tracked in git.
+a gateway option. `./setup.sh` downloads GLiNER, Mobert8, the base Qwen3.5-0.8B
+model and the adapter into `models/`; the LoRA adapter is also included in the
+repository at `models/slm-lora/`.

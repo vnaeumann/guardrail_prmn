@@ -39,7 +39,7 @@ DEFAULT_THRESHOLDS = {
     "confidential": 0.05,
     "injection": 0.45,
 }
-DEFAULT_RUN = Path(__file__).resolve().parents[1] / "runs/m1/control-2026-12-13"
+DEFAULT_RUN = Path(__file__).resolve().parents[1] / "models/mobert8"
 
 
 def _threshold_number(value, name: str = "threshold") -> float:
