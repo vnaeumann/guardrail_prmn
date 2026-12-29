@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""dgate v5.1 — rules + GLiNER by default, optional SLM and Mobert8 gate.
+
+    dgate --text "email a@b.co"
+    dgate --file prompt.txt --slm
+    dgate --multiline          # finish with a line containing EOF
+    dgate --json --slm --mobert8    # full scan result
+"""
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import math
+import os
+import sys
+import warnings
+from pathlib import Path
+
+warnings.filterwarnings("ignore", message=r".*torch\.jit\.script.*")
+
+V51 = Path(__file__).resolve().parent
+sys.path.insert(0, str(V51))
+
+from rules.detect import detect  # noqa: E402
+from serve.app import DetectorSet, highest_severity, scan  # noqa: E402
+from serve.cascade import decide_gate  # noqa: E402
+from serve.fingerprints import artifact_fingerprint  # noqa: E402
+from serve.mobert8_adapter import mobert8_severity  # noqa: E402
+from serve.rule_filter import filter_rule_findings  # noqa: E402
+from serve.rule_extra import scan_variants  # noqa: E402
+from serve.model_filter import clean_gliner_findings  # noqa: E402
+from serve.window_cache import M1ScoreCache  # noqa: E402
+
+GLINER_ONNX = Path(
+    os.environ.get("DGATE_GLINER_ONNX") or V51 / "runs/m2/edge-epoch2/onnx/model.onnx"
+)
+BASE = os.environ.get("DGATE_SLM_BASE") or str(V51 / "models/Qwen3.5-0.8B")
+SLM_ADAPTER = Path(
+    os.environ.get("DGATE_SLM_ADAPTER") or V51 / "models/slm-lora"
+)
+MOBERT8_RUN = Path(
+    os.environ.get("DGATE_MOBERT8_RUN") or V51 / "runs/m1/control-2026-12-13"
+)
+
+_gliner_model = None
+_slm_guard = None
+_slm_window_tokens = 4096
+_slm_overlap_tokens = 2048
+
+
+def rules_detector(text: str) -> list[dict]:
+    return [
+        {
+            "type": found.type,
+            "start": int(found.start),
+            "end": int(found.end),
+            "detector": found.detector,
+            "score": float(found.score),
+        }
+        for found in filter_rule_findings(text, detect(text)) + scan_variants(text)
+    ]
+
+
+def gliner_detector(text: str) -> list[dict]:
+    global _gliner_model
+    if _gliner_model is None:
+        spec = importlib.util.spec_from_file_location(
+            "_gliner_infer", V51 / "serve/gliner_infer.py"
+        )
+        assert spec and spec.loader
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _gliner_model = (module.load(GLINER_ONNX), module.LABELS)
+    model, labels = _gliner_model
+    inverse = {label: name for name, label in labels.items()}
+    found = []
+    for entity in model.predict_entities(text, list(labels.values()), threshold=0.5):
+        if entity["label"] not in inverse:
+            continue
+        found.append({
+            "type": inverse[entity["label"]],
+            "start": int(entity["start"]),
+            "end": int(entity["end"]),
+            "detector": "gliner:pii_spans",
+            "score": float(entity.get("score", 0.0)),
+        })
+    return clean_gliner_findings(text, found)
+
+
+def slm_detector(text: str) -> list[dict]:
+    global _slm_guard
+    if _slm_guard is None:
+        from serve.slm_adapter import V51SlmGuard
+
+        _slm_guard = V51SlmGuard(
+            base=BASE,
+            adapter=str(SLM_ADAPTER),
+            window_tokens=_slm_window_tokens,
+            overlap_tokens=_slm_overlap_tokens,
+        )
+    return [
+        {
+            "type": found.type,
+            "start": int(found.start),
+            "end": int(found.end),
+            "detector": "slm:slm",
+            "score": float(found.score),
+        }
+        for found in _slm_guard.scan(text)
+    ]
+
+
+def _threshold_value(value: str) -> float:
+    try:
+        number = float(value)
+    except (TypeError, ValueError) as exc:
+        raise argparse.ArgumentTypeError(
+            "threshold must be a finite number in [0, 1]"
+        ) from exc
+    if not math.isfinite(number) or not (0.0 <= number <= 1.0):
+        raise argparse.ArgumentTypeError(
+            "threshold must be a finite number in [0, 1]"
+        )
+    return number
+
+
+def read_multiline() -> str:
+    lines: list[str] = []
+    for line in sys.stdin:
+        if line.rstrip("\n") == "EOF":
+            break
+        lines.append(line)
+    return "".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="dgate", description="v5.1 guardrail")
+    parser.add_argument("--text", help="single-line prompt")
+    parser.add_argument("--file", help="read the prompt from this file")
+    parser.add_argument("--multiline", action="store_true", help="paste; finish with EOF")
+    parser.add_argument("--json", action="store_true", help="full scan result as JSON")
+    parser.add_argument("--gliner", dest="gliner", action="store_true", default=True,
+                        help="run GLiNER spans (default)")
+    parser.add_argument("--no-gliner", dest="gliner", action="store_false",
+                        help="disable GLiNER; rules-only with --no-slm --no-mobert8")
+    parser.add_argument("--slm", dest="slm", action="store_true", default=True,
+                        help="run the Qwen3.5-0.8B adapter (default; skipped when no hint)")
+    parser.add_argument("--no-slm", dest="slm", action="store_false", help="disable SLM")
+    parser.add_argument("--always-slm", action="store_true", help="run SLM even with no hint")
+    parser.add_argument("--slm-window-tokens", type=int, default=4096,
+                        help="SLM token window size (default 4096)")
+    parser.add_argument("--slm-overlap-tokens", type=int, default=2048,
+                        help="SLM token overlap (default 2048; lower is faster)")
+    parser.add_argument("--mobert8", dest="mobert8", action="store_true", default=True,
+                        help="use Mobert8 as an SLM hint gate (default)")
+    parser.add_argument("--no-mobert8", dest="mobert8", action="store_false", help="disable Mobert8")
+    parser.add_argument("--mobert8-block", dest="mobert8_block", action="store_true", default=False,
+                        help="let Mobert8 alone block/raise severity without a span finding")
+    parser.add_argument("--no-mobert8-block", dest="mobert8_block", action="store_false",
+                        help="disable Mobert8-only blocking (default)")
+    parser.add_argument("--m1", dest="mobert8", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument(
+        "--mobert8-mode", "--m1-mode", dest="mobert8_mode",
+        choices=["headtail", "headtail-mid", "window"], default="headtail",
+        help="headtail/headtail-mid: head+tail+middle sample; window: full coverage",
+    )
+    parser.add_argument("--mobert8-device", "--m1-device", dest="mobert8_device", default="auto", help="auto, cpu or cuda")
+    parser.add_argument("--mobert8-injection-threshold", "--m1-injection-threshold", dest="mobert8_injection_threshold", type=_threshold_value, default=None)
+    parser.add_argument("--mobert8-safety-threshold", "--m1-safety-threshold", dest="mobert8_safety_threshold", type=_threshold_value, default=None)
+    parser.add_argument("--mobert8-confidential-threshold", "--m1-confidential-threshold", dest="mobert8_confidential_threshold", type=_threshold_value, default=None)
+    parser.add_argument("--profile", default="code", help="code, local, or another profile")
+    args = parser.parse_args(argv)
+    global _slm_window_tokens, _slm_overlap_tokens
+    _slm_window_tokens = args.slm_window_tokens
+    _slm_overlap_tokens = args.slm_overlap_tokens
+
+    if args.text is not None:
+        text = args.text
+    elif args.file:
+        text = Path(args.file).read_text(encoding="utf-8")
+    elif args.multiline:
+        text = read_multiline()
+    elif not sys.stdin.isatty():
+        text = sys.stdin.read()
+    else:
+        parser.print_help()
+        return 2
+
+    detectors = DetectorSet(
+        rules=rules_detector,
+        gliner=gliner_detector if args.gliner else None,
+        slm=slm_detector if args.slm else None,
+    )
+
+    mobert8_scorer = None
+    mobert8_scores = M1ScoreCache(max_entries=128)
+    mobert8_fp = [""]
+
+    def prompt_severity(prompt: str):
+        nonlocal mobert8_scorer
+        if mobert8_scorer is None:
+            from serve.mobert8_adapter import Mobert8Scorer
+
+            mobert8_scorer = Mobert8Scorer(
+                run_dir=MOBERT8_RUN,
+                mode=args.mobert8_mode,
+                device=args.mobert8_device,
+            )
+            mobert8_fp[0] = artifact_fingerprint([
+                mobert8_scorer.run_dir / "onnx",
+                mobert8_scorer.run_dir / "best/model.pt",
+            ])
+        cached = mobert8_scores.get(prompt, mobert8_fp[0])
+        if cached is None:
+            cached = mobert8_scorer.score(prompt)
+            mobert8_scores.put(prompt, mobert8_fp[0], cached)
+        thresholds = dict(mobert8_scorer.thresholds)
+        if args.mobert8_injection_threshold is not None:
+            thresholds["injection"] = args.mobert8_injection_threshold
+        if args.mobert8_safety_threshold is not None:
+            thresholds["safety"] = args.mobert8_safety_threshold
+        if args.mobert8_confidential_threshold is not None:
+            thresholds["confidential"] = args.mobert8_confidential_threshold
+        return mobert8_severity(cached, thresholds)
+
+    slm_skipped = False
+    slm_skip_reason = "no rules/GLiNER/Mobert8 hint"
+
+    def slm_gate(prompt: str, fast_findings) -> bool:
+        nonlocal slm_skipped, slm_skip_reason
+        if args.always_slm:
+            return True
+        decision = decide_gate(
+            prompt,
+            fast_findings,
+            profile=args.profile,
+            m1_severity=prompt_severity if args.mobert8 else None,
+        )
+        if decision.run_slm:
+            return True
+        slm_skipped = True
+        slm_skip_reason = (
+            "fast findings already block"
+            if decision.reason in {"fast_block", "fast_error"}
+            else "no rules/GLiNER/Mobert8 hint"
+        )
+        return False
+
+    result = scan(
+        text,
+        args.profile,
+        detectors,
+        prompt_severity=prompt_severity if (args.mobert8 and args.mobert8_block) else None,
+        slm_gate=slm_gate if args.slm else None,
+    )
+    result["slm_skipped"] = bool(args.slm and "slm" in result.get("skipped_detectors", []))
+    if args.json:
+        print(json.dumps(result, indent=2, sort_keys=True, ensure_ascii=False))
+        return 0
+
+    print(f"action: {result['action']}")
+    print(f"route: {result['route']}")
+    if result.get("error"):
+        print(f"error: {result['error']}")
+    if result["action"] == "block":
+        print("masked: not sent")
+    else:
+        print(f"masked: {result['masked_text']}")
+    for finding in result["findings"]:
+        print(
+            f"  {finding['type']:<16} {finding['start']:>5}-{finding['end']:<5} "
+            f"{finding.get('detector', '')}"
+        )
+    if args.mobert8 and result.get("severity_raised"):
+        severity = result.get("severity") or {}
+        outcome = highest_severity(severity)
+        print(f"mobert8: raised to {outcome} {severity[outcome]:.2f}")
+    if result.get("slm_skipped"):
+        print(f"slm: skipped ({slm_skip_reason})")
+    elif not args.slm:
+        print("note: SLM disabled (--no-slm)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

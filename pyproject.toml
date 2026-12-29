@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dgate"
+version = "0.1.0"
+description = "Local guardrail + privacy gateway: rules, GLiNER, Mobert8 hint, gated SLM, stable-tag vault and OpenAI-compatible egress"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "pyyaml>=6",
+  "numpy>=1.26",
+  "cryptography>=42",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+models = ["onnxruntime>=1.20", "transformers>=4.48", "gliner>=0.2.30"]
+slm = ["torch>=2.4", "transformers>=4.48", "peft>=0.14", "accelerate>=1"]
+
+[project.scripts]
+dgate-gateway = "serve.gateway:main"
+
+[tool.setuptools]
+packages = [
+  "serve", "rules", "policy", "model", "slm", "eval",
+  "datagen", "datagen.core", "datagen.negatives", "datagen.pilot",
+  "datagen.values", "datagen.corpus", "datagen.corpus.m1_diverse",
+  "datagen.corpus.m2_edge", "datagen.corpus.slm",
+]
+
+[tool.setuptools.package-data]
+policy = ["*.yaml"]
+eval = ["*.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests", "serve/tests", "eval/tests", "policy/tests", "datagen"]
+norecursedirs = ["archive", "models", "runs", "open-data", "data", "docs", "results", ".venv*"]
+addopts = "-q"

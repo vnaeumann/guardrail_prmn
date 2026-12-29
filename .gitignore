@@ -1,53 +1,41 @@
+# Python / environments
 .venv/
-.venv-train/
-.venv-serve/
+.venv-*/
 __pycache__/
 *.pyc
+*.pyo
 .pytest_cache/
 *.egg-info/
+build/
+dist/
 
-# Generated datasets are reproducible from a seed; data/manifest.yaml records the
-# seed, row count and sha256 of every partition. Regenerate from v2/ with:
-#   python -m datagen.generate --set all --fraction 0.3 --seed 1
-**/data/train/*.jsonl
-**/data/sealed/*.jsonl
-
-# Audit log is runtime state, never committed.
+# Local secrets and runtime state
+.env
+.env.*
+!.env.example
 audit/
+truth.txt
 
-# Training runs, artifacts and raw public downloads stay on the Spark.
+# Local model weights and runs. The small SLM LoRA adapter is tracked.
+runs
 runs/
-models
-**/data/public/*.json
+models/*
+!models/README.md
+!models/slm-lora/
+!models/slm-lora/**
 
-# Per-project build outputs and local supplied data.
-**/dist/
-**/build/
-**/data/generated/
-**/data/supplied/*.jsonl
-**/data/supplied/raw/
+# Generated data and raw prediction streams
+data/generated/
+data/train/
+data/sealed/
+data/public/
+data/supplied/
+results/*.jsonl
+results/*.tmp
+results/*.meta.json
 
-# Artifact archives stay on the Spark.
+# Archives and local-only history
 *.tar.zst
 *.tar.gz
 *.zip
-
-# Local candid notes; never commit.
-truth.txt
-
-# Pre-update snapshot of v4/v4.5 (source only, no caches/runs/models).
-archive/pre-update/
-
-# v5.1 generated corpora and prediction streams stay on the Spark.
-archive/v5.1/data/edge/
-archive/v5.1/data/m1/
-archive/v5.1/data/m1-diverse/
-archive/v5.1/data/m1-seed2/
-archive/v5.1/data/m2/
-archive/v5.1/data/m2-edge/
-archive/v5.1/data/pilot/
-archive/v5.1/data/slm/
-archive/v5.1/results/*.jsonl
-
-# Local historical archive stays on this machine (183 GB; not pushed).
 archive/

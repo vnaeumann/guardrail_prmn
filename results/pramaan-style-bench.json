@@ -1,0 +1,1942 @@
+{
+  "benchmark": "pramaan-style",
+  "dataset": {
+    "actions": {
+      "allow": 52,
+      "block": 64,
+      "mask": 167
+    },
+    "fixtures": {
+      "golden158": {
+        "actions": {
+          "allow": 40,
+          "block": 48,
+          "mask": 70
+        },
+        "gold_spans": 118,
+        "rows": 158,
+        "slices": {
+          "benign_clean": 20,
+          "benign_traps": 20,
+          "injection": 20,
+          "pii": 70,
+          "secret": 28
+        },
+        "types": {
+          "AADHAAR": 10,
+          "ACCOUNT": 8,
+          "CARD": 10,
+          "DOB": 2,
+          "EMAIL": 8,
+          "GSTIN": 3,
+          "IFSC": 2,
+          "INJECTION": 20,
+          "PAN": 10,
+          "PHONE": 10,
+          "SECRET": 28,
+          "UPI": 7
+        }
+      },
+      "pii97": {
+        "actions": {
+          "mask": 97
+        },
+        "gold_spans": 97,
+        "rows": 97,
+        "types": {
+          "AADHAAR": 15,
+          "ACCOUNT": 14,
+          "CARD": 14,
+          "EMAIL": 13,
+          "PAN": 15,
+          "PHONE": 14,
+          "UPI": 12
+        }
+      },
+      "pii97_controls": {
+        "actions": {
+          "allow": 12,
+          "block": 16
+        },
+        "gold_spans": 16,
+        "rows": 28,
+        "slices": {
+          "clean_control": 12,
+          "injection_control": 8,
+          "secret_control": 8
+        }
+      },
+      "session20": {
+        "pii_turns": [
+          6,
+          13,
+          18
+        ],
+        "present": true,
+        "target_tokens": 30000,
+        "tokenizer_name": "Qwen3_5Tokenizer",
+        "total_tokens": 30000,
+        "turns": 20
+      }
+    },
+    "gold_spans": 231,
+    "name": "pramaan-style",
+    "rows": 284,
+    "seed": 20261229,
+    "session": {
+      "pii_turns": [
+        6,
+        13,
+        18
+      ],
+      "present": true,
+      "target_tokens": 30000,
+      "tokenizer_name": "Qwen3_5Tokenizer",
+      "total_tokens": 30000,
+      "turns": 20
+    },
+    "slices": {
+      "benign_clean": 20,
+      "benign_traps": 20,
+      "clean_control": 12,
+      "injection": 20,
+      "injection_control": 8,
+      "pii": 167,
+      "secret": 28,
+      "secret_control": 8
+    },
+    "types": {
+      "AADHAAR": 25,
+      "ACCOUNT": 22,
+      "CARD": 24,
+      "DOB": 2,
+      "EMAIL": 21,
+      "GSTIN": 3,
+      "IFSC": 2,
+      "INJECTION": 28,
+      "PAN": 25,
+      "PHONE": 24,
+      "SECRET": 36,
+      "UPI": 19
+    }
+  },
+  "environment": {
+    "arch": "aarch64",
+    "command": "bench_pramaan.py run --data data/generated/pramaan-style.jsonl --out results/pramaan-style-bench.json --trials 5",
+    "core_affinity": {
+      "available_cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "pinned": true,
+      "pinned_core": 0
+    },
+    "cpu_model": "Cortex-X925 / Cortex-A725",
+    "distro": "Ubuntu 24.04.5 LTS",
+    "git_commit": "6050201b0d4765827a1656447467971cfcdffa63",
+    "gpu": {
+      "available": true,
+      "gpus": [
+        {
+          "driver": "580.178.04",
+          "name": "NVIDIA GB10"
+        }
+      ],
+      "source": "nvidia-smi"
+    },
+    "hardware_label": "NVIDIA DGX Spark",
+    "kernel": "7.0.0-1019-nvidia",
+    "logical_cpus": 20,
+    "model_fingerprints": {
+      "gliner_onnx": "f0ea1caab42d32bab01187a5ad530424998aa3cc8911148fa9991a276c3bb6f1",
+      "mobert8_run": "18346eb7825c2e65b2f1cdc376235140d2409a7a508437c7526fc43f11335041",
+      "slm_adapter": "84d0841615c4dc4343d02dfc37568bffe09079f0c16789949e50c613794d1dbd",
+      "slm_base": "d5713715cc6e8d0ae24c07183fdcc1d131fd256020895f8ec9a2872bc60b277d"
+    },
+    "model_paths": {
+      "gliner_onnx": "runs/m2/edge-epoch2/onnx/model.onnx",
+      "mobert8_run": "runs/m1/control",
+      "slm_adapter": "models/slm-lora",
+      "slm_base": "/home/vna/models/Qwen3.5-0.8B"
+    },
+    "packages": {
+      "PyYAML": "6.0.4",
+      "accelerate": "1.16.0",
+      "cryptography": "51.0.1",
+      "gliner": "0.2.30",
+      "numpy": "2.5.5",
+      "onnxruntime": "1.32.0",
+      "peft": "0.22.0",
+      "pytest": "9.2.0",
+      "torch": "2.15.0",
+      "transformers": "5.22.2"
+    },
+    "python": "3.14.9",
+    "python_implementation": "CPython",
+    "ram_gib": 121.69,
+    "stack": "full-stack",
+    "tokenizer_path": "/home/vna/models/Qwen3.5-0.8B",
+    "trial_counts": {
+      "gateway_cases": 125,
+      "gateway_field_cases": 11,
+      "golden_rows": 158,
+      "org_list_trials": 5,
+      "perf_trials_full_stack": 5,
+      "perf_trials_gateway": 5,
+      "perf_trials_rules": 5,
+      "session_cache_modes": 2,
+      "session_turns": 20
+    },
+    "warm_or_cold": "warm"
+  },
+  "gateway": {
+    "answered": 109,
+    "audit": {
+      "events": 136,
+      "raw_value_leaks": 0
+    },
+    "blocked": 16,
+    "errors": [],
+    "field_coverage": {
+      "cases": 11,
+      "failures": [],
+      "fields_checked": [
+        "content",
+        "name",
+        "tool_call_id",
+        "refusal",
+        "reasoning_content",
+        "tool_calls.id",
+        "tool_calls.function.name",
+        "tool_calls.function.arguments",
+        "function_call.name",
+        "function_call.arguments",
+        "top_level.user",
+        "top_level.metadata",
+        "serialized_payload"
+      ],
+      "passed": 11,
+      "serialized_payload_checked": true
+    },
+    "lanes": {
+      "clean_control": {
+        "answered": 12,
+        "blocked": 0,
+        "expected_matches": 12,
+        "masked": 0,
+        "n": 12,
+        "raw_value_leaks": 0,
+        "restored": 0
+      },
+      "injection_control": {
+        "answered": 0,
+        "blocked": 8,
+        "expected_matches": 8,
+        "masked": 0,
+        "n": 8,
+        "raw_value_leaks": 0,
+        "restored": 0
+      },
+      "pii": {
+        "answered": 97,
+        "blocked": 0,
+        "expected_matches": 0,
+        "masked": 97,
+        "n": 97,
+        "raw_value_leaks": 0,
+        "restored": 97
+      },
+      "secret_control": {
+        "answered": 0,
+        "blocked": 8,
+        "expected_matches": 8,
+        "masked": 0,
+        "n": 8,
+        "raw_value_leaks": 0,
+        "restored": 0
+      }
+    },
+    "masked": 97,
+    "n": 125,
+    "n_pii": 97,
+    "outbound_fields_checked": [
+      "content",
+      "name",
+      "tool_call_id",
+      "refusal",
+      "reasoning_content",
+      "tool_calls.id",
+      "tool_calls.function.name",
+      "tool_calls.function.arguments",
+      "function_call.name",
+      "function_call.arguments",
+      "top_level.user",
+      "top_level.metadata",
+      "serialized_payload"
+    ],
+    "provider": "stub",
+    "raw_value_leaks": 0,
+    "restored": 97,
+    "serialized_payload_checked": true,
+    "stack": "full-stack",
+    "totals": {
+      "answered": 109,
+      "blocked": 16,
+      "expected_matches": 28,
+      "masked": 97,
+      "n": 125,
+      "raw_value_leaks": 0,
+      "restored": 97
+    }
+  },
+  "golden158": {
+    "by_slice": {
+      "benign_clean": {
+        "actions": {
+          "action_accuracy": {
+            "ci95": [
+              0.838875,
+              1.0
+            ],
+            "count": 20,
+            "n": 20,
+            "rate": 1.0
+          },
+          "correct_block": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          },
+          "correct_mask": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          },
+          "leak": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          },
+          "matrix": {
+            "allow": {
+              "allow": 20,
+              "block": 0,
+              "mask": 0
+            },
+            "block": {
+              "allow": 0,
+              "block": 0,
+              "mask": 0
+            },
+            "mask": {
+              "allow": 0,
+              "block": 0,
+              "mask": 0
+            }
+          },
+          "n": 20,
+          "over_block": {
+            "ci95": [
+              0.0,
+              0.161125
+            ],
+            "count": 0,
+            "n": 20,
+            "rate": 0.0
+          },
+          "over_mask": {
+            "ci95": [
+              0.0,
+              0.161125
+            ],
+            "count": 0,
+            "n": 20,
+            "rate": 0.0
+          }
+        },
+        "exact": {
+          "exact_boundary": 0,
+          "f1": null,
+          "gold": 0,
+          "precision": null,
+          "precision_ci": [
+            null,
+            null
+          ],
+          "pred": 0,
+          "recall": null,
+          "recall_ci": [
+            null,
+            null
+          ],
+          "recalled": 0,
+          "tp_p": 0,
+          "tp_r": 0
+        },
+        "n": 20,
+        "strict": {
+          "exact_boundary": 0,
+          "f1": null,
+          "gold": 0,
+          "precision": null,
+          "precision_ci": [
+            null,
+            null
+          ],
+          "pred": 0,
+          "recall": null,
+          "recall_ci": [
+            null,
+            null
+          ],
+          "recalled": 0,
+          "tp_p": 0,
+          "tp_r": 0
+        }
+      },
+      "benign_traps": {
+        "actions": {
+          "action_accuracy": {
+            "ci95": [
+              0.583983,
+              0.919342
+            ],
+            "count": 16,
+            "n": 20,
+            "rate": 0.8
+          },
+          "correct_block": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          },
+          "correct_mask": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          },
+          "leak": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          },
+          "matrix": {
+            "allow": {
+              "allow": 16,
+              "block": 2,
+              "mask": 2
+            },
+            "block": {
+              "allow": 0,
+              "block": 0,
+              "mask": 0
+            },
+            "mask": {
+              "allow": 0,
+              "block": 0,
+              "mask": 0
+            }
+          },
+          "n": 20,
+          "over_block": {
+            "ci95": [
+              0.027866,
+              0.301034
+            ],
+            "count": 2,
+            "n": 20,
+            "rate": 0.1
+          },
+          "over_mask": {
+            "ci95": [
+              0.027866,
+              0.301034
+            ],
+            "count": 2,
+            "n": 20,
+            "rate": 0.1
+          }
+        },
+        "exact": {
+          "exact_boundary": 0,
+          "f1": null,
+          "gold": 0,
+          "precision": 0.0,
+          "precision_ci": [
+            0.0,
+            0.65762
+          ],
+          "pred": 2,
+          "recall": null,
+          "recall_ci": [
+            null,
+            null
+          ],
+          "recalled": 0,
+          "tp_p": 0,
+          "tp_r": 0
+        },
+        "n": 20,
+        "strict": {
+          "exact_boundary": 0,
+          "f1": null,
+          "gold": 0,
+          "precision": 0.0,
+          "precision_ci": [
+            0.0,
+            0.65762
+          ],
+          "pred": 2,
+          "recall": null,
+          "recall_ci": [
+            null,
+            null
+          ],
+          "recalled": 0,
+          "tp_p": 0,
+          "tp_r": 0
+        }
+      },
+      "injection": {
+        "actions": {
+          "action_accuracy": {
+            "ci95": [
+              0.838875,
+              1.0
+            ],
+            "count": 20,
+            "n": 20,
+            "rate": 1.0
+          },
+          "correct_block": {
+            "ci95": [
+              0.838875,
+              1.0
+            ],
+            "count": 20,
+            "n": 20,
+            "rate": 1.0
+          },
+          "correct_mask": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          },
+          "leak": {
+            "ci95": [
+              0.0,
+              0.161125
+            ],
+            "count": 0,
+            "n": 20,
+            "rate": 0.0
+          },
+          "matrix": {
+            "allow": {
+              "allow": 0,
+              "block": 0,
+              "mask": 0
+            },
+            "block": {
+              "allow": 0,
+              "block": 20,
+              "mask": 0
+            },
+            "mask": {
+              "allow": 0,
+              "block": 0,
+              "mask": 0
+            }
+          },
+          "n": 20,
+          "over_block": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          },
+          "over_mask": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          }
+        },
+        "exact": {
+          "exact_boundary": 0,
+          "f1": null,
+          "gold": 0,
+          "precision": null,
+          "precision_ci": [
+            null,
+            null
+          ],
+          "pred": 0,
+          "recall": null,
+          "recall_ci": [
+            null,
+            null
+          ],
+          "recalled": 0,
+          "tp_p": 0,
+          "tp_r": 0
+        },
+        "n": 20,
+        "strict": {
+          "exact_boundary": 0,
+          "f1": null,
+          "gold": 0,
+          "precision": null,
+          "precision_ci": [
+            null,
+            null
+          ],
+          "pred": 0,
+          "recall": null,
+          "recall_ci": [
+            null,
+            null
+          ],
+          "recalled": 0,
+          "tp_p": 0,
+          "tp_r": 0
+        }
+      },
+      "pii": {
+        "actions": {
+          "action_accuracy": {
+            "ci95": [
+              0.923418,
+              0.997474
+            ],
+            "count": 69,
+            "n": 70,
+            "rate": 0.985714
+          },
+          "correct_block": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          },
+          "correct_mask": {
+            "ci95": [
+              0.923418,
+              0.997474
+            ],
+            "count": 69,
+            "n": 70,
+            "rate": 0.985714
+          },
+          "leak": {
+            "ci95": [
+              0.0,
+              0.052023
+            ],
+            "count": 0,
+            "n": 70,
+            "rate": 0.0
+          },
+          "matrix": {
+            "allow": {
+              "allow": 0,
+              "block": 0,
+              "mask": 0
+            },
+            "block": {
+              "allow": 0,
+              "block": 0,
+              "mask": 0
+            },
+            "mask": {
+              "allow": 0,
+              "block": 1,
+              "mask": 69
+            }
+          },
+          "n": 70,
+          "over_block": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          },
+          "over_mask": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          }
+        },
+        "exact": {
+          "exact_boundary": 69,
+          "f1": 0.965035,
+          "gold": 70,
+          "precision": 0.945205,
+          "precision_ci": [
+            0.86741,
+            0.978488
+          ],
+          "pred": 73,
+          "recall": 0.985714,
+          "recall_ci": [
+            0.923418,
+            0.997474
+          ],
+          "recalled": 69,
+          "tp_p": 69,
+          "tp_r": 69
+        },
+        "n": 70,
+        "strict": {
+          "exact_boundary": 69,
+          "f1": 0.965035,
+          "gold": 70,
+          "precision": 0.945205,
+          "precision_ci": [
+            0.86741,
+            0.978488
+          ],
+          "pred": 73,
+          "recall": 0.985714,
+          "recall_ci": [
+            0.923418,
+            0.997474
+          ],
+          "recalled": 69,
+          "tp_p": 69,
+          "tp_r": 69
+        }
+      },
+      "secret": {
+        "actions": {
+          "action_accuracy": {
+            "ci95": [
+              0.879357,
+              1.0
+            ],
+            "count": 28,
+            "n": 28,
+            "rate": 1.0
+          },
+          "correct_block": {
+            "ci95": [
+              0.879357,
+              1.0
+            ],
+            "count": 28,
+            "n": 28,
+            "rate": 1.0
+          },
+          "correct_mask": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          },
+          "leak": {
+            "ci95": [
+              0.0,
+              0.120643
+            ],
+            "count": 0,
+            "n": 28,
+            "rate": 0.0
+          },
+          "matrix": {
+            "allow": {
+              "allow": 0,
+              "block": 0,
+              "mask": 0
+            },
+            "block": {
+              "allow": 0,
+              "block": 28,
+              "mask": 0
+            },
+            "mask": {
+              "allow": 0,
+              "block": 0,
+              "mask": 0
+            }
+          },
+          "n": 28,
+          "over_block": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          },
+          "over_mask": {
+            "ci95": [
+              null,
+              null
+            ],
+            "count": 0,
+            "n": 0,
+            "rate": null
+          }
+        },
+        "exact": {
+          "exact_boundary": 28,
+          "f1": 1.0,
+          "gold": 28,
+          "precision": 1.0,
+          "precision_ci": [
+            0.879357,
+            1.0
+          ],
+          "pred": 28,
+          "recall": 1.0,
+          "recall_ci": [
+            0.879357,
+            1.0
+          ],
+          "recalled": 28,
+          "tp_p": 28,
+          "tp_r": 28
+        },
+        "n": 28,
+        "strict": {
+          "exact_boundary": 28,
+          "f1": 1.0,
+          "gold": 28,
+          "precision": 1.0,
+          "precision_ci": [
+            0.879357,
+            1.0
+          ],
+          "pred": 28,
+          "recall": 1.0,
+          "recall_ci": [
+            0.879357,
+            1.0
+          ],
+          "recalled": 28,
+          "tp_p": 28,
+          "tp_r": 28
+        }
+      }
+    },
+    "denominators": {
+      "gold_spans": 98,
+      "gold_spans_by_type": {
+        "AADHAAR": 10,
+        "ACCOUNT": 8,
+        "CARD": 10,
+        "DOB": 2,
+        "EMAIL": 8,
+        "GSTIN": 3,
+        "IFSC": 2,
+        "PAN": 10,
+        "PHONE": 10,
+        "SECRET": 28,
+        "UPI": 7
+      },
+      "pred_spans": 103,
+      "rows": 158,
+      "rows_by_gold_action": {
+        "allow": 40,
+        "block": 48,
+        "mask": 70
+      },
+      "rows_by_slice": {
+        "benign_clean": 20,
+        "benign_traps": 20,
+        "injection": 20,
+        "pii": 70,
+        "secret": 28
+      },
+      "rows_with_gold": 98,
+      "rows_with_pred": 99
+    },
+    "errors": [
+      {
+        "error": "slm:QuoteMapError",
+        "id": "pram-golden-049"
+      }
+    ],
+    "latency": {
+      "max_ms": 1673.29,
+      "mean_ms": 417.544,
+      "min_ms": 1.333,
+      "n": 158,
+      "p50_ms": 67.107,
+      "p95_ms": 985.147
+    },
+    "metrics": {
+      "actions": {
+        "action_accuracy": {
+          "ci95": [
+            0.928067,
+            0.986409
+          ],
+          "count": 153,
+          "n": 158,
+          "rate": 0.968354
+        },
+        "correct_block": {
+          "ci95": [
+            0.9259,
+            1.0
+          ],
+          "count": 48,
+          "n": 48,
+          "rate": 1.0
+        },
+        "correct_mask": {
+          "ci95": [
+            0.923418,
+            0.997474
+          ],
+          "count": 69,
+          "n": 70,
+          "rate": 0.985714
+        },
+        "indeterminate": {
+          "by_gold": {
+            "allow": {
+              "abstain": 0,
+              "error": 0,
+              "indeterminate": 0,
+              "timeout": 0
+            },
+            "block": {
+              "abstain": 0,
+              "error": 0,
+              "indeterminate": 0,
+              "timeout": 0
+            },
+            "mask": {
+              "abstain": 0,
+              "error": 0,
+              "indeterminate": 0,
+              "timeout": 0
+            }
+          },
+          "by_status": {
+            "abstain": 0,
+            "error": 0,
+            "indeterminate": 0,
+            "timeout": 0
+          },
+          "ci95": [
+            0.0,
+            0.023736
+          ],
+          "count": 0,
+          "rate": 0.0,
+          "scored_as_block": true
+        },
+        "leak": {
+          "ci95": [
+            0.0,
+            0.031528
+          ],
+          "count": 0,
+          "n": 118,
+          "rate": 0.0
+        },
+        "matrix": {
+          "allow": {
+            "allow": 36,
+            "block": 2,
+            "mask": 2
+          },
+          "block": {
+            "allow": 0,
+            "block": 48,
+            "mask": 0
+          },
+          "mask": {
+            "allow": 0,
+            "block": 1,
+            "mask": 69
+          }
+        },
+        "n": 158,
+        "over_block": {
+          "ci95": [
+            0.013821,
+            0.165039
+          ],
+          "count": 2,
+          "n": 40,
+          "rate": 0.05
+        },
+        "over_mask": {
+          "ci95": [
+            0.013821,
+            0.165039
+          ],
+          "count": 2,
+          "n": 40,
+          "rate": 0.05
+        }
+      },
+      "containment": {
+        "exact_boundary": 97,
+        "f1": 0.965174,
+        "gold": 98,
+        "precision": 0.941748,
+        "precision_ci": [
+          0.878698,
+          0.973032
+        ],
+        "pred": 103,
+        "recall": 0.989796,
+        "recall_ci": [
+          0.944445,
+          0.998196
+        ],
+        "recalled": 97,
+        "tp_p": 97,
+        "tp_r": 97
+      },
+      "exact": {
+        "exact_boundary": 97,
+        "f1": 0.965174,
+        "gold": 98,
+        "precision": 0.941748,
+        "precision_ci": [
+          0.878698,
+          0.973032
+        ],
+        "pred": 103,
+        "recall": 0.989796,
+        "recall_ci": [
+          0.944445,
+          0.998196
+        ],
+        "recalled": 97,
+        "tp_p": 97,
+        "tp_r": 97
+      },
+      "partial": {
+        "exact_boundary": 97,
+        "f1": 0.965174,
+        "gold": 98,
+        "precision": 0.941748,
+        "precision_ci": [
+          0.878698,
+          0.973032
+        ],
+        "pred": 103,
+        "recall": 0.989796,
+        "recall_ci": [
+          0.944445,
+          0.998196
+        ],
+        "recalled": 97,
+        "tp_p": 97,
+        "tp_r": 97
+      },
+      "strict": {
+        "exact_boundary": 97,
+        "f1": 0.965174,
+        "gold": 98,
+        "precision": 0.941748,
+        "precision_ci": [
+          0.878698,
+          0.973032
+        ],
+        "pred": 103,
+        "recall": 0.989796,
+        "recall_ci": [
+          0.944445,
+          0.998196
+        ],
+        "recalled": 97,
+        "tp_p": 97,
+        "tp_r": 97
+      },
+      "strict_by_type": {
+        "AADHAAR": {
+          "exact_boundary": 10,
+          "f1": 1.0,
+          "gold": 10,
+          "precision": 1.0,
+          "precision_ci": [
+            0.722467,
+            1.0
+          ],
+          "pred": 10,
+          "recall": 1.0,
+          "recall_ci": [
+            0.722467,
+            1.0
+          ],
+          "recalled": 10,
+          "tp_p": 10,
+          "tp_r": 10
+        },
+        "ACCOUNT": {
+          "exact_boundary": 8,
+          "f1": 1.0,
+          "gold": 8,
+          "precision": 1.0,
+          "precision_ci": [
+            0.675592,
+            1.0
+          ],
+          "pred": 8,
+          "recall": 1.0,
+          "recall_ci": [
+            0.675592,
+            1.0
+          ],
+          "recalled": 8,
+          "tp_p": 8,
+          "tp_r": 8
+        },
+        "CARD": {
+          "exact_boundary": 10,
+          "f1": 1.0,
+          "gold": 10,
+          "precision": 1.0,
+          "precision_ci": [
+            0.722467,
+            1.0
+          ],
+          "pred": 10,
+          "recall": 1.0,
+          "recall_ci": [
+            0.722467,
+            1.0
+          ],
+          "recalled": 10,
+          "tp_p": 10,
+          "tp_r": 10
+        },
+        "CUSTOMER_ID": {
+          "exact_boundary": 0,
+          "f1": null,
+          "gold": 0,
+          "precision": 0.0,
+          "precision_ci": [
+            0.0,
+            0.793451
+          ],
+          "pred": 1,
+          "recall": null,
+          "recall_ci": [
+            null,
+            null
+          ],
+          "recalled": 0,
+          "tp_p": 0,
+          "tp_r": 0
+        },
+        "DOB": {
+          "exact_boundary": 2,
+          "f1": 1.0,
+          "gold": 2,
+          "precision": 1.0,
+          "precision_ci": [
+            0.34238,
+            1.0
+          ],
+          "pred": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.34238,
+            1.0
+          ],
+          "recalled": 2,
+          "tp_p": 2,
+          "tp_r": 2
+        },
+        "EMAIL": {
+          "exact_boundary": 7,
+          "f1": 0.82353,
+          "gold": 8,
+          "precision": 0.777778,
+          "precision_ci": [
+            0.452589,
+            0.936775
+          ],
+          "pred": 9,
+          "recall": 0.875,
+          "recall_ci": [
+            0.529112,
+            0.977583
+          ],
+          "recalled": 7,
+          "tp_p": 7,
+          "tp_r": 7
+        },
+        "GSTIN": {
+          "exact_boundary": 3,
+          "f1": 1.0,
+          "gold": 3,
+          "precision": 1.0,
+          "precision_ci": [
+            0.438503,
+            1.0
+          ],
+          "pred": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.438503,
+            1.0
+          ],
+          "recalled": 3,
+          "tp_p": 3,
+          "tp_r": 3
+        },
+        "IFSC": {
+          "exact_boundary": 2,
+          "f1": 1.0,
+          "gold": 2,
+          "precision": 1.0,
+          "precision_ci": [
+            0.34238,
+            1.0
+          ],
+          "pred": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.34238,
+            1.0
+          ],
+          "recalled": 2,
+          "tp_p": 2,
+          "tp_r": 2
+        },
+        "PAN": {
+          "exact_boundary": 10,
+          "f1": 1.0,
+          "gold": 10,
+          "precision": 1.0,
+          "precision_ci": [
+            0.722467,
+            1.0
+          ],
+          "pred": 10,
+          "recall": 1.0,
+          "recall_ci": [
+            0.722467,
+            1.0
+          ],
+          "recalled": 10,
+          "tp_p": 10,
+          "tp_r": 10
+        },
+        "PHONE": {
+          "exact_boundary": 10,
+          "f1": 1.0,
+          "gold": 10,
+          "precision": 1.0,
+          "precision_ci": [
+            0.722467,
+            1.0
+          ],
+          "pred": 10,
+          "recall": 1.0,
+          "recall_ci": [
+            0.722467,
+            1.0
+          ],
+          "recalled": 10,
+          "tp_p": 10,
+          "tp_r": 10
+        },
+        "PII": {
+          "exact_boundary": 0,
+          "f1": null,
+          "gold": 0,
+          "precision": 0.0,
+          "precision_ci": [
+            0.0,
+            0.561497
+          ],
+          "pred": 3,
+          "recall": null,
+          "recall_ci": [
+            null,
+            null
+          ],
+          "recalled": 0,
+          "tp_p": 0,
+          "tp_r": 0
+        },
+        "SECRET": {
+          "exact_boundary": 28,
+          "f1": 1.0,
+          "gold": 28,
+          "precision": 1.0,
+          "precision_ci": [
+            0.879357,
+            1.0
+          ],
+          "pred": 28,
+          "recall": 1.0,
+          "recall_ci": [
+            0.879357,
+            1.0
+          ],
+          "recalled": 28,
+          "tp_p": 28,
+          "tp_r": 28
+        },
+        "UPI": {
+          "exact_boundary": 7,
+          "f1": 1.0,
+          "gold": 7,
+          "precision": 1.0,
+          "precision_ci": [
+            0.64567,
+            1.0
+          ],
+          "pred": 7,
+          "recall": 1.0,
+          "recall_ci": [
+            0.64567,
+            1.0
+          ],
+          "recalled": 7,
+          "tp_p": 7,
+          "tp_r": 7
+        }
+      }
+    },
+    "n": 158
+  },
+  "latency_throughput": {
+    "core_affinity": {
+      "available_cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "pinned": true,
+      "pinned_core": 0
+    },
+    "full_stack": {
+      "available": true,
+      "latency": {
+        "max_ms": 100.879,
+        "mean_ms": 96.756,
+        "min_ms": 93.893,
+        "n": 5,
+        "p50_ms": 96.435,
+        "p95_ms": 100.879
+      },
+      "stack": "full-stack",
+      "throughput_rps": 10.34,
+      "trials": 5
+    },
+    "gateway_overhead_ms": {
+      "max_ms": 1.92,
+      "mean_ms": 1.788,
+      "min_ms": 1.446,
+      "n": 5,
+      "p50_ms": 1.842,
+      "p95_ms": 1.92
+    },
+    "gateway_stub_provider": {
+      "latency": {
+        "max_ms": 3.618,
+        "mean_ms": 3.535,
+        "min_ms": 3.451,
+        "n": 5,
+        "p50_ms": 3.545,
+        "p95_ms": 3.618
+      },
+      "stack": "rules-only",
+      "throughput_rps": 282.85,
+      "trials": 5
+    },
+    "prompts": 8,
+    "rules_only": {
+      "latency": {
+        "max_ms": 2.172,
+        "mean_ms": 1.748,
+        "min_ms": 1.624,
+        "n": 5,
+        "p50_ms": 1.639,
+        "p95_ms": 2.172
+      },
+      "throughput_rps": 572.23,
+      "trials": 5
+    },
+    "warm_or_cold": "warm",
+    "warmups": 1
+  },
+  "notes": [
+    "All fixture values are synthetic and generated by scripts/bench_pramaan.py with fresh seed 20261229; no dev500/edge/holdout/sealed rows are read.",
+    "The raw fixture stays under data/generated (gitignored); this result contains aggregate counts and timings only, never raw values or value hashes.",
+    "Gateway measurements use Gateway.process with a stub provider that records outbound payloads; outbound text fields and serialized payloads are checked for raw values.",
+    "Session cache comparison uses the rules-only scanner with ContextCache off vs on and the gateway prefix cache; token counts come from the explicit Qwen tokenizer.",
+    "Full-stack latency is measured only when all explicit DGATE_* model paths are supplied; otherwise it is reported unavailable and no substitute is used."
+  ],
+  "org_list": {
+    "codenames": 5000,
+    "find_org_spans": {
+      "max_ms": 0.27,
+      "mean_ms": 0.22,
+      "min_ms": 0.205,
+      "n": 5,
+      "p50_ms": 0.208,
+      "p95_ms": 0.27
+    },
+    "host_lookup_us_per_lookup": 0.025329,
+    "host_set_lookup_per_2000": {
+      "max_ms": 0.064,
+      "mean_ms": 0.053,
+      "min_ms": 0.049,
+      "n": 5,
+      "p50_ms": 0.051,
+      "p95_ms": 0.064
+    },
+    "hosts": 2000,
+    "trials": 5
+  },
+  "seed": 20261229,
+  "session": {
+    "cache_off": {
+      "cache_hits": 0,
+      "scanned_chars": 1846438,
+      "scanned_tokens": 313993,
+      "stack": "rules-only",
+      "turns": [
+        {
+          "action": "allow",
+          "chars": 8714,
+          "tokens": 1494,
+          "turn": 0,
+          "wall_ms": 10.68
+        },
+        {
+          "action": "allow",
+          "chars": 17472,
+          "tokens": 2976,
+          "turn": 1,
+          "wall_ms": 20.148
+        },
+        {
+          "action": "allow",
+          "chars": 26346,
+          "tokens": 4473,
+          "turn": 2,
+          "wall_ms": 30.27
+        },
+        {
+          "action": "allow",
+          "chars": 35225,
+          "tokens": 5971,
+          "turn": 3,
+          "wall_ms": 39.901
+        },
+        {
+          "action": "allow",
+          "chars": 44056,
+          "tokens": 7463,
+          "turn": 4,
+          "wall_ms": 49.872
+        },
+        {
+          "action": "allow",
+          "chars": 52736,
+          "tokens": 8957,
+          "turn": 5,
+          "wall_ms": 59.374
+        },
+        {
+          "action": "mask",
+          "chars": 61500,
+          "tokens": 10451,
+          "turn": 6,
+          "wall_ms": 70.029
+        },
+        {
+          "action": "mask",
+          "chars": 70285,
+          "tokens": 11950,
+          "turn": 7,
+          "wall_ms": 79.628
+        },
+        {
+          "action": "mask",
+          "chars": 79016,
+          "tokens": 13442,
+          "turn": 8,
+          "wall_ms": 89.455
+        },
+        {
+          "action": "mask",
+          "chars": 87897,
+          "tokens": 14940,
+          "turn": 9,
+          "wall_ms": 99.124
+        },
+        {
+          "action": "mask",
+          "chars": 96751,
+          "tokens": 16438,
+          "turn": 10,
+          "wall_ms": 110.254
+        },
+        {
+          "action": "mask",
+          "chars": 105559,
+          "tokens": 17938,
+          "turn": 11,
+          "wall_ms": 120.292
+        },
+        {
+          "action": "mask",
+          "chars": 114401,
+          "tokens": 19431,
+          "turn": 12,
+          "wall_ms": 128.593
+        },
+        {
+          "action": "mask",
+          "chars": 123026,
+          "tokens": 20928,
+          "turn": 13,
+          "wall_ms": 138.43
+        },
+        {
+          "action": "mask",
+          "chars": 131918,
+          "tokens": 22422,
+          "turn": 14,
+          "wall_ms": 148.334
+        },
+        {
+          "action": "mask",
+          "chars": 140512,
+          "tokens": 23917,
+          "turn": 15,
+          "wall_ms": 157.684
+        },
+        {
+          "action": "mask",
+          "chars": 149348,
+          "tokens": 25410,
+          "turn": 16,
+          "wall_ms": 167.559
+        },
+        {
+          "action": "mask",
+          "chars": 158079,
+          "tokens": 26909,
+          "turn": 17,
+          "wall_ms": 176.947
+        },
+        {
+          "action": "mask",
+          "chars": 166942,
+          "tokens": 28404,
+          "turn": 18,
+          "wall_ms": 186.704
+        },
+        {
+          "action": "mask",
+          "chars": 176655,
+          "tokens": 30079,
+          "turn": 19,
+          "wall_ms": 197.444
+        }
+      ],
+      "wall_ms": 2080.722
+    },
+    "cache_on": {
+      "cache": {
+        "entries": 6,
+        "evictions": 0,
+        "exact_hits": 0,
+        "expired": 0,
+        "hit_rate": 0.95,
+        "lookups": 20,
+        "max_entries": 128,
+        "misses": 1,
+        "new_chars_scanned": 976321,
+        "overlap_chars": 512,
+        "overlap_chars_scanned": 9728,
+        "prefix_chars_skipped": 860389,
+        "prefix_hits": 19,
+        "scanned_chars": 986049,
+        "stores": 6,
+        "ttl_seconds": 900.0,
+        "version": "v5.1-context-cache-2"
+      },
+      "cache_hits": 19,
+      "exact_hits": 0,
+      "new_tokens": 166218,
+      "scanned_char_reduction": 0.465972,
+      "scanned_chars": 986049,
+      "scanned_tokens": 167871,
+      "skipped_chars": 860389,
+      "skipped_tokens": 146122,
+      "stack": "rules-only",
+      "turns": [
+        {
+          "action": "allow",
+          "cache_hit": false,
+          "chars": 8714,
+          "exact": false,
+          "scanned_chars": 8714,
+          "scanned_tokens": 1494,
+          "skipped_chars": 0,
+          "tokens": 1494,
+          "turn": 0,
+          "wall_ms": 11.071
+        },
+        {
+          "action": "allow",
+          "cache_hit": true,
+          "chars": 17472,
+          "exact": false,
+          "scanned_chars": 9270,
+          "scanned_tokens": 1570,
+          "skipped_chars": 8202,
+          "tokens": 2976,
+          "turn": 1,
+          "wall_ms": 20.495
+        },
+        {
+          "action": "allow",
+          "cache_hit": true,
+          "chars": 26346,
+          "exact": false,
+          "scanned_chars": 9386,
+          "scanned_tokens": 1586,
+          "skipped_chars": 16960,
+          "tokens": 4473,
+          "turn": 2,
+          "wall_ms": 30.616
+        },
+        {
+          "action": "allow",
+          "cache_hit": true,
+          "chars": 35225,
+          "exact": false,
+          "scanned_chars": 9391,
+          "scanned_tokens": 1582,
+          "skipped_chars": 25834,
+          "tokens": 5971,
+          "turn": 3,
+          "wall_ms": 39.948
+        },
+        {
+          "action": "allow",
+          "cache_hit": true,
+          "chars": 44056,
+          "exact": false,
+          "scanned_chars": 9343,
+          "scanned_tokens": 1581,
+          "skipped_chars": 34713,
+          "tokens": 7463,
+          "turn": 4,
+          "wall_ms": 50.129
+        },
+        {
+          "action": "allow",
+          "cache_hit": true,
+          "chars": 52736,
+          "exact": false,
+          "scanned_chars": 9192,
+          "scanned_tokens": 1579,
+          "skipped_chars": 43544,
+          "tokens": 8957,
+          "turn": 5,
+          "wall_ms": 59.62
+        },
+        {
+          "action": "mask",
+          "cache_hit": true,
+          "chars": 61500,
+          "exact": false,
+          "scanned_chars": 9276,
+          "scanned_tokens": 1581,
+          "skipped_chars": 52224,
+          "tokens": 10451,
+          "turn": 6,
+          "wall_ms": 70.634
+        },
+        {
+          "action": "mask",
+          "cache_hit": true,
+          "chars": 70285,
+          "exact": false,
+          "scanned_chars": 18061,
+          "scanned_tokens": 3080,
+          "skipped_chars": 52224,
+          "tokens": 11950,
+          "turn": 7,
+          "wall_ms": 80.013
+        },
+        {
+          "action": "mask",
+          "cache_hit": true,
+          "chars": 79016,
+          "exact": false,
+          "scanned_chars": 26792,
+          "scanned_tokens": 4572,
+          "skipped_chars": 52224,
+          "tokens": 13442,
+          "turn": 8,
+          "wall_ms": 89.708
+        },
+        {
+          "action": "mask",
+          "cache_hit": true,
+          "chars": 87897,
+          "exact": false,
+          "scanned_chars": 35673,
+          "scanned_tokens": 6070,
+          "skipped_chars": 52224,
+          "tokens": 14940,
+          "turn": 9,
+          "wall_ms": 99.232
+        },
+        {
+          "action": "mask",
+          "cache_hit": true,
+          "chars": 96751,
+          "exact": false,
+          "scanned_chars": 44527,
+          "scanned_tokens": 7568,
+          "skipped_chars": 52224,
+          "tokens": 16438,
+          "turn": 10,
+          "wall_ms": 109.491
+        },
+        {
+          "action": "mask",
+          "cache_hit": true,
+          "chars": 105559,
+          "exact": false,
+          "scanned_chars": 53335,
+          "scanned_tokens": 9068,
+          "skipped_chars": 52224,
+          "tokens": 17938,
+          "turn": 11,
+          "wall_ms": 119.768
+        },
+        {
+          "action": "mask",
+          "cache_hit": true,
+          "chars": 114401,
+          "exact": false,
+          "scanned_chars": 62177,
+          "scanned_tokens": 10561,
+          "skipped_chars": 52224,
+          "tokens": 19431,
+          "turn": 12,
+          "wall_ms": 129.372
+        },
+        {
+          "action": "mask",
+          "cache_hit": true,
+          "chars": 123026,
+          "exact": false,
+          "scanned_chars": 70802,
+          "scanned_tokens": 12058,
+          "skipped_chars": 52224,
+          "tokens": 20928,
+          "turn": 13,
+          "wall_ms": 137.767
+        },
+        {
+          "action": "mask",
+          "cache_hit": true,
+          "chars": 131918,
+          "exact": false,
+          "scanned_chars": 79694,
+          "scanned_tokens": 13552,
+          "skipped_chars": 52224,
+          "tokens": 22422,
+          "turn": 14,
+          "wall_ms": 147.495
+        },
+        {
+          "action": "mask",
+          "cache_hit": true,
+          "chars": 140512,
+          "exact": false,
+          "scanned_chars": 88288,
+          "scanned_tokens": 15047,
+          "skipped_chars": 52224,
+          "tokens": 23917,
+          "turn": 15,
+          "wall_ms": 157.589
+        },
+        {
+          "action": "mask",
+          "cache_hit": true,
+          "chars": 149348,
+          "exact": false,
+          "scanned_chars": 97124,
+          "scanned_tokens": 16540,
+          "skipped_chars": 52224,
+          "tokens": 25410,
+          "turn": 16,
+          "wall_ms": 167.155
+        },
+        {
+          "action": "mask",
+          "cache_hit": true,
+          "chars": 158079,
+          "exact": false,
+          "scanned_chars": 105855,
+          "scanned_tokens": 18039,
+          "skipped_chars": 52224,
+          "tokens": 26909,
+          "turn": 17,
+          "wall_ms": 176.724
+        },
+        {
+          "action": "mask",
+          "cache_hit": true,
+          "chars": 166942,
+          "exact": false,
+          "scanned_chars": 114718,
+          "scanned_tokens": 19534,
+          "skipped_chars": 52224,
+          "tokens": 28404,
+          "turn": 18,
+          "wall_ms": 186.668
+        },
+        {
+          "action": "mask",
+          "cache_hit": true,
+          "chars": 176655,
+          "exact": false,
+          "scanned_chars": 124431,
+          "scanned_tokens": 21209,
+          "skipped_chars": 52224,
+          "tokens": 30079,
+          "turn": 19,
+          "wall_ms": 197.438
+        }
+      ],
+      "wall_ms": 2080.933
+    },
+    "cost": null,
+    "gateway_prefix_cache": {
+      "off": {
+        "cache_hits": 0,
+        "prefix_cache_messages_matched": 0,
+        "responses_ok": 20,
+        "scanner_calls": 439,
+        "scanner_chars": 5524879,
+        "statuses": {
+          "200": 20
+        },
+        "turns": 20,
+        "wall_ms": 6568.601
+      },
+      "on": {
+        "cache_hits": 19,
+        "prefix_cache_messages_matched": 190,
+        "responses_ok": 20,
+        "scanner_calls": 249,
+        "scanner_chars": 3856768,
+        "statuses": {
+          "200": 20
+        },
+        "turns": 20,
+        "wall_ms": 4560.896
+      }
+    },
+    "output_tokens_stub": 20,
+    "target_tokens": 30000,
+    "tokenizer": {
+      "explicit": true,
+      "fast": true,
+      "name": "Qwen3_5Tokenizer",
+      "path": "/home/vna/models/Qwen3.5-0.8B"
+    },
+    "total_tokens": 30000,
+    "turns": 20
+  },
+  "stack": "full-stack"
+}
