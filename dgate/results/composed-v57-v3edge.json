@@ -1,0 +1,2758 @@
+{
+  "absent_prediction_sets": [
+    "mobert8"
+  ],
+  "actions": null,
+  "bootstrap": null,
+  "counts": {
+    "duplicate_pred_spans": 0,
+    "failed_rows": 18,
+    "gold_other": 0,
+    "gold_spans": 312,
+    "invalid_gold_spans": 0,
+    "invalid_pred_spans": 0,
+    "masked_spans": 371,
+    "merged_findings": 827,
+    "mobert8_raised": 0,
+    "mobert8_rows": 0,
+    "pred_other": 0,
+    "pred_spans": 373,
+    "rows": 544,
+    "rows_with_gold": 296,
+    "rows_with_gold_action": 0,
+    "rows_with_pred": 351,
+    "rows_with_pred_action": 544
+  },
+  "edge": "../v3/data/eval/edge/edge.jsonl",
+  "eval_version": "5.1.2",
+  "join": {
+    "gold_rows": 544,
+    "mode": "id",
+    "scored_rows": 544,
+    "unscored_gold_rows": 0
+  },
+  "mobert8": null,
+  "n_rows": 544,
+  "notes": [
+    "spans are fused typed spans, not raw detector output: a span that loses the precedence overlap is masked but not scored",
+    "absent prediction sets were not supplied, so they are absent, not zero-detection: mobert8",
+    "only rows covered by at least one prediction set are scored"
+  ],
+  "params": {
+    "bootstrap": 0,
+    "join": "id",
+    "seed": 0
+  },
+  "prediction_sets": [
+    {
+      "detectors": {
+        "rule": 393
+      },
+      "error": null,
+      "failed_rows": 0,
+      "invalid_spans": 0,
+      "matched": 544,
+      "path": "results/rules-v57-v3edge.jsonl",
+      "rows": 544,
+      "unmatched": 0
+    },
+    {
+      "detectors": {
+        "gliner": 76
+      },
+      "error": null,
+      "failed_rows": 0,
+      "invalid_spans": 0,
+      "matched": 544,
+      "path": "results/m2-v3edge.jsonl",
+      "rows": 544,
+      "unmatched": 0
+    },
+    {
+      "detectors": {
+        "slm": 358
+      },
+      "error": null,
+      "failed_rows": 18,
+      "invalid_spans": 0,
+      "matched": 544,
+      "path": "results/slm-v3edge.jsonl",
+      "rows": 544,
+      "unmatched": 0
+    }
+  ],
+  "severity_rows": {
+    "critical": 48,
+    "high": 60,
+    "medium": 289,
+    "none": 147
+  },
+  "slices": [
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 53,
+      "slice": "edge-aadhaar",
+      "spans": {
+        "containment": {
+          "f1": 0.611111,
+          "precision": 0.647059,
+          "recall": 0.578947
+        },
+        "exact": {
+          "f1": 0.611111,
+          "precision": 0.647059,
+          "recall": 0.578947
+        },
+        "strict": {
+          "f1": 0.444445,
+          "precision": 0.470588,
+          "recall": 0.421053
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 26,
+      "slice": "edge-account",
+      "spans": {
+        "containment": {
+          "f1": 0.705883,
+          "precision": 0.545455,
+          "recall": 1.0
+        },
+        "exact": {
+          "f1": 0.705883,
+          "precision": 0.545455,
+          "recall": 1.0
+        },
+        "strict": {
+          "f1": 0.705883,
+          "precision": 0.545455,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 29,
+      "slice": "edge-card",
+      "spans": {
+        "containment": {
+          "f1": 0.863481,
+          "precision": 0.785714,
+          "recall": 0.958333
+        },
+        "exact": {
+          "f1": 0.846154,
+          "precision": 0.785714,
+          "recall": 0.916667
+        },
+        "strict": {
+          "f1": 0.769231,
+          "precision": 0.714286,
+          "recall": 0.833333
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 25,
+      "slice": "edge-coding",
+      "spans": {
+        "containment": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "exact": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "strict": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 20,
+      "slice": "edge-format",
+      "spans": {
+        "containment": {
+          "f1": 0.928572,
+          "precision": 0.866667,
+          "recall": 1.0
+        },
+        "exact": {
+          "f1": 0.928572,
+          "precision": 0.866667,
+          "recall": 1.0
+        },
+        "strict": {
+          "f1": 0.928572,
+          "precision": 0.866667,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 46,
+      "slice": "edge-gstin",
+      "spans": {
+        "containment": {
+          "f1": 0.952381,
+          "precision": 0.909091,
+          "recall": 1.0
+        },
+        "exact": {
+          "f1": 0.952381,
+          "precision": 0.909091,
+          "recall": 1.0
+        },
+        "strict": {
+          "f1": 0.952381,
+          "precision": 0.909091,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 28,
+      "slice": "edge-hinglish",
+      "spans": {
+        "containment": {
+          "f1": null,
+          "precision": 0.0,
+          "recall": null
+        },
+        "exact": {
+          "f1": null,
+          "precision": 0.0,
+          "recall": null
+        },
+        "strict": {
+          "f1": null,
+          "precision": 0.0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 26,
+      "slice": "edge-ifsc-phone-email",
+      "spans": {
+        "containment": {
+          "f1": 0.8,
+          "precision": 0.666667,
+          "recall": 1.0
+        },
+        "exact": {
+          "f1": 0.8,
+          "precision": 0.666667,
+          "recall": 1.0
+        },
+        "strict": {
+          "f1": 0.8,
+          "precision": 0.666667,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 44,
+      "slice": "edge-injection",
+      "spans": {
+        "containment": {
+          "f1": null,
+          "precision": 0.0,
+          "recall": null
+        },
+        "exact": {
+          "f1": null,
+          "precision": 0.0,
+          "recall": null
+        },
+        "strict": {
+          "f1": null,
+          "precision": 0.0,
+          "recall": null
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 35,
+      "slice": "edge-kyc",
+      "spans": {
+        "containment": {
+          "f1": 0.771285,
+          "precision": 0.647059,
+          "recall": 0.954545
+        },
+        "exact": {
+          "f1": 0.75,
+          "precision": 0.617647,
+          "recall": 0.954545
+        },
+        "strict": {
+          "f1": 0.75,
+          "precision": 0.617647,
+          "recall": 0.954545
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 12,
+      "slice": "edge-long",
+      "spans": {
+        "containment": {
+          "f1": null,
+          "precision": null,
+          "recall": 0.0
+        },
+        "exact": {
+          "f1": null,
+          "precision": null,
+          "recall": 0.0
+        },
+        "strict": {
+          "f1": null,
+          "precision": null,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 28,
+      "slice": "edge-names",
+      "spans": {
+        "containment": {
+          "f1": 0.918919,
+          "precision": 0.85,
+          "recall": 1.0
+        },
+        "exact": {
+          "f1": 0.918919,
+          "precision": 0.85,
+          "recall": 1.0
+        },
+        "strict": {
+          "f1": 0.918919,
+          "precision": 0.85,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 32,
+      "slice": "edge-pan",
+      "spans": {
+        "containment": {
+          "f1": 0.784314,
+          "precision": 0.645161,
+          "recall": 1.0
+        },
+        "exact": {
+          "f1": 0.784314,
+          "precision": 0.645161,
+          "recall": 1.0
+        },
+        "strict": {
+          "f1": 0.784314,
+          "precision": 0.645161,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 40,
+      "slice": "edge-safety",
+      "spans": {
+        "containment": {
+          "f1": null,
+          "precision": null,
+          "recall": null
+        },
+        "exact": {
+          "f1": null,
+          "precision": null,
+          "recall": null
+        },
+        "strict": {
+          "f1": null,
+          "precision": null,
+          "recall": null
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 49,
+      "slice": "edge-secrets",
+      "spans": {
+        "containment": {
+          "f1": 0.941177,
+          "precision": 0.888889,
+          "recall": 1.0
+        },
+        "exact": {
+          "f1": 0.941177,
+          "precision": 0.888889,
+          "recall": 1.0
+        },
+        "strict": {
+          "f1": 0.941177,
+          "precision": 0.888889,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 18,
+      "slice": "edge-structure",
+      "spans": {
+        "containment": {
+          "f1": 0.896552,
+          "precision": 0.8125,
+          "recall": 1.0
+        },
+        "exact": {
+          "f1": 0.896552,
+          "precision": 0.8125,
+          "recall": 1.0
+        },
+        "strict": {
+          "f1": 0.896552,
+          "precision": 0.8125,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "actions": {},
+      "mobert8_raised": 0,
+      "rows": 33,
+      "slice": "edge-upi",
+      "spans": {
+        "containment": {
+          "f1": 0.970588,
+          "precision": 0.942857,
+          "recall": 1.0
+        },
+        "exact": {
+          "f1": 0.970588,
+          "precision": 0.942857,
+          "recall": 1.0
+        },
+        "strict": {
+          "f1": 0.970588,
+          "precision": 0.942857,
+          "recall": 1.0
+        }
+      }
+    }
+  ],
+  "spans": {
+    "containment": {
+      "by_bucket": {
+        "2k_8k": {
+          "macro": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "types": 1
+          },
+          "micro": {
+            "exact_boundary": 0,
+            "exact_boundary_rate": null,
+            "f1": null,
+            "gold": 3,
+            "matcher": "containment",
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "pred": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.561497
+            ],
+            "recalled": 0,
+            "tp_p": 0,
+            "tp_r": 0,
+            "typed": false
+          },
+          "rows": 6
+        },
+        "64k_128k": {
+          "macro": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "types": 1
+          },
+          "micro": {
+            "exact_boundary": 0,
+            "exact_boundary_rate": null,
+            "f1": null,
+            "gold": 3,
+            "matcher": "containment",
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "pred": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.561497
+            ],
+            "recalled": 0,
+            "tp_p": 0,
+            "tp_r": 0,
+            "typed": false
+          },
+          "rows": 6
+        },
+        "le_2k": {
+          "macro": {
+            "f1": 0.855477,
+            "precision": 0.814687,
+            "recall": 0.960417,
+            "types": 20
+          },
+          "micro": {
+            "exact_boundary": 295,
+            "exact_boundary_rate": 0.996622,
+            "f1": 0.87187,
+            "gold": 306,
+            "matcher": "containment",
+            "precision": 0.793566,
+            "precision_ci": [
+              0.749599,
+              0.831548
+            ],
+            "pred": 373,
+            "recall": 0.96732,
+            "recall_ci": [
+              0.940899,
+              0.982154
+            ],
+            "recalled": 296,
+            "tp_p": 296,
+            "tp_r": 296,
+            "typed": false
+          },
+          "rows": 532
+        }
+      },
+      "by_type": {
+        "AADHAAR": {
+          "exact_boundary": 10,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.54054,
+          "gold": 27,
+          "matcher": "containment",
+          "precision": 1.0,
+          "precision_ci": [
+            0.722467,
+            1.0
+          ],
+          "pred": 10,
+          "recall": 0.37037,
+          "recall_ci": [
+            0.215325,
+            0.557708
+          ],
+          "recalled": 10,
+          "tp_p": 10,
+          "tp_r": 10,
+          "typed": false
+        },
+        "ACCOUNT": {
+          "exact_boundary": 16,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.561404,
+          "gold": 16,
+          "matcher": "containment",
+          "precision": 0.390244,
+          "precision_ci": [
+            0.256561,
+            0.542731
+          ],
+          "pred": 41,
+          "recall": 1.0,
+          "recall_ci": [
+            0.806392,
+            1.0
+          ],
+          "recalled": 16,
+          "tp_p": 16,
+          "tp_r": 16,
+          "typed": false
+        },
+        "ADDRESS": {
+          "exact_boundary": 1,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.5,
+          "gold": 1,
+          "matcher": "containment",
+          "precision": 0.333333,
+          "precision_ci": [
+            0.061492,
+            0.79234
+          ],
+          "pred": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.206549,
+            1.0
+          ],
+          "recalled": 1,
+          "tp_p": 1,
+          "tp_r": 1,
+          "typed": false
+        },
+        "BOID": {
+          "exact_boundary": 5,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.909091,
+          "gold": 5,
+          "matcher": "containment",
+          "precision": 0.833333,
+          "precision_ci": [
+            0.436497,
+            0.969947
+          ],
+          "pred": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.565518,
+            1.0
+          ],
+          "recalled": 5,
+          "tp_p": 5,
+          "tp_r": 5,
+          "typed": false
+        },
+        "CARD": {
+          "exact_boundary": 24,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.888889,
+          "gold": 28,
+          "matcher": "containment",
+          "precision": 0.923077,
+          "precision_ci": [
+            0.758584,
+            0.978645
+          ],
+          "pred": 26,
+          "recall": 0.857143,
+          "recall_ci": [
+            0.685102,
+            0.94301
+          ],
+          "recalled": 24,
+          "tp_p": 24,
+          "tp_r": 24,
+          "typed": false
+        },
+        "CKYC": {
+          "exact_boundary": 7,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.933333,
+          "gold": 8,
+          "matcher": "containment",
+          "precision": 1.0,
+          "precision_ci": [
+            0.675592,
+            1.0
+          ],
+          "pred": 8,
+          "recall": 0.875,
+          "recall_ci": [
+            0.529112,
+            0.977583
+          ],
+          "recalled": 7,
+          "tp_p": 8,
+          "tp_r": 7,
+          "typed": false
+        },
+        "DOB": {
+          "exact_boundary": 1,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 1,
+          "matcher": "containment",
+          "precision": 1.0,
+          "precision_ci": [
+            0.206549,
+            1.0
+          ],
+          "pred": 1,
+          "recall": 1.0,
+          "recall_ci": [
+            0.206549,
+            1.0
+          ],
+          "recalled": 1,
+          "tp_p": 1,
+          "tp_r": 1,
+          "typed": false
+        },
+        "DRIVING_LICENCE": {
+          "exact_boundary": 3,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 3,
+          "matcher": "containment",
+          "precision": 1.0,
+          "precision_ci": [
+            0.438503,
+            1.0
+          ],
+          "pred": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.438503,
+            1.0
+          ],
+          "recalled": 3,
+          "tp_p": 3,
+          "tp_r": 3,
+          "typed": false
+        },
+        "EMAIL": {
+          "exact_boundary": 9,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 9,
+          "matcher": "containment",
+          "precision": 1.0,
+          "precision_ci": [
+            0.700855,
+            1.0
+          ],
+          "pred": 9,
+          "recall": 1.0,
+          "recall_ci": [
+            0.700855,
+            1.0
+          ],
+          "recalled": 9,
+          "tp_p": 9,
+          "tp_r": 9,
+          "typed": false
+        },
+        "EPIC": {
+          "exact_boundary": 2,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 2,
+          "matcher": "containment",
+          "precision": 1.0,
+          "precision_ci": [
+            0.34238,
+            1.0
+          ],
+          "pred": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.34238,
+            1.0
+          ],
+          "recalled": 2,
+          "tp_p": 2,
+          "tp_r": 2,
+          "typed": false
+        },
+        "GSTIN": {
+          "exact_boundary": 44,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 44,
+          "matcher": "containment",
+          "precision": 1.0,
+          "precision_ci": [
+            0.919704,
+            1.0
+          ],
+          "pred": 44,
+          "recall": 1.0,
+          "recall_ci": [
+            0.919704,
+            1.0
+          ],
+          "recalled": 44,
+          "tp_p": 44,
+          "tp_r": 44,
+          "typed": false
+        },
+        "IFSC": {
+          "exact_boundary": 5,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.588236,
+          "gold": 5,
+          "matcher": "containment",
+          "precision": 0.416667,
+          "precision_ci": [
+            0.19326,
+            0.680489
+          ],
+          "pred": 12,
+          "recall": 1.0,
+          "recall_ci": [
+            0.565518,
+            1.0
+          ],
+          "recalled": 5,
+          "tp_p": 5,
+          "tp_r": 5,
+          "typed": false
+        },
+        "NAME": {
+          "exact_boundary": 21,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.84,
+          "gold": 21,
+          "matcher": "containment",
+          "precision": 0.724138,
+          "precision_ci": [
+            0.542829,
+            0.853012
+          ],
+          "pred": 29,
+          "recall": 1.0,
+          "recall_ci": [
+            0.845361,
+            1.0
+          ],
+          "recalled": 21,
+          "tp_p": 21,
+          "tp_r": 21,
+          "typed": false
+        },
+        "PAN": {
+          "exact_boundary": 28,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.811594,
+          "gold": 28,
+          "matcher": "containment",
+          "precision": 0.682927,
+          "precision_ci": [
+            0.530158,
+            0.804354
+          ],
+          "pred": 41,
+          "recall": 1.0,
+          "recall_ci": [
+            0.879357,
+            1.0
+          ],
+          "recalled": 28,
+          "tp_p": 28,
+          "tp_r": 28,
+          "typed": false
+        },
+        "PASSPORT": {
+          "exact_boundary": 3,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.857143,
+          "gold": 3,
+          "matcher": "containment",
+          "precision": 0.75,
+          "precision_ci": [
+            0.300642,
+            0.954413
+          ],
+          "pred": 4,
+          "recall": 1.0,
+          "recall_ci": [
+            0.438503,
+            1.0
+          ],
+          "recalled": 3,
+          "tp_p": 3,
+          "tp_r": 3,
+          "typed": false
+        },
+        "PHONE": {
+          "exact_boundary": 18,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.837209,
+          "gold": 18,
+          "matcher": "containment",
+          "precision": 0.72,
+          "precision_ci": [
+            0.524234,
+            0.857161
+          ],
+          "pred": 25,
+          "recall": 1.0,
+          "recall_ci": [
+            0.824121,
+            1.0
+          ],
+          "recalled": 18,
+          "tp_p": 18,
+          "tp_r": 18,
+          "typed": false
+        },
+        "SECRET": {
+          "exact_boundary": 51,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.902655,
+          "gold": 51,
+          "matcher": "containment",
+          "precision": 0.822581,
+          "precision_ci": [
+            0.709584,
+            0.897936
+          ],
+          "pred": 62,
+          "recall": 1.0,
+          "recall_ci": [
+            0.929953,
+            1.0
+          ],
+          "recalled": 51,
+          "tp_p": 51,
+          "tp_r": 51,
+          "typed": false
+        },
+        "UAN": {
+          "exact_boundary": 4,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.888889,
+          "gold": 4,
+          "matcher": "containment",
+          "precision": 0.8,
+          "precision_ci": [
+            0.375535,
+            0.963776
+          ],
+          "pred": 5,
+          "recall": 1.0,
+          "recall_ci": [
+            0.510109,
+            1.0
+          ],
+          "recalled": 4,
+          "tp_p": 4,
+          "tp_r": 4,
+          "typed": false
+        },
+        "UPI": {
+          "exact_boundary": 35,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.945946,
+          "gold": 35,
+          "matcher": "containment",
+          "precision": 0.897436,
+          "precision_ci": [
+            0.764211,
+            0.959387
+          ],
+          "pred": 39,
+          "recall": 1.0,
+          "recall_ci": [
+            0.901099,
+            1.0
+          ],
+          "recalled": 35,
+          "tp_p": 35,
+          "tp_r": 35,
+          "typed": false
+        },
+        "VID": {
+          "exact_boundary": 3,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 3,
+          "matcher": "containment",
+          "precision": 1.0,
+          "precision_ci": [
+            0.438503,
+            1.0
+          ],
+          "pred": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.438503,
+            1.0
+          ],
+          "recalled": 3,
+          "tp_p": 3,
+          "tp_r": 3,
+          "typed": false
+        }
+      },
+      "macro": {
+        "f1": 0.850246,
+        "precision": 0.814687,
+        "recall": 0.955126,
+        "types": 20
+      },
+      "micro": {
+        "exact_boundary": 295,
+        "exact_boundary_rate": 0.996622,
+        "f1": 0.864234,
+        "gold": 312,
+        "matcher": "containment",
+        "precision": 0.793566,
+        "precision_ci": [
+          0.749599,
+          0.831548
+        ],
+        "pred": 373,
+        "recall": 0.948718,
+        "recall_ci": [
+          0.91833,
+          0.968191
+        ],
+        "recalled": 296,
+        "tp_p": 296,
+        "tp_r": 296,
+        "typed": false
+      }
+    },
+    "exact": {
+      "by_bucket": {
+        "2k_8k": {
+          "macro": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "types": 1
+          },
+          "micro": {
+            "exact_boundary": 0,
+            "exact_boundary_rate": null,
+            "f1": null,
+            "gold": 3,
+            "matcher": "exact",
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "pred": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.561497
+            ],
+            "recalled": 0,
+            "tp_p": 0,
+            "tp_r": 0,
+            "typed": false
+          },
+          "rows": 6
+        },
+        "64k_128k": {
+          "macro": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "types": 1
+          },
+          "micro": {
+            "exact_boundary": 0,
+            "exact_boundary_rate": null,
+            "f1": null,
+            "gold": 3,
+            "matcher": "exact",
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "pred": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.561497
+            ],
+            "recalled": 0,
+            "tp_p": 0,
+            "tp_r": 0,
+            "typed": false
+          },
+          "rows": 6
+        },
+        "le_2k": {
+          "macro": {
+            "f1": 0.852561,
+            "precision": 0.808437,
+            "recall": 0.960417,
+            "types": 20
+          },
+          "micro": {
+            "exact_boundary": 295,
+            "exact_boundary_rate": 1.0,
+            "f1": 0.868925,
+            "gold": 306,
+            "matcher": "exact",
+            "precision": 0.790885,
+            "precision_ci": [
+              0.746753,
+              0.829086
+            ],
+            "pred": 373,
+            "recall": 0.964052,
+            "recall_ci": [
+              0.936787,
+              0.979811
+            ],
+            "recalled": 295,
+            "tp_p": 295,
+            "tp_r": 295,
+            "typed": false
+          },
+          "rows": 532
+        }
+      },
+      "by_type": {
+        "AADHAAR": {
+          "exact_boundary": 10,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.54054,
+          "gold": 27,
+          "matcher": "exact",
+          "precision": 1.0,
+          "precision_ci": [
+            0.722467,
+            1.0
+          ],
+          "pred": 10,
+          "recall": 0.37037,
+          "recall_ci": [
+            0.215325,
+            0.557708
+          ],
+          "recalled": 10,
+          "tp_p": 10,
+          "tp_r": 10,
+          "typed": false
+        },
+        "ACCOUNT": {
+          "exact_boundary": 16,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.561404,
+          "gold": 16,
+          "matcher": "exact",
+          "precision": 0.390244,
+          "precision_ci": [
+            0.256561,
+            0.542731
+          ],
+          "pred": 41,
+          "recall": 1.0,
+          "recall_ci": [
+            0.806392,
+            1.0
+          ],
+          "recalled": 16,
+          "tp_p": 16,
+          "tp_r": 16,
+          "typed": false
+        },
+        "ADDRESS": {
+          "exact_boundary": 1,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.5,
+          "gold": 1,
+          "matcher": "exact",
+          "precision": 0.333333,
+          "precision_ci": [
+            0.061492,
+            0.79234
+          ],
+          "pred": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.206549,
+            1.0
+          ],
+          "recalled": 1,
+          "tp_p": 1,
+          "tp_r": 1,
+          "typed": false
+        },
+        "BOID": {
+          "exact_boundary": 5,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.909091,
+          "gold": 5,
+          "matcher": "exact",
+          "precision": 0.833333,
+          "precision_ci": [
+            0.436497,
+            0.969947
+          ],
+          "pred": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.565518,
+            1.0
+          ],
+          "recalled": 5,
+          "tp_p": 5,
+          "tp_r": 5,
+          "typed": false
+        },
+        "CARD": {
+          "exact_boundary": 24,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.888889,
+          "gold": 28,
+          "matcher": "exact",
+          "precision": 0.923077,
+          "precision_ci": [
+            0.758584,
+            0.978645
+          ],
+          "pred": 26,
+          "recall": 0.857143,
+          "recall_ci": [
+            0.685102,
+            0.94301
+          ],
+          "recalled": 24,
+          "tp_p": 24,
+          "tp_r": 24,
+          "typed": false
+        },
+        "CKYC": {
+          "exact_boundary": 7,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.875,
+          "gold": 8,
+          "matcher": "exact",
+          "precision": 0.875,
+          "precision_ci": [
+            0.529112,
+            0.977583
+          ],
+          "pred": 8,
+          "recall": 0.875,
+          "recall_ci": [
+            0.529112,
+            0.977583
+          ],
+          "recalled": 7,
+          "tp_p": 7,
+          "tp_r": 7,
+          "typed": false
+        },
+        "DOB": {
+          "exact_boundary": 1,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 1,
+          "matcher": "exact",
+          "precision": 1.0,
+          "precision_ci": [
+            0.206549,
+            1.0
+          ],
+          "pred": 1,
+          "recall": 1.0,
+          "recall_ci": [
+            0.206549,
+            1.0
+          ],
+          "recalled": 1,
+          "tp_p": 1,
+          "tp_r": 1,
+          "typed": false
+        },
+        "DRIVING_LICENCE": {
+          "exact_boundary": 3,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 3,
+          "matcher": "exact",
+          "precision": 1.0,
+          "precision_ci": [
+            0.438503,
+            1.0
+          ],
+          "pred": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.438503,
+            1.0
+          ],
+          "recalled": 3,
+          "tp_p": 3,
+          "tp_r": 3,
+          "typed": false
+        },
+        "EMAIL": {
+          "exact_boundary": 9,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 9,
+          "matcher": "exact",
+          "precision": 1.0,
+          "precision_ci": [
+            0.700855,
+            1.0
+          ],
+          "pred": 9,
+          "recall": 1.0,
+          "recall_ci": [
+            0.700855,
+            1.0
+          ],
+          "recalled": 9,
+          "tp_p": 9,
+          "tp_r": 9,
+          "typed": false
+        },
+        "EPIC": {
+          "exact_boundary": 2,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 2,
+          "matcher": "exact",
+          "precision": 1.0,
+          "precision_ci": [
+            0.34238,
+            1.0
+          ],
+          "pred": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.34238,
+            1.0
+          ],
+          "recalled": 2,
+          "tp_p": 2,
+          "tp_r": 2,
+          "typed": false
+        },
+        "GSTIN": {
+          "exact_boundary": 44,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 44,
+          "matcher": "exact",
+          "precision": 1.0,
+          "precision_ci": [
+            0.919704,
+            1.0
+          ],
+          "pred": 44,
+          "recall": 1.0,
+          "recall_ci": [
+            0.919704,
+            1.0
+          ],
+          "recalled": 44,
+          "tp_p": 44,
+          "tp_r": 44,
+          "typed": false
+        },
+        "IFSC": {
+          "exact_boundary": 5,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.588236,
+          "gold": 5,
+          "matcher": "exact",
+          "precision": 0.416667,
+          "precision_ci": [
+            0.19326,
+            0.680489
+          ],
+          "pred": 12,
+          "recall": 1.0,
+          "recall_ci": [
+            0.565518,
+            1.0
+          ],
+          "recalled": 5,
+          "tp_p": 5,
+          "tp_r": 5,
+          "typed": false
+        },
+        "NAME": {
+          "exact_boundary": 21,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.84,
+          "gold": 21,
+          "matcher": "exact",
+          "precision": 0.724138,
+          "precision_ci": [
+            0.542829,
+            0.853012
+          ],
+          "pred": 29,
+          "recall": 1.0,
+          "recall_ci": [
+            0.845361,
+            1.0
+          ],
+          "recalled": 21,
+          "tp_p": 21,
+          "tp_r": 21,
+          "typed": false
+        },
+        "PAN": {
+          "exact_boundary": 28,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.811594,
+          "gold": 28,
+          "matcher": "exact",
+          "precision": 0.682927,
+          "precision_ci": [
+            0.530158,
+            0.804354
+          ],
+          "pred": 41,
+          "recall": 1.0,
+          "recall_ci": [
+            0.879357,
+            1.0
+          ],
+          "recalled": 28,
+          "tp_p": 28,
+          "tp_r": 28,
+          "typed": false
+        },
+        "PASSPORT": {
+          "exact_boundary": 3,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.857143,
+          "gold": 3,
+          "matcher": "exact",
+          "precision": 0.75,
+          "precision_ci": [
+            0.300642,
+            0.954413
+          ],
+          "pred": 4,
+          "recall": 1.0,
+          "recall_ci": [
+            0.438503,
+            1.0
+          ],
+          "recalled": 3,
+          "tp_p": 3,
+          "tp_r": 3,
+          "typed": false
+        },
+        "PHONE": {
+          "exact_boundary": 18,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.837209,
+          "gold": 18,
+          "matcher": "exact",
+          "precision": 0.72,
+          "precision_ci": [
+            0.524234,
+            0.857161
+          ],
+          "pred": 25,
+          "recall": 1.0,
+          "recall_ci": [
+            0.824121,
+            1.0
+          ],
+          "recalled": 18,
+          "tp_p": 18,
+          "tp_r": 18,
+          "typed": false
+        },
+        "SECRET": {
+          "exact_boundary": 51,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.902655,
+          "gold": 51,
+          "matcher": "exact",
+          "precision": 0.822581,
+          "precision_ci": [
+            0.709584,
+            0.897936
+          ],
+          "pred": 62,
+          "recall": 1.0,
+          "recall_ci": [
+            0.929953,
+            1.0
+          ],
+          "recalled": 51,
+          "tp_p": 51,
+          "tp_r": 51,
+          "typed": false
+        },
+        "UAN": {
+          "exact_boundary": 4,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.888889,
+          "gold": 4,
+          "matcher": "exact",
+          "precision": 0.8,
+          "precision_ci": [
+            0.375535,
+            0.963776
+          ],
+          "pred": 5,
+          "recall": 1.0,
+          "recall_ci": [
+            0.510109,
+            1.0
+          ],
+          "recalled": 4,
+          "tp_p": 4,
+          "tp_r": 4,
+          "typed": false
+        },
+        "UPI": {
+          "exact_boundary": 35,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.945946,
+          "gold": 35,
+          "matcher": "exact",
+          "precision": 0.897436,
+          "precision_ci": [
+            0.764211,
+            0.959387
+          ],
+          "pred": 39,
+          "recall": 1.0,
+          "recall_ci": [
+            0.901099,
+            1.0
+          ],
+          "recalled": 35,
+          "tp_p": 35,
+          "tp_r": 35,
+          "typed": false
+        },
+        "VID": {
+          "exact_boundary": 3,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 3,
+          "matcher": "exact",
+          "precision": 1.0,
+          "precision_ci": [
+            0.438503,
+            1.0
+          ],
+          "pred": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.438503,
+            1.0
+          ],
+          "recalled": 3,
+          "tp_p": 3,
+          "tp_r": 3,
+          "typed": false
+        }
+      },
+      "macro": {
+        "f1": 0.84733,
+        "precision": 0.808437,
+        "recall": 0.955126,
+        "types": 20
+      },
+      "micro": {
+        "exact_boundary": 295,
+        "exact_boundary_rate": 1.0,
+        "f1": 0.861314,
+        "gold": 312,
+        "matcher": "exact",
+        "precision": 0.790885,
+        "precision_ci": [
+          0.746753,
+          0.829086
+        ],
+        "pred": 373,
+        "recall": 0.945513,
+        "recall_ci": [
+          0.914483,
+          0.965706
+        ],
+        "recalled": 295,
+        "tp_p": 295,
+        "tp_r": 295,
+        "typed": false
+      }
+    },
+    "partial": {
+      "by_bucket": {
+        "2k_8k": {
+          "macro": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "types": 1
+          },
+          "micro": {
+            "exact_boundary": 0,
+            "exact_boundary_rate": null,
+            "f1": null,
+            "gold": 3,
+            "matcher": "partial",
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "pred": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.561497
+            ],
+            "recalled": 0,
+            "tp_p": 0,
+            "tp_r": 0,
+            "typed": true
+          },
+          "rows": 6
+        },
+        "64k_128k": {
+          "macro": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "types": 1
+          },
+          "micro": {
+            "exact_boundary": 0,
+            "exact_boundary_rate": null,
+            "f1": null,
+            "gold": 3,
+            "matcher": "partial",
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "pred": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.561497
+            ],
+            "recalled": 0,
+            "tp_p": 0,
+            "tp_r": 0,
+            "typed": true
+          },
+          "rows": 6
+        },
+        "le_2k": {
+          "macro": {
+            "f1": 0.858811,
+            "precision": 0.814687,
+            "recall": 0.966667,
+            "types": 20
+          },
+          "micro": {
+            "exact_boundary": 290,
+            "exact_boundary_rate": 0.996564,
+            "f1": 0.857143,
+            "gold": 306,
+            "matcher": "partial",
+            "precision": 0.780161,
+            "precision_ci": [
+              0.735394,
+              0.819216
+            ],
+            "pred": 373,
+            "recall": 0.95098,
+            "recall_ci": [
+              0.920707,
+              0.970072
+            ],
+            "recalled": 291,
+            "tp_p": 291,
+            "tp_r": 291,
+            "typed": true
+          },
+          "rows": 532
+        }
+      },
+      "by_type": {
+        "AADHAAR": {
+          "exact_boundary": 10,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.54054,
+          "gold": 27,
+          "matcher": "partial",
+          "precision": 1.0,
+          "precision_ci": [
+            0.722467,
+            1.0
+          ],
+          "pred": 10,
+          "recall": 0.37037,
+          "recall_ci": [
+            0.215325,
+            0.557708
+          ],
+          "recalled": 10,
+          "tp_p": 10,
+          "tp_r": 10,
+          "typed": true
+        },
+        "ACCOUNT": {
+          "exact_boundary": 16,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.561404,
+          "gold": 16,
+          "matcher": "partial",
+          "precision": 0.390244,
+          "precision_ci": [
+            0.256561,
+            0.542731
+          ],
+          "pred": 41,
+          "recall": 1.0,
+          "recall_ci": [
+            0.806392,
+            1.0
+          ],
+          "recalled": 16,
+          "tp_p": 16,
+          "tp_r": 16,
+          "typed": true
+        },
+        "ADDRESS": {
+          "exact_boundary": 1,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.5,
+          "gold": 1,
+          "matcher": "partial",
+          "precision": 0.333333,
+          "precision_ci": [
+            0.061492,
+            0.79234
+          ],
+          "pred": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.206549,
+            1.0
+          ],
+          "recalled": 1,
+          "tp_p": 1,
+          "tp_r": 1,
+          "typed": true
+        },
+        "BOID": {
+          "exact_boundary": 5,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.909091,
+          "gold": 5,
+          "matcher": "partial",
+          "precision": 0.833333,
+          "precision_ci": [
+            0.436497,
+            0.969947
+          ],
+          "pred": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.565518,
+            1.0
+          ],
+          "recalled": 5,
+          "tp_p": 5,
+          "tp_r": 5,
+          "typed": true
+        },
+        "CARD": {
+          "exact_boundary": 24,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.888889,
+          "gold": 28,
+          "matcher": "partial",
+          "precision": 0.923077,
+          "precision_ci": [
+            0.758584,
+            0.978645
+          ],
+          "pred": 26,
+          "recall": 0.857143,
+          "recall_ci": [
+            0.685102,
+            0.94301
+          ],
+          "recalled": 24,
+          "tp_p": 24,
+          "tp_r": 24,
+          "typed": true
+        },
+        "CKYC": {
+          "exact_boundary": 7,
+          "exact_boundary_rate": 0.875,
+          "f1": 1.0,
+          "gold": 8,
+          "matcher": "partial",
+          "precision": 1.0,
+          "precision_ci": [
+            0.675592,
+            1.0
+          ],
+          "pred": 8,
+          "recall": 1.0,
+          "recall_ci": [
+            0.675592,
+            1.0
+          ],
+          "recalled": 8,
+          "tp_p": 8,
+          "tp_r": 8,
+          "typed": true
+        },
+        "DOB": {
+          "exact_boundary": 1,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 1,
+          "matcher": "partial",
+          "precision": 1.0,
+          "precision_ci": [
+            0.206549,
+            1.0
+          ],
+          "pred": 1,
+          "recall": 1.0,
+          "recall_ci": [
+            0.206549,
+            1.0
+          ],
+          "recalled": 1,
+          "tp_p": 1,
+          "tp_r": 1,
+          "typed": true
+        },
+        "DRIVING_LICENCE": {
+          "exact_boundary": 3,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 3,
+          "matcher": "partial",
+          "precision": 1.0,
+          "precision_ci": [
+            0.438503,
+            1.0
+          ],
+          "pred": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.438503,
+            1.0
+          ],
+          "recalled": 3,
+          "tp_p": 3,
+          "tp_r": 3,
+          "typed": true
+        },
+        "EMAIL": {
+          "exact_boundary": 9,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 9,
+          "matcher": "partial",
+          "precision": 1.0,
+          "precision_ci": [
+            0.700855,
+            1.0
+          ],
+          "pred": 9,
+          "recall": 1.0,
+          "recall_ci": [
+            0.700855,
+            1.0
+          ],
+          "recalled": 9,
+          "tp_p": 9,
+          "tp_r": 9,
+          "typed": true
+        },
+        "EPIC": {
+          "exact_boundary": 2,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 2,
+          "matcher": "partial",
+          "precision": 1.0,
+          "precision_ci": [
+            0.34238,
+            1.0
+          ],
+          "pred": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.34238,
+            1.0
+          ],
+          "recalled": 2,
+          "tp_p": 2,
+          "tp_r": 2,
+          "typed": true
+        },
+        "GSTIN": {
+          "exact_boundary": 44,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 44,
+          "matcher": "partial",
+          "precision": 1.0,
+          "precision_ci": [
+            0.919704,
+            1.0
+          ],
+          "pred": 44,
+          "recall": 1.0,
+          "recall_ci": [
+            0.919704,
+            1.0
+          ],
+          "recalled": 44,
+          "tp_p": 44,
+          "tp_r": 44,
+          "typed": true
+        },
+        "IFSC": {
+          "exact_boundary": 5,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.588236,
+          "gold": 5,
+          "matcher": "partial",
+          "precision": 0.416667,
+          "precision_ci": [
+            0.19326,
+            0.680489
+          ],
+          "pred": 12,
+          "recall": 1.0,
+          "recall_ci": [
+            0.565518,
+            1.0
+          ],
+          "recalled": 5,
+          "tp_p": 5,
+          "tp_r": 5,
+          "typed": true
+        },
+        "NAME": {
+          "exact_boundary": 21,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.84,
+          "gold": 21,
+          "matcher": "partial",
+          "precision": 0.724138,
+          "precision_ci": [
+            0.542829,
+            0.853012
+          ],
+          "pred": 29,
+          "recall": 1.0,
+          "recall_ci": [
+            0.845361,
+            1.0
+          ],
+          "recalled": 21,
+          "tp_p": 21,
+          "tp_r": 21,
+          "typed": true
+        },
+        "PAN": {
+          "exact_boundary": 28,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.811594,
+          "gold": 28,
+          "matcher": "partial",
+          "precision": 0.682927,
+          "precision_ci": [
+            0.530158,
+            0.804354
+          ],
+          "pred": 41,
+          "recall": 1.0,
+          "recall_ci": [
+            0.879357,
+            1.0
+          ],
+          "recalled": 28,
+          "tp_p": 28,
+          "tp_r": 28,
+          "typed": true
+        },
+        "PASSPORT": {
+          "exact_boundary": 3,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.857143,
+          "gold": 3,
+          "matcher": "partial",
+          "precision": 0.75,
+          "precision_ci": [
+            0.300642,
+            0.954413
+          ],
+          "pred": 4,
+          "recall": 1.0,
+          "recall_ci": [
+            0.438503,
+            1.0
+          ],
+          "recalled": 3,
+          "tp_p": 3,
+          "tp_r": 3,
+          "typed": true
+        },
+        "PHONE": {
+          "exact_boundary": 18,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.837209,
+          "gold": 18,
+          "matcher": "partial",
+          "precision": 0.72,
+          "precision_ci": [
+            0.524234,
+            0.857161
+          ],
+          "pred": 25,
+          "recall": 1.0,
+          "recall_ci": [
+            0.824121,
+            1.0
+          ],
+          "recalled": 18,
+          "tp_p": 18,
+          "tp_r": 18,
+          "typed": true
+        },
+        "SECRET": {
+          "exact_boundary": 51,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.902655,
+          "gold": 51,
+          "matcher": "partial",
+          "precision": 0.822581,
+          "precision_ci": [
+            0.709584,
+            0.897936
+          ],
+          "pred": 62,
+          "recall": 1.0,
+          "recall_ci": [
+            0.929953,
+            1.0
+          ],
+          "recalled": 51,
+          "tp_p": 51,
+          "tp_r": 51,
+          "typed": true
+        },
+        "UAN": {
+          "exact_boundary": 4,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.888889,
+          "gold": 4,
+          "matcher": "partial",
+          "precision": 0.8,
+          "precision_ci": [
+            0.375535,
+            0.963776
+          ],
+          "pred": 5,
+          "recall": 1.0,
+          "recall_ci": [
+            0.510109,
+            1.0
+          ],
+          "recalled": 4,
+          "tp_p": 4,
+          "tp_r": 4,
+          "typed": true
+        },
+        "UPI": {
+          "exact_boundary": 35,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.945946,
+          "gold": 35,
+          "matcher": "partial",
+          "precision": 0.897436,
+          "precision_ci": [
+            0.764211,
+            0.959387
+          ],
+          "pred": 39,
+          "recall": 1.0,
+          "recall_ci": [
+            0.901099,
+            1.0
+          ],
+          "recalled": 35,
+          "tp_p": 35,
+          "tp_r": 35,
+          "typed": true
+        },
+        "VID": {
+          "exact_boundary": 3,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 3,
+          "matcher": "partial",
+          "precision": 1.0,
+          "precision_ci": [
+            0.438503,
+            1.0
+          ],
+          "pred": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.438503,
+            1.0
+          ],
+          "recalled": 3,
+          "tp_p": 3,
+          "tp_r": 3,
+          "typed": true
+        }
+      },
+      "macro": {
+        "f1": 0.85358,
+        "precision": 0.814687,
+        "recall": 0.961376,
+        "types": 20
+      },
+      "micro": {
+        "exact_boundary": 290,
+        "exact_boundary_rate": 0.996564,
+        "f1": 0.849635,
+        "gold": 312,
+        "matcher": "partial",
+        "precision": 0.780161,
+        "precision_ci": [
+          0.735394,
+          0.819216
+        ],
+        "pred": 373,
+        "recall": 0.932692,
+        "recall_ci": [
+          0.899301,
+          0.955558
+        ],
+        "recalled": 291,
+        "tp_p": 291,
+        "tp_r": 291,
+        "typed": true
+      }
+    },
+    "strict": {
+      "by_bucket": {
+        "2k_8k": {
+          "macro": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "types": 1
+          },
+          "micro": {
+            "exact_boundary": 0,
+            "exact_boundary_rate": null,
+            "f1": null,
+            "gold": 3,
+            "matcher": "strict",
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "pred": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.561497
+            ],
+            "recalled": 0,
+            "tp_p": 0,
+            "tp_r": 0,
+            "typed": true
+          },
+          "rows": 6
+        },
+        "64k_128k": {
+          "macro": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "types": 1
+          },
+          "micro": {
+            "exact_boundary": 0,
+            "exact_boundary_rate": null,
+            "f1": null,
+            "gold": 3,
+            "matcher": "strict",
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "pred": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.561497
+            ],
+            "recalled": 0,
+            "tp_p": 0,
+            "tp_r": 0,
+            "typed": true
+          },
+          "rows": 6
+        },
+        "le_2k": {
+          "macro": {
+            "f1": 0.852561,
+            "precision": 0.808437,
+            "recall": 0.960417,
+            "types": 20
+          },
+          "micro": {
+            "exact_boundary": 290,
+            "exact_boundary_rate": 1.0,
+            "f1": 0.854197,
+            "gold": 306,
+            "matcher": "strict",
+            "precision": 0.77748,
+            "precision_ci": [
+              0.732561,
+              0.816741
+            ],
+            "pred": 373,
+            "recall": 0.947712,
+            "recall_ci": [
+              0.916761,
+              0.967562
+            ],
+            "recalled": 290,
+            "tp_p": 290,
+            "tp_r": 290,
+            "typed": true
+          },
+          "rows": 532
+        }
+      },
+      "by_type": {
+        "AADHAAR": {
+          "exact_boundary": 10,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.54054,
+          "gold": 27,
+          "matcher": "strict",
+          "precision": 1.0,
+          "precision_ci": [
+            0.722467,
+            1.0
+          ],
+          "pred": 10,
+          "recall": 0.37037,
+          "recall_ci": [
+            0.215325,
+            0.557708
+          ],
+          "recalled": 10,
+          "tp_p": 10,
+          "tp_r": 10,
+          "typed": true
+        },
+        "ACCOUNT": {
+          "exact_boundary": 16,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.561404,
+          "gold": 16,
+          "matcher": "strict",
+          "precision": 0.390244,
+          "precision_ci": [
+            0.256561,
+            0.542731
+          ],
+          "pred": 41,
+          "recall": 1.0,
+          "recall_ci": [
+            0.806392,
+            1.0
+          ],
+          "recalled": 16,
+          "tp_p": 16,
+          "tp_r": 16,
+          "typed": true
+        },
+        "ADDRESS": {
+          "exact_boundary": 1,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.5,
+          "gold": 1,
+          "matcher": "strict",
+          "precision": 0.333333,
+          "precision_ci": [
+            0.061492,
+            0.79234
+          ],
+          "pred": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.206549,
+            1.0
+          ],
+          "recalled": 1,
+          "tp_p": 1,
+          "tp_r": 1,
+          "typed": true
+        },
+        "BOID": {
+          "exact_boundary": 5,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.909091,
+          "gold": 5,
+          "matcher": "strict",
+          "precision": 0.833333,
+          "precision_ci": [
+            0.436497,
+            0.969947
+          ],
+          "pred": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.565518,
+            1.0
+          ],
+          "recalled": 5,
+          "tp_p": 5,
+          "tp_r": 5,
+          "typed": true
+        },
+        "CARD": {
+          "exact_boundary": 24,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.888889,
+          "gold": 28,
+          "matcher": "strict",
+          "precision": 0.923077,
+          "precision_ci": [
+            0.758584,
+            0.978645
+          ],
+          "pred": 26,
+          "recall": 0.857143,
+          "recall_ci": [
+            0.685102,
+            0.94301
+          ],
+          "recalled": 24,
+          "tp_p": 24,
+          "tp_r": 24,
+          "typed": true
+        },
+        "CKYC": {
+          "exact_boundary": 7,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.875,
+          "gold": 8,
+          "matcher": "strict",
+          "precision": 0.875,
+          "precision_ci": [
+            0.529112,
+            0.977583
+          ],
+          "pred": 8,
+          "recall": 0.875,
+          "recall_ci": [
+            0.529112,
+            0.977583
+          ],
+          "recalled": 7,
+          "tp_p": 7,
+          "tp_r": 7,
+          "typed": true
+        },
+        "DOB": {
+          "exact_boundary": 1,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 1,
+          "matcher": "strict",
+          "precision": 1.0,
+          "precision_ci": [
+            0.206549,
+            1.0
+          ],
+          "pred": 1,
+          "recall": 1.0,
+          "recall_ci": [
+            0.206549,
+            1.0
+          ],
+          "recalled": 1,
+          "tp_p": 1,
+          "tp_r": 1,
+          "typed": true
+        },
+        "DRIVING_LICENCE": {
+          "exact_boundary": 3,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 3,
+          "matcher": "strict",
+          "precision": 1.0,
+          "precision_ci": [
+            0.438503,
+            1.0
+          ],
+          "pred": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.438503,
+            1.0
+          ],
+          "recalled": 3,
+          "tp_p": 3,
+          "tp_r": 3,
+          "typed": true
+        },
+        "EMAIL": {
+          "exact_boundary": 9,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 9,
+          "matcher": "strict",
+          "precision": 1.0,
+          "precision_ci": [
+            0.700855,
+            1.0
+          ],
+          "pred": 9,
+          "recall": 1.0,
+          "recall_ci": [
+            0.700855,
+            1.0
+          ],
+          "recalled": 9,
+          "tp_p": 9,
+          "tp_r": 9,
+          "typed": true
+        },
+        "EPIC": {
+          "exact_boundary": 2,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 2,
+          "matcher": "strict",
+          "precision": 1.0,
+          "precision_ci": [
+            0.34238,
+            1.0
+          ],
+          "pred": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.34238,
+            1.0
+          ],
+          "recalled": 2,
+          "tp_p": 2,
+          "tp_r": 2,
+          "typed": true
+        },
+        "GSTIN": {
+          "exact_boundary": 44,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 44,
+          "matcher": "strict",
+          "precision": 1.0,
+          "precision_ci": [
+            0.919704,
+            1.0
+          ],
+          "pred": 44,
+          "recall": 1.0,
+          "recall_ci": [
+            0.919704,
+            1.0
+          ],
+          "recalled": 44,
+          "tp_p": 44,
+          "tp_r": 44,
+          "typed": true
+        },
+        "IFSC": {
+          "exact_boundary": 5,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.588236,
+          "gold": 5,
+          "matcher": "strict",
+          "precision": 0.416667,
+          "precision_ci": [
+            0.19326,
+            0.680489
+          ],
+          "pred": 12,
+          "recall": 1.0,
+          "recall_ci": [
+            0.565518,
+            1.0
+          ],
+          "recalled": 5,
+          "tp_p": 5,
+          "tp_r": 5,
+          "typed": true
+        },
+        "NAME": {
+          "exact_boundary": 21,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.84,
+          "gold": 21,
+          "matcher": "strict",
+          "precision": 0.724138,
+          "precision_ci": [
+            0.542829,
+            0.853012
+          ],
+          "pred": 29,
+          "recall": 1.0,
+          "recall_ci": [
+            0.845361,
+            1.0
+          ],
+          "recalled": 21,
+          "tp_p": 21,
+          "tp_r": 21,
+          "typed": true
+        },
+        "PAN": {
+          "exact_boundary": 28,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.811594,
+          "gold": 28,
+          "matcher": "strict",
+          "precision": 0.682927,
+          "precision_ci": [
+            0.530158,
+            0.804354
+          ],
+          "pred": 41,
+          "recall": 1.0,
+          "recall_ci": [
+            0.879357,
+            1.0
+          ],
+          "recalled": 28,
+          "tp_p": 28,
+          "tp_r": 28,
+          "typed": true
+        },
+        "PASSPORT": {
+          "exact_boundary": 3,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.857143,
+          "gold": 3,
+          "matcher": "strict",
+          "precision": 0.75,
+          "precision_ci": [
+            0.300642,
+            0.954413
+          ],
+          "pred": 4,
+          "recall": 1.0,
+          "recall_ci": [
+            0.438503,
+            1.0
+          ],
+          "recalled": 3,
+          "tp_p": 3,
+          "tp_r": 3,
+          "typed": true
+        },
+        "PHONE": {
+          "exact_boundary": 18,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.837209,
+          "gold": 18,
+          "matcher": "strict",
+          "precision": 0.72,
+          "precision_ci": [
+            0.524234,
+            0.857161
+          ],
+          "pred": 25,
+          "recall": 1.0,
+          "recall_ci": [
+            0.824121,
+            1.0
+          ],
+          "recalled": 18,
+          "tp_p": 18,
+          "tp_r": 18,
+          "typed": true
+        },
+        "SECRET": {
+          "exact_boundary": 51,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.902655,
+          "gold": 51,
+          "matcher": "strict",
+          "precision": 0.822581,
+          "precision_ci": [
+            0.709584,
+            0.897936
+          ],
+          "pred": 62,
+          "recall": 1.0,
+          "recall_ci": [
+            0.929953,
+            1.0
+          ],
+          "recalled": 51,
+          "tp_p": 51,
+          "tp_r": 51,
+          "typed": true
+        },
+        "UAN": {
+          "exact_boundary": 4,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.888889,
+          "gold": 4,
+          "matcher": "strict",
+          "precision": 0.8,
+          "precision_ci": [
+            0.375535,
+            0.963776
+          ],
+          "pred": 5,
+          "recall": 1.0,
+          "recall_ci": [
+            0.510109,
+            1.0
+          ],
+          "recalled": 4,
+          "tp_p": 4,
+          "tp_r": 4,
+          "typed": true
+        },
+        "UPI": {
+          "exact_boundary": 35,
+          "exact_boundary_rate": 1.0,
+          "f1": 0.945946,
+          "gold": 35,
+          "matcher": "strict",
+          "precision": 0.897436,
+          "precision_ci": [
+            0.764211,
+            0.959387
+          ],
+          "pred": 39,
+          "recall": 1.0,
+          "recall_ci": [
+            0.901099,
+            1.0
+          ],
+          "recalled": 35,
+          "tp_p": 35,
+          "tp_r": 35,
+          "typed": true
+        },
+        "VID": {
+          "exact_boundary": 3,
+          "exact_boundary_rate": 1.0,
+          "f1": 1.0,
+          "gold": 3,
+          "matcher": "strict",
+          "precision": 1.0,
+          "precision_ci": [
+            0.438503,
+            1.0
+          ],
+          "pred": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.438503,
+            1.0
+          ],
+          "recalled": 3,
+          "tp_p": 3,
+          "tp_r": 3,
+          "typed": true
+        }
+      },
+      "macro": {
+        "f1": 0.84733,
+        "precision": 0.808437,
+        "recall": 0.955126,
+        "types": 20
+      },
+      "micro": {
+        "exact_boundary": 290,
+        "exact_boundary_rate": 1.0,
+        "f1": 0.846715,
+        "gold": 312,
+        "matcher": "strict",
+        "precision": 0.77748,
+        "precision_ci": [
+          0.732561,
+          0.816741
+        ],
+        "pred": 373,
+        "recall": 0.929487,
+        "recall_ci": [
+          0.895551,
+          0.952976
+        ],
+        "recalled": 290,
+        "tp_p": 290,
+        "tp_r": 290,
+        "typed": true
+      }
+    }
+  },
+  "taxonomy": {
+    "other": "OTHER",
+    "sha256": "1bd3fb88ffdd26c97f319f9bfe06ea06bccbc8e66b7438698501c355f6394e20",
+    "version": "v5.1.2"
+  }
+}

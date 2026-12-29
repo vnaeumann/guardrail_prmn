@@ -1,0 +1,22 @@
+{
+  "providers": [
+    {
+      "name": "cloud-a",
+      "base_url": "https://api.example-cloud.invalid/v1",
+      "model": "cloud-a-model",
+      "lanes": ["clean", "mask"],
+      "input_cost": 1.0,
+      "output_cost": 2.0,
+      "api_key_env": "CLOUD_A_API_KEY"
+    }
+  ],
+  "allowed_cloud_hosts": ["api.example-cloud.invalid"],
+  "allowed_local_hosts": [],
+  "auth_tokens": {"replace-with-a-long-random-token": "alice"},
+  "org_codenames": ["Project Falcon"],
+  "org_action": "mask",
+  "profile": "code",
+  "rescan_outbound": true,
+  "audit_path": "audit/gateway.jsonl",
+  "vault_path": "audit/vault.json"
+}

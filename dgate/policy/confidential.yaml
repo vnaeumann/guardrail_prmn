@@ -1,0 +1,4 @@
+# Org-confidential terms. Matching is case-insensitive and whole-word.
+# Add project, client and system names that must never reach a cloud model.
+# This file is safe to commit: it holds names, not secrets.
+terms: []

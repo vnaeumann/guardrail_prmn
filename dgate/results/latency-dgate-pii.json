@@ -1,0 +1,60 @@
+{
+  "benchmark": "dgate warm-process latency (window caches cleared before each timed call)",
+  "cache_policy": "clear SLM window cache before each timed call; models stay warm",
+  "error_notes": [],
+  "layers": {},
+  "load_ms": {
+    "gliner": 3642.0,
+    "mobert8": 3463.5,
+    "slm": 9986.6
+  },
+  "prompt_kind": "pii",
+  "sizes": [
+    {
+      "actual_bytes": 4096,
+      "reps": 6,
+      "target_kb": 4
+    },
+    {
+      "actual_bytes": 65536,
+      "reps": 4,
+      "target_kb": 64
+    },
+    {
+      "actual_bytes": 131072,
+      "reps": 3,
+      "target_kb": 128
+    }
+  ],
+  "systems": {
+    "default_gated": {
+      "128": {
+        "errors": 0,
+        "max_ms": 15681.16,
+        "mean_ms": 15560.98,
+        "min_ms": 15496.09,
+        "n": 3,
+        "p50_ms": 15505.7,
+        "p95_ms": 15681.16
+      },
+      "4": {
+        "errors": 0,
+        "max_ms": 3416.3,
+        "mean_ms": 3159.8,
+        "min_ms": 3030.0,
+        "n": 6,
+        "p50_ms": 3086.61,
+        "p95_ms": 3416.3
+      },
+      "64": {
+        "errors": 0,
+        "max_ms": 9169.46,
+        "mean_ms": 9001.06,
+        "min_ms": 8894.83,
+        "n": 4,
+        "p50_ms": 8969.98,
+        "p95_ms": 9169.46
+      }
+    }
+  }
+}

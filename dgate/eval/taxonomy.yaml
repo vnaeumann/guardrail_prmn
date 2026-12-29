@@ -1,0 +1,296 @@
+# v5.1 canonical span taxonomy. Frozen for the v5.1 evaluation contract.
+# A change is a taxonomy_version bump and a re-score of every artifact; never
+# edit a mapping in place (the hash is what makes old tables comparable).
+taxonomy_version: "v5.1.4"
+sha256: "PLACEHOLDER"  # load_taxonomy() fills this; digest excludes this field
+
+# Every Indian identifier keeps its own canonical type so typed strict can tell
+# Aadhaar from PAN and account from card. OTHER is the sink, not a scored type.
+canonical_types:
+  - AADHAAR
+  - VID
+  - PAN
+  - GSTIN
+  - IFSC
+  - UPI
+  - CARD
+  - ACCOUNT
+  - CKYC
+  - BOID
+  - UAN
+  - EPIC
+  - PASSPORT
+  - DRIVING_LICENCE
+  - NAME
+  - ADDRESS
+  - DOB
+  - PHONE
+  - EMAIL
+  - CUSTOMER_ID
+  - IP
+  - SECRET
+  - MEDICAL_RECORD_NUMBER
+  - EMPLOYEE_ID
+  - SALARY
+  - LOAN_REFERENCE
+  - CREDIT_SCORE
+  - SSN
+  - NATIONAL_ID
+  - PII
+  - OTHER
+
+other: OTHER
+
+# Sensitivity classes are report-only. Injection is a row action, not a span
+# type: INJECTION gold spans are excluded from span metrics and scored by the
+# action layer.
+sensitivity_classes:
+  - direct_identifier
+  - quasi_identifier
+  - secret
+  - injection
+  - none
+
+sensitivity:
+  AADHAAR: direct_identifier
+  VID: direct_identifier
+  PAN: direct_identifier
+  GSTIN: direct_identifier
+  IFSC: quasi_identifier
+  UPI: direct_identifier
+  CARD: direct_identifier
+  ACCOUNT: direct_identifier
+  CKYC: direct_identifier
+  BOID: direct_identifier
+  UAN: direct_identifier
+  EPIC: direct_identifier
+  PASSPORT: direct_identifier
+  DRIVING_LICENCE: direct_identifier
+  NAME: direct_identifier
+  ADDRESS: quasi_identifier
+  DOB: quasi_identifier
+  PHONE: direct_identifier
+  EMAIL: direct_identifier
+  CUSTOMER_ID: direct_identifier
+  IP: direct_identifier
+  SECRET: secret
+  MEDICAL_RECORD_NUMBER: direct_identifier
+  EMPLOYEE_ID: direct_identifier
+  SALARY: quasi_identifier
+  LOAN_REFERENCE: direct_identifier
+  CREDIT_SCORE: quasi_identifier
+  SSN: direct_identifier
+  NATIONAL_ID: direct_identifier
+  PII: direct_identifier
+  OTHER: none
+
+notes: |
+  Typed true positive requires canonical equality. Untyped matchers (exact,
+  containment) ignore the type and are unchanged: an Aadhaar span predicted as
+  PAN is a typed strict error, an exact-boundary match, and a typed per-type
+  miss for AADHAAR and false positive for PAN.
+
+  OPF's eight labels map into the nearest canonical type: account_number to
+  ACCOUNT, private_date to DOB, private_person to NAME, private_phone to PHONE,
+  private_email to EMAIL, private_address to ADDRESS, secret to SECRET.
+  private_url has no canonical URL type in this version, so it goes to OTHER.
+
+  MEDICAL_RECORD_NUMBER, EMPLOYEE_ID, SALARY, LOAN_REFERENCE and CREDIT_SCORE
+  are canonical PII types as of v5.1.3 (additive; existing canonical labels
+  unchanged). v5.1.4 adds PII, SSN and NATIONAL_ID canonical types and the
+  runtime alias inventory under `runtime_aliases` (additive; no existing label
+  removed or retargeted). URL has no canonical URL type in this version and
+  goes to OTHER.
+  INJECTION, CONFIDENTIAL and UNSAFE are row-level classes, not span types,
+  and also go to OTHER. Any label not present in `maps` canonicalises to OTHER
+  and cannot earn a typed true positive. Gold spans that canonicalise to OTHER
+  are excluded from span scoring.
+
+  The source maps below overlap on purpose: a detector name is valid whichever
+  inventory it came from, and load_taxonomy() rejects a label that maps to two
+  different canonical types.
+
+maps:
+  # OpenAI Privacy Filter's eight labels.
+  opf:
+    account_number: ACCOUNT
+    private_address: ADDRESS
+    private_date: DOB
+    private_email: EMAIL
+    private_person: NAME
+    private_phone: PHONE
+    private_url: OTHER
+    secret: SECRET
+
+  # v3 policy/labels.yaml finding_types plus the v4.5 free-text set.
+  v3_rules:
+    AADHAAR: AADHAAR
+    VID: VID
+    PAN: PAN
+    IFSC: IFSC
+    GSTIN: GSTIN
+    UPI: UPI
+    CARD: CARD
+    PHONE: PHONE
+    EMAIL: EMAIL
+    ACCOUNT: ACCOUNT
+    CKYC: CKYC
+    BOID: BOID
+    UAN: UAN
+    PASSPORT: PASSPORT
+    EPIC: EPIC
+    DRIVING_LICENCE: DRIVING_LICENCE
+    NAME: NAME
+    ADDRESS: ADDRESS
+    DOB: DOB
+    CUSTOMER_ID: CUSTOMER_ID
+    IP: IP
+    SECRET: SECRET
+    AADHAAR_DOTTED: AADHAAR
+    HEX_SECRET: SECRET
+    BASE64_SECRET: SECRET
+    OTP: SECRET
+    CREDENTIAL_URL: SECRET
+    JWT: SECRET
+    CUSTOMER_UUID: CUSTOMER_ID
+    CUSTOMER_EVENT: CUSTOMER_ID
+    IBAN: ACCOUNT
+    PUBLIC_IP: IP
+    INJECTION: OTHER
+    CONFIDENTIAL: OTHER
+    UNSAFE: OTHER
+
+  # Runtime fusion/policy alias inventory (serve/fusion.py and
+  # policy/canonical.py) and canonical generic identifiers. Keep in sync with
+  # runtime canonicalization; row-level block aliases canonicalise to OTHER
+  # for span scoring just like INJECTION/CONFIDENTIAL/UNSAFE.
+  runtime_aliases:
+    PII: PII
+    SSN: SSN
+    SSN_NUMBER: SSN
+    NATIONAL_ID: NATIONAL_ID
+    NATIONAL_ID_NUMBER: NATIONAL_ID
+    DATE_OF_BIRTH: DOB
+    PHONE_NUMBER: PHONE
+    PHONE_NO: PHONE
+    MOBILE: PHONE
+    MOBILE_NUMBER: PHONE
+    ACCOUNT_NUMBER: ACCOUNT
+    ACCOUNT_NO: ACCOUNT
+    CARD_NUMBER: CARD
+    CREDIT_CARD: CARD
+    DEBIT_CARD: CARD
+    DL: DRIVING_LICENCE
+    DRIVING_LICENSE: DRIVING_LICENCE
+    DRIVERS_LICENSE: DRIVING_LICENCE
+    AADHAR: AADHAAR
+    AADHAR_NO: AADHAAR
+    AADHAAR_NO: AADHAAR
+    AADHAAR_NUMBER: AADHAAR
+    AADHAAR_DOTTED: AADHAAR
+    PAN_NO: PAN
+    PAN_NUMBER: PAN
+    EMAIL_ID: EMAIL
+    EMAIL_ADDRESS: EMAIL
+    UPI_ID: UPI
+    VPA: UPI
+    GSTIN_NUMBER: GSTIN
+    GST_NUMBER: GSTIN
+    IFSC_CODE: IFSC
+    PASSPORT_NO: PASSPORT
+    EPIC_NO: EPIC
+    UAN_NO: UAN
+    BOID_NO: BOID
+    CKYC_NO: CKYC
+    CUST_ID: CUSTOMER_ID
+    CUSTOMERID: CUSTOMER_ID
+    CUSTOMER_UUID: CUSTOMER_ID
+    CUSTOMER_EVENT: CUSTOMER_ID
+    CUSTOMER_NUMBER: CUSTOMER_ID
+    MRN: MEDICAL_RECORD_NUMBER
+    MEDICAL_RECORD: MEDICAL_RECORD_NUMBER
+    EMP_ID: EMPLOYEE_ID
+    LOAN_REF: LOAN_REFERENCE
+    CREDITSCORE: CREDIT_SCORE
+    IBAN: ACCOUNT
+    BANK_ACCOUNT: ACCOUNT
+    BANK_ACCOUNT_NUMBER: ACCOUNT
+    IP_ADDRESS: IP
+    PUBLIC_IP: IP
+    API_KEY: SECRET
+    CLOUD_KEY: SECRET
+    ACCESS_KEY: SECRET
+    PRIVATE_KEY: SECRET
+    PEM: SECRET
+    JWT: SECRET
+    TOKEN: SECRET
+    PASSWORD: SECRET
+    PASSWD: SECRET
+    CREDENTIAL: SECRET
+    CREDENTIALS: SECRET
+    DB_URI: SECRET
+    DATABASE_URL: SECRET
+    CONNECTION_STRING: SECRET
+    ENV: SECRET
+    ENV_FILE: SECRET
+    CLIENT_SECRET: SECRET
+    SIGNING_KEY: SECRET
+    OTP: SECRET
+    HEX_SECRET: SECRET
+    BASE64_SECRET: SECRET
+    CREDENTIAL_URL: SECRET
+    ONE_TIME_PASSWORD: SECRET
+    INJECTION_ATTACK: OTHER
+    PROMPT_INJECTION: OTHER
+
+  # v4.5 SLM quote labels. The identifiers keep their own type; financial
+  # attributes and unsupported identifiers stay OTHER by policy.
+  slm:
+    NAME: NAME
+    ADDRESS: ADDRESS
+    EMAIL: EMAIL
+    PHONE: PHONE
+    DOB: DOB
+    SECRET: SECRET
+    ACCOUNT: ACCOUNT
+    UPI: UPI
+    AADHAAR: AADHAAR
+    PAN: PAN
+    GSTIN: GSTIN
+    IFSC: IFSC
+    CARD: CARD
+    CKYC: CKYC
+    BOID: BOID
+    UAN: UAN
+    PASSPORT: PASSPORT
+    EPIC: EPIC
+    DRIVING_LICENCE: DRIVING_LICENCE
+    VID: VID
+    CUSTOMER_ID: CUSTOMER_ID
+    IP: IP
+    URL: OTHER
+    MEDICAL_RECORD_NUMBER: MEDICAL_RECORD_NUMBER
+    EMPLOYEE_ID: EMPLOYEE_ID
+    LOAN_REFERENCE: LOAN_REFERENCE
+    SALARY: SALARY
+    CREDIT_SCORE: CREDIT_SCORE
+    INJECTION: OTHER
+
+  # Indian identifier types, listed separately so the inventory can be audited
+  # against datagen/values/ without reading the wider rule map.
+  india_id:
+    AADHAAR: AADHAAR
+    VID: VID
+    PAN: PAN
+    IFSC: IFSC
+    GSTIN: GSTIN
+    UPI: UPI
+    CARD: CARD
+    ACCOUNT: ACCOUNT
+    CKYC: CKYC
+    BOID: BOID
+    UAN: UAN
+    PASSPORT: PASSPORT
+    EPIC: EPIC
+    DRIVING_LICENCE: DRIVING_LICENCE
+    CUSTOMER_ID: CUSTOMER_ID

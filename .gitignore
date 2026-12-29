@@ -1,0 +1,53 @@
+.venv/
+.venv-train/
+.venv-serve/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Generated datasets are reproducible from a seed; data/manifest.yaml records the
+# seed, row count and sha256 of every partition. Regenerate from v2/ with:
+#   python -m datagen.generate --set all --fraction 0.3 --seed 1
+**/data/train/*.jsonl
+**/data/sealed/*.jsonl
+
+# Audit log is runtime state, never committed.
+audit/
+
+# Training runs, artifacts and raw public downloads stay on the Spark.
+runs/
+models
+**/data/public/*.json
+
+# Per-project build outputs and local supplied data.
+**/dist/
+**/build/
+**/data/generated/
+**/data/supplied/*.jsonl
+**/data/supplied/raw/
+
+# Artifact archives stay on the Spark.
+*.tar.zst
+*.tar.gz
+*.zip
+
+# Local candid notes; never commit.
+truth.txt
+
+# Pre-update snapshot of v4/v4.5 (source only, no caches/runs/models).
+archive/pre-update/
+
+# v5.1 generated corpora and prediction streams stay on the Spark.
+archive/v5.1/data/edge/
+archive/v5.1/data/m1/
+archive/v5.1/data/m1-diverse/
+archive/v5.1/data/m1-seed2/
+archive/v5.1/data/m2/
+archive/v5.1/data/m2-edge/
+archive/v5.1/data/pilot/
+archive/v5.1/data/slm/
+archive/v5.1/results/*.jsonl
+
+# Local historical archive stays on this machine (183 GB; not pushed).
+archive/

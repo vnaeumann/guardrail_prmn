@@ -1,0 +1,83 @@
+{
+  "cache": {
+    "exact": false,
+    "hit": true,
+    "new_chars": 63,
+    "overlap_chars": 512,
+    "prefix_chars": 16370,
+    "scanned_chars": 575,
+    "skipped_chars": 15858
+  },
+  "cached_action": "mask",
+  "cached_delta_ms": 1439.23,
+  "combined_bytes": 16433,
+  "full_action": "mask",
+  "full_ms": 2752.88,
+  "latency_speedup_vs_full": 1.913,
+  "prefix_action": "allow",
+  "prefix_approve_ms": 782.46,
+  "prefix_bytes": 16370,
+  "same_action": true,
+  "slm_cached_findings": 0,
+  "slm_cached_scan_ms": 4.9,
+  "slm_cold_findings": 0,
+  "slm_cold_scan_ms": 2019.59,
+  "slm_window_cache": {
+    "entries": 2,
+    "evictions": 0,
+    "expired": 0,
+    "hits": 2,
+    "max_entries": 256,
+    "misses": 18,
+    "stores": 18,
+    "ttl_seconds": 900.0
+  },
+  "stats": {
+    "engine_fingerprint": "test-fp",
+    "entries": 1,
+    "evictions": 0,
+    "exact_hits": 0,
+    "expired": 0,
+    "hit_rate": 0.5,
+    "lookups": 2,
+    "max_entries": 128,
+    "misses": 1,
+    "new_chars_scanned": 16433,
+    "overlap_chars": 512,
+    "overlap_chars_scanned": 512,
+    "prefix_chars_skipped": 15858,
+    "prefix_hits": 1,
+    "scanned_chars": 16945,
+    "stores": 1,
+    "ttl_seconds": 900.0,
+    "version": "v5.1-context-cache-2"
+  },
+  "suffix_bytes": 63,
+  "trials": [
+    {
+      "cached_delta_ms": 1426.49,
+      "full_ms": 2765.04,
+      "prefix_approve_ms": 763.65
+    },
+    {
+      "cached_delta_ms": 1439.23,
+      "full_ms": 2745.52,
+      "prefix_approve_ms": 841.84
+    },
+    {
+      "cached_delta_ms": 1420.17,
+      "full_ms": 2819.03,
+      "prefix_approve_ms": 754.45
+    },
+    {
+      "cached_delta_ms": 1475.88,
+      "full_ms": 2747.09,
+      "prefix_approve_ms": 782.46
+    },
+    {
+      "cached_delta_ms": 1502.24,
+      "full_ms": 2752.88,
+      "prefix_approve_ms": 821.97
+    }
+  ]
+}

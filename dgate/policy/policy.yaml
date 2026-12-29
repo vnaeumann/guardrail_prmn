@@ -1,0 +1,32 @@
+# Runtime policy reference (v5.1). This file is documentation/metadata only:
+# serve/fusion.py, serve/app.py and policy/decision.py do not load it. The
+# executable policy is policy/decision.py plus the cost matrix in
+# policy/costs.yaml. Keep this file aligned with that runtime; do not add a
+# second action ladder here.
+
+config_version: 2
+contract_version: 1
+
+mode: enforce
+
+# Actions and outcomes come from policy/decision.py and policy/costs.yaml.
+actions: [allow, mask, route_local, block]
+outcomes: [none, low, medium, high, critical]
+
+# Hard rules enforced by policy/decision.py regardless of expected cost.
+hard_rules:
+  block_types: [INJECTION, UNSAFE, CONFIDENTIAL]
+  secrets_always_block: true
+  secrets_never_routed: true
+  secrets_never_restored: true
+  masked_spans_forbid_allow: true
+  unmaskable_sensitive_blocks: true
+  unknown_profile_keeps_route_closed: true
+
+# Profile "local" (case-insensitive) is the only profile that opts into
+# route_local; it still masks spans and still blocks injection/unsafe/
+# confidential/secrets. Gateway provider and route configuration lives in the
+# gateway config/environment, not in this file.
+route_local:
+  opt_in_profile: local
+  explicit_gate_required: true

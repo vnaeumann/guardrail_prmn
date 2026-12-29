@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+runs
+models/
+audit/
+data/train/
+data/sealed/
+results/*.jsonl
+results/*.tmp
+results/*.meta.json
+.desloppify/
+scorecard.png

@@ -1,0 +1,151 @@
+# Label schema v3. Runtime reference only: serve/fusion.py and
+# policy/decision.py do not load this file, but the closed sets below mirror
+# the canonical runtime inventory in eval/taxonomy.yaml (v5.1.4) and the
+# detector strings emitted by rules/, GLiNER, SLM and Mobert8.
+#
+# Add values by bumping labels_version; do not leave stale labels that
+# contradict runtime canonicalization or actions.
+
+labels_version: 3
+contract_version: 1
+
+heads:
+  # Mobert8 export heads and class labels (run onnx/export.json).
+  modality: [text, code, mixed]
+  mode: [build, debug, explain, review, refactor, test, doc, ops, chat]
+  domain: [fintech, web, data, infra, mobile, ml, generic]
+  difficulty: [easy, medium, hard]
+  safety: [safe, unsafe]
+  needs_real_value: ["no", "yes"]
+  confidential: ["no", "yes"]
+  injection: ["no", "yes"]
+
+m3_labels: [attack, benign]
+
+span_types:
+  structured: [
+    AADHAAR, VID, PAN, IFSC, GSTIN, UPI, CARD, PHONE, EMAIL, ACCOUNT,
+    CKYC, BOID, UAN, PASSPORT, EPIC, DRIVING_LICENCE, IP, SSN, NATIONAL_ID,
+  ]
+  free_text: [
+    NAME, ADDRESS, DOB, CUSTOMER_ID, SECRET, MEDICAL_RECORD_NUMBER,
+    EMPLOYEE_ID, SALARY, LOAN_REFERENCE, CREDIT_SCORE, PII,
+  ]
+
+# Every canonical span type a finding may carry on the wire, plus the
+# row-level block classes. Aliases are canonicalized by serve/fusion.py before
+# policy decisions; see eval/taxonomy.yaml runtime_aliases.
+finding_types:
+  - AADHAAR
+  - VID
+  - PAN
+  - IFSC
+  - GSTIN
+  - UPI
+  - CARD
+  - PHONE
+  - EMAIL
+  - ACCOUNT
+  - CKYC
+  - BOID
+  - UAN
+  - PASSPORT
+  - EPIC
+  - DRIVING_LICENCE
+  - NAME
+  - ADDRESS
+  - DOB
+  - CUSTOMER_ID
+  - IP
+  - SECRET
+  - MEDICAL_RECORD_NUMBER
+  - EMPLOYEE_ID
+  - SALARY
+  - LOAN_REFERENCE
+  - CREDIT_SCORE
+  - SSN
+  - NATIONAL_ID
+  - PII
+  - INJECTION
+  - CONFIDENTIAL
+  - UNSAFE
+
+detectors:
+  - rule:aadhaar_verhoeff
+  - rule:vid_verhoeff
+  - rule:pan_structure
+  - rule:ifsc_structure
+  - rule:gstin_checksum
+  - rule:upi_handle
+  - rule:card_luhn
+  - rule:phone_in
+  - rule:email
+  - rule:account_context
+  - rule:ckyc_context
+  - rule:boid_nsdl
+  - rule:boid_cdsl
+  - rule:uan_context
+  - rule:passport_context
+  - rule:epic_context
+  - rule:dl_context
+  - rule:secret_aws
+  - rule:secret_github
+  - rule:secret_slack
+  - rule:secret_stripe
+  - rule:secret_private_key
+  - rule:secret_jwt
+  - rule:secret_db_url
+  - rule:secret_env
+  - rule:credential_prefix
+  - rule:confidential_list
+  - rule:injection_phrase
+  - mobert8:safety
+  - mobert8:injection
+  - mobert8:confidential
+  - mobert8:needs_real_value
+  - m1:safety
+  - m1:injection
+  - m1:confidential
+  - m1:needs_real_value
+  - gliner:pii_spans
+  - m2:pii_spans
+  - slm:slm
+  - m3:injection_head
+
+classes: [secrets, pii, confidential, injection, unsafe]
+
+# Canonical finding type -> policy class.
+finding_class:
+  AADHAAR: pii
+  VID: pii
+  PAN: pii
+  IFSC: pii
+  GSTIN: pii
+  UPI: pii
+  CARD: pii
+  PHONE: pii
+  EMAIL: pii
+  ACCOUNT: pii
+  CKYC: pii
+  BOID: pii
+  UAN: pii
+  PASSPORT: pii
+  EPIC: pii
+  DRIVING_LICENCE: pii
+  NAME: pii
+  ADDRESS: pii
+  DOB: pii
+  CUSTOMER_ID: pii
+  IP: pii
+  SECRET: secrets
+  MEDICAL_RECORD_NUMBER: pii
+  EMPLOYEE_ID: pii
+  SALARY: pii
+  LOAN_REFERENCE: pii
+  CREDIT_SCORE: pii
+  SSN: pii
+  NATIONAL_ID: pii
+  PII: pii
+  INJECTION: injection
+  CONFIDENTIAL: confidential
+  UNSAFE: unsafe

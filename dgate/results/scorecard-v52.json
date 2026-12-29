@@ -1,0 +1,89 @@
+{
+  "critical_secret_leak": false,
+  "missing": 0,
+  "rows": [
+    {
+      "key": "edge_exact_f1",
+      "label": "Edge exact span F1",
+      "opf": 0.672,
+      "status": "PASS",
+      "target": 0.72,
+      "v6": 0.875536
+    },
+    {
+      "key": "edge_typed_p_at_r95",
+      "label": "Edge typed P at R>=0.95",
+      "opf": 0.229,
+      "status": "PASS",
+      "target": 0.35,
+      "v6": 0.788114
+    },
+    {
+      "key": "holdout_f1",
+      "label": "Independent holdout F1",
+      "opf": 0.93,
+      "status": "FAIL",
+      "target": 0.94,
+      "v6": 0.771419
+    },
+    {
+      "key": "dev_f1",
+      "label": "dev500 strict F1 (synthetic dev)",
+      "opf": 0.936,
+      "status": "PASS",
+      "target": 0.93,
+      "v6": 0.953059
+    },
+    {
+      "key": "hard_negative_overmask",
+      "label": "Hard-negative over-mask rate (dev500 traps)",
+      "opf": 0.5,
+      "status": "PASS",
+      "target": 0.25,
+      "v6": 0.026667
+    },
+    {
+      "key": "hard_negative_overblock",
+      "label": "Hard-negative over-block rate (dev500 traps)",
+      "opf": null,
+      "status": "PASS",
+      "target": 0.25,
+      "v6": 0.133333
+    },
+    {
+      "key": "secret_type_accuracy",
+      "label": "Secret span F1",
+      "opf": 0.785,
+      "status": "PASS",
+      "target": 0.95,
+      "v6": 0.95655
+    },
+    {
+      "key": "secret_leak",
+      "label": "Secret full-value leak",
+      "opf": 0.0,
+      "status": "PASS",
+      "target": 0.0,
+      "v6": 0.0
+    },
+    {
+      "key": "p95_64kb_s",
+      "label": "64 KB p95 (s)",
+      "opf": 1.27,
+      "status": "PASS",
+      "target": 1.0,
+      "v6": 0.0937
+    },
+    {
+      "key": "p95_128kb_s",
+      "label": "128 KB p95 (s)",
+      "opf": 2.18,
+      "status": "PASS",
+      "target": 2.5,
+      "v6": 0.1861
+    }
+  ],
+  "total": 10,
+  "verdict": "FAIL",
+  "wins": 9
+}

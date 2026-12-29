@@ -1,0 +1,13 @@
+# Illustrative placeholder costs per 1,000 prompts for sensitivity analysis.
+# These are NOT product values. Product and compliance own the real matrix.
+# Rows are actions; columns follow the outcomes list.
+matrix_version: "2026-12-13.1"
+actions: [allow, mask, route_local, block]
+outcomes: [none, low, medium, high, critical]
+costs:
+  allow:       [0, 10, 100, 1000, 5000]
+  mask:        [1, 3, 50, 200, 500]
+  route_local: [1, 1, 5, 500, 1200]
+  block:       [2, 5, 200, 120, 100]
+# sha256 covers the canonical JSON of matrix_version, actions, outcomes and costs.
+sha256: "510333f3d0f1aa2ed63d3e80ab7bfee81197bcfbe033a8ae715aa17a62d16b4e"

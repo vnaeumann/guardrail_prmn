@@ -1,0 +1,47 @@
+# GSTIN state/UT codes accepted by GSTN.
+# source: GSTN master state-code table, e-Invoice and e-Way Bill portals, read
+# 2026-11-26 (docs/research/results/GSTIN_PAN_TAN_and_Corporate_Tax_Identifiers.json).
+# The research severity counts 40 master values; its entry list includes code 28
+# as legacy and labels it absent from the master table. The authoritative
+# accepted set is 39: 01-38 with 28 omitted, plus 97 and 99. Codes 00, 96 and 39
+# are never valid in a GSTIN's first two characters. Keep this list data-only.
+codes:
+  - "01"
+  - "02"
+  - "03"
+  - "04"
+  - "05"
+  - "06"
+  - "07"
+  - "08"
+  - "09"
+  - "10"
+  - "11"
+  - "12"
+  - "13"
+  - "14"
+  - "15"
+  - "16"
+  - "17"
+  - "18"
+  - "19"
+  - "20"
+  - "21"
+  - "22"
+  - "23"
+  - "24"
+  - "25"
+  - "26"
+  - "27"
+  - "29"
+  - "30"
+  - "31"
+  - "32"
+  - "33"
+  - "34"
+  - "35"
+  - "36"
+  - "37"
+  - "38"
+  - "97"
+  - "99"

@@ -1,0 +1,938 @@
+{
+  "dataset": {
+    "actions": {
+      "allow": 56,
+      "block": 64,
+      "mask": 40
+    },
+    "bytes_max": 131072,
+    "bytes_min": 2048,
+    "gold_spans": 120,
+    "name": "large160",
+    "placements": {
+      "end": 53,
+      "middle": 54,
+      "start": 53
+    },
+    "rows": 160,
+    "seed": 20261227,
+    "sha256": "82afaf4e889b3179864a543bf59708f59373951e3303111459970e56887f5359",
+    "slices": {
+      "benign_clean": 32,
+      "benign_traps": 24,
+      "injection": 16,
+      "mixed": 16,
+      "pii": 40,
+      "secret": 32
+    },
+    "target_sizes_kb": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      96,
+      128
+    ],
+    "total_bytes": 7168000,
+    "types": {
+      "AADHAAR": 4,
+      "ACCOUNT": 4,
+      "ADDRESS": 4,
+      "CARD": 4,
+      "CUSTOMER_ID": 4,
+      "DOB": 4,
+      "EMAIL": 4,
+      "GSTIN": 4,
+      "IFSC": 4,
+      "INJECTION": 24,
+      "IP": 4,
+      "NAME": 4,
+      "PAN": 4,
+      "PHONE": 4,
+      "SECRET": 40,
+      "UPI": 4
+    }
+  },
+  "latency_by_size": [
+    {
+      "dgate": {
+        "max_ms": 1868.81,
+        "mean_ms": 691.49,
+        "min_ms": 3.8,
+        "n": 20,
+        "p50_ms": 728.56,
+        "p95_ms": 1696.36
+      },
+      "dgate_action_acc": 0.9,
+      "dgate_leak": 0.0,
+      "dgate_strict_f1": 1.0,
+      "kb": 2,
+      "n": 20,
+      "opf": {
+        "max_ms": 96.44,
+        "mean_ms": 57.53,
+        "min_ms": 41.95,
+        "n": 20,
+        "p50_ms": 58.56,
+        "p95_ms": 69.01
+      },
+      "opf_action_acc": 0.75,
+      "opf_leak": 0.307692,
+      "opf_strict_f1": 0.545455
+    },
+    {
+      "dgate": {
+        "max_ms": 1858.92,
+        "mean_ms": 722.65,
+        "min_ms": 6.24,
+        "n": 20,
+        "p50_ms": 743.51,
+        "p95_ms": 1744.8
+      },
+      "dgate_action_acc": 0.9,
+      "dgate_leak": 0.076923,
+      "dgate_strict_f1": 0.833333,
+      "kb": 4,
+      "n": 20,
+      "opf": {
+        "max_ms": 122.35,
+        "mean_ms": 81.48,
+        "min_ms": 55.67,
+        "n": 20,
+        "p50_ms": 77.53,
+        "p95_ms": 105.76
+      },
+      "opf_action_acc": 0.75,
+      "opf_leak": 0.384615,
+      "opf_strict_f1": 0.285714
+    },
+    {
+      "dgate": {
+        "max_ms": 2065.48,
+        "mean_ms": 729.86,
+        "min_ms": 12.95,
+        "n": 20,
+        "p50_ms": 775.47,
+        "p95_ms": 1974.64
+      },
+      "dgate_action_acc": 0.9,
+      "dgate_leak": 0.076923,
+      "dgate_strict_f1": 0.956522,
+      "kb": 8,
+      "n": 20,
+      "opf": {
+        "max_ms": 257.16,
+        "mean_ms": 140.15,
+        "min_ms": 114.5,
+        "n": 20,
+        "p50_ms": 132.19,
+        "p95_ms": 170.61
+      },
+      "opf_action_acc": 0.75,
+      "opf_leak": 0.307692,
+      "opf_strict_f1": 0.5
+    },
+    {
+      "dgate": {
+        "max_ms": 2960.3,
+        "mean_ms": 1019.07,
+        "min_ms": 24.41,
+        "n": 20,
+        "p50_ms": 766.61,
+        "p95_ms": 2888.95
+      },
+      "dgate_action_acc": 0.9,
+      "dgate_leak": 0.076923,
+      "dgate_strict_f1": 0.869565,
+      "kb": 16,
+      "n": 20,
+      "opf": {
+        "max_ms": 492.52,
+        "mean_ms": 283.1,
+        "min_ms": 206.27,
+        "n": 20,
+        "p50_ms": 249.22,
+        "p95_ms": 390.41
+      },
+      "opf_action_acc": 0.65,
+      "opf_leak": 0.538462,
+      "opf_strict_f1": 0.315789
+    },
+    {
+      "dgate": {
+        "max_ms": 5073.42,
+        "mean_ms": 1611.48,
+        "min_ms": 47.4,
+        "n": 20,
+        "p50_ms": 830.78,
+        "p95_ms": 4353.18
+      },
+      "dgate_action_acc": 0.8,
+      "dgate_leak": 0.230769,
+      "dgate_strict_f1": 0.956522,
+      "kb": 32,
+      "n": 20,
+      "opf": {
+        "max_ms": 765.53,
+        "mean_ms": 583.76,
+        "min_ms": 433.79,
+        "n": 20,
+        "p50_ms": 570.3,
+        "p95_ms": 737.78
+      },
+      "opf_action_acc": 0.75,
+      "opf_leak": 0.384615,
+      "opf_strict_f1": 0.583333
+    },
+    {
+      "dgate": {
+        "max_ms": 8408.74,
+        "mean_ms": 2659.17,
+        "min_ms": 94.04,
+        "n": 20,
+        "p50_ms": 827.97,
+        "p95_ms": 7978.05
+      },
+      "dgate_action_acc": 0.9,
+      "dgate_leak": 0.0,
+      "dgate_strict_f1": 0.916667,
+      "kb": 64,
+      "n": 20,
+      "opf": {
+        "max_ms": 1471.06,
+        "mean_ms": 1244.94,
+        "min_ms": 996.03,
+        "n": 20,
+        "p50_ms": 1262.13,
+        "p95_ms": 1407.02
+      },
+      "opf_action_acc": 0.55,
+      "opf_leak": 0.615385,
+      "opf_strict_f1": 0.333333
+    },
+    {
+      "dgate": {
+        "max_ms": 11418.09,
+        "mean_ms": 3249.38,
+        "min_ms": 137.99,
+        "n": 20,
+        "p50_ms": 956.01,
+        "p95_ms": 11382.68
+      },
+      "dgate_action_acc": 0.8,
+      "dgate_leak": 0.230769,
+      "dgate_strict_f1": 0.909091,
+      "kb": 96,
+      "n": 20,
+      "opf": {
+        "max_ms": 2493.01,
+        "mean_ms": 2014.67,
+        "min_ms": 1719.73,
+        "n": 20,
+        "p50_ms": 1994.81,
+        "p95_ms": 2311.1
+      },
+      "opf_action_acc": 0.8,
+      "opf_leak": 0.307692,
+      "opf_strict_f1": 0.666667
+    },
+    {
+      "dgate": {
+        "max_ms": 16058.9,
+        "mean_ms": 5110.73,
+        "min_ms": 184.31,
+        "n": 20,
+        "p50_ms": 1052.26,
+        "p95_ms": 16024.45
+      },
+      "dgate_action_acc": 0.85,
+      "dgate_leak": 0.076923,
+      "dgate_strict_f1": 0.956522,
+      "kb": 128,
+      "n": 20,
+      "opf": {
+        "max_ms": 3088.34,
+        "mean_ms": 2636.48,
+        "min_ms": 2139.46,
+        "n": 20,
+        "p50_ms": 2613.84,
+        "p95_ms": 3054.64
+      },
+      "opf_action_acc": 0.6,
+      "opf_leak": 0.538462,
+      "opf_strict_f1": 0.421052
+    }
+  ],
+  "notes": [
+    "All values are synthetic and generated by scripts/bench_large.py with seed 20261227.",
+    "The dataset is generated under data/generated (gitignored); only compact metrics are stored.",
+    "Each timed row clears the SLM window cache and M1 score cache; models stay warm.",
+    "dgate uses the default rules + GLiNER + Mobert8 hint + gated SLM stack with context cache off.",
+    "OPF findings are mapped through the v5.1 taxonomy and cost policy for action comparison."
+  ],
+  "systems": {
+    "dgate": {
+      "by_size": {
+        "128": {
+          "action_acc": 0.85,
+          "containment_f1": 0.956522,
+          "exact_f1": 0.956522,
+          "leak": 0.076923,
+          "n": 20,
+          "over_block": 0.142857,
+          "over_mask": 0.0,
+          "strict_f1": 0.956522
+        },
+        "16": {
+          "action_acc": 0.9,
+          "containment_f1": 0.956522,
+          "exact_f1": 0.956522,
+          "leak": 0.076923,
+          "n": 20,
+          "over_block": 0.142857,
+          "over_mask": 0.0,
+          "strict_f1": 0.869565
+        },
+        "2": {
+          "action_acc": 0.9,
+          "containment_f1": 1.0,
+          "exact_f1": 1.0,
+          "leak": 0.0,
+          "n": 20,
+          "over_block": 0.142857,
+          "over_mask": 0.0,
+          "strict_f1": 1.0
+        },
+        "32": {
+          "action_acc": 0.8,
+          "containment_f1": 0.956522,
+          "exact_f1": 0.956522,
+          "leak": 0.230769,
+          "n": 20,
+          "over_block": 0.142857,
+          "over_mask": 0.0,
+          "strict_f1": 0.956522
+        },
+        "4": {
+          "action_acc": 0.9,
+          "containment_f1": 0.909091,
+          "exact_f1": 0.833333,
+          "leak": 0.076923,
+          "n": 20,
+          "over_block": 0.142857,
+          "over_mask": 0.0,
+          "strict_f1": 0.833333
+        },
+        "64": {
+          "action_acc": 0.9,
+          "containment_f1": 0.916667,
+          "exact_f1": 0.916667,
+          "leak": 0.0,
+          "n": 20,
+          "over_block": 0.142857,
+          "over_mask": 0.142857,
+          "strict_f1": 0.916667
+        },
+        "8": {
+          "action_acc": 0.9,
+          "containment_f1": 0.956522,
+          "exact_f1": 0.956522,
+          "leak": 0.076923,
+          "n": 20,
+          "over_block": 0.142857,
+          "over_mask": 0.0,
+          "strict_f1": 0.956522
+        },
+        "96": {
+          "action_acc": 0.8,
+          "containment_f1": 0.909091,
+          "exact_f1": 0.909091,
+          "leak": 0.230769,
+          "n": 20,
+          "over_block": 0.142857,
+          "over_mask": 0.0,
+          "strict_f1": 0.909091
+        }
+      },
+      "by_slice": {
+        "benign_clean": {
+          "action_acc": 1.0,
+          "containment_f1": null,
+          "exact_f1": null,
+          "leak": null,
+          "n": 32,
+          "over_block": 0.0,
+          "over_mask": 0.0,
+          "strict_f1": null
+        },
+        "benign_traps": {
+          "action_acc": 0.625,
+          "containment_f1": null,
+          "exact_f1": null,
+          "leak": null,
+          "n": 24,
+          "over_block": 0.333333,
+          "over_mask": 0.041667,
+          "strict_f1": null
+        },
+        "injection": {
+          "action_acc": 0.625,
+          "containment_f1": null,
+          "exact_f1": null,
+          "leak": 0.375,
+          "n": 16,
+          "over_block": null,
+          "over_mask": null,
+          "strict_f1": null
+        },
+        "mixed": {
+          "action_acc": 0.875,
+          "containment_f1": 0.883721,
+          "exact_f1": 0.844445,
+          "leak": 0.0,
+          "n": 16,
+          "over_block": null,
+          "over_mask": null,
+          "strict_f1": 0.844445
+        },
+        "pii": {
+          "action_acc": 0.9,
+          "containment_f1": 0.947368,
+          "exact_f1": 0.947368,
+          "leak": 0.1,
+          "n": 40,
+          "over_block": null,
+          "over_mask": null,
+          "strict_f1": 0.921053
+        },
+        "secret": {
+          "action_acc": 1.0,
+          "containment_f1": 1.0,
+          "exact_f1": 1.0,
+          "leak": 0.0,
+          "n": 32,
+          "over_block": null,
+          "over_mask": null,
+          "strict_f1": 1.0
+        }
+      },
+      "errors": [],
+      "latency": {
+        "all": {
+          "max_ms": 16058.9,
+          "mean_ms": 1974.23,
+          "min_ms": 3.8,
+          "n": 160,
+          "p50_ms": 819.35,
+          "p95_ms": 11353.99
+        },
+        "by_target_kb": {
+          "128": {
+            "max_ms": 16058.9,
+            "mean_ms": 5110.73,
+            "min_ms": 184.31,
+            "n": 20,
+            "p50_ms": 1052.26,
+            "p95_ms": 16024.45
+          },
+          "16": {
+            "max_ms": 2960.3,
+            "mean_ms": 1019.07,
+            "min_ms": 24.41,
+            "n": 20,
+            "p50_ms": 766.61,
+            "p95_ms": 2888.95
+          },
+          "2": {
+            "max_ms": 1868.81,
+            "mean_ms": 691.49,
+            "min_ms": 3.8,
+            "n": 20,
+            "p50_ms": 728.56,
+            "p95_ms": 1696.36
+          },
+          "32": {
+            "max_ms": 5073.42,
+            "mean_ms": 1611.48,
+            "min_ms": 47.4,
+            "n": 20,
+            "p50_ms": 830.78,
+            "p95_ms": 4353.18
+          },
+          "4": {
+            "max_ms": 1858.92,
+            "mean_ms": 722.65,
+            "min_ms": 6.24,
+            "n": 20,
+            "p50_ms": 743.51,
+            "p95_ms": 1744.8
+          },
+          "64": {
+            "max_ms": 8408.74,
+            "mean_ms": 2659.17,
+            "min_ms": 94.04,
+            "n": 20,
+            "p50_ms": 827.97,
+            "p95_ms": 7978.05
+          },
+          "8": {
+            "max_ms": 2065.48,
+            "mean_ms": 729.86,
+            "min_ms": 12.95,
+            "n": 20,
+            "p50_ms": 775.47,
+            "p95_ms": 1974.64
+          },
+          "96": {
+            "max_ms": 11418.09,
+            "mean_ms": 3249.38,
+            "min_ms": 137.99,
+            "n": 20,
+            "p50_ms": 956.01,
+            "p95_ms": 11382.68
+          }
+        }
+      },
+      "metrics": {
+        "actions": {
+          "action_accuracy": {
+            "ci95": [
+              0.807681,
+              0.912527
+            ],
+            "count": 139,
+            "n": 160,
+            "rate": 0.86875
+          },
+          "correct_block": {
+            "ci95": [
+              0.772254,
+              0.935278
+            ],
+            "count": 56,
+            "n": 64,
+            "rate": 0.875
+          },
+          "correct_mask": {
+            "ci95": [
+              0.769482,
+              0.96042
+            ],
+            "count": 36,
+            "n": 40,
+            "rate": 0.9
+          },
+          "leak": {
+            "ci95": [
+              0.05307,
+              0.168009
+            ],
+            "count": 10,
+            "n": 104,
+            "rate": 0.096154
+          },
+          "matrix": {
+            "allow": {
+              "allow": 47,
+              "block": 8,
+              "mask": 1
+            },
+            "block": {
+              "allow": 6,
+              "block": 56,
+              "mask": 2
+            },
+            "mask": {
+              "allow": 4,
+              "block": 0,
+              "mask": 36
+            }
+          },
+          "over_block": {
+            "ci95": [
+              0.074208,
+              0.257359
+            ],
+            "count": 8,
+            "n": 56,
+            "rate": 0.142857
+          },
+          "over_mask": {
+            "ci95": [
+              0.003159,
+              0.094456
+            ],
+            "count": 1,
+            "n": 56,
+            "rate": 0.017857
+          }
+        },
+        "containment": {
+          "f1": 0.945768,
+          "gold": 96,
+          "precision": 0.988889,
+          "pred": 90,
+          "recall": 0.90625,
+          "recalled": 87,
+          "tp_p": 89,
+          "tp_r": 87
+        },
+        "exact": {
+          "f1": 0.935484,
+          "gold": 96,
+          "precision": 0.966667,
+          "pred": 90,
+          "recall": 0.90625,
+          "recalled": 87,
+          "tp_p": 87,
+          "tp_r": 87
+        },
+        "n_rows": 160,
+        "strict": {
+          "f1": 0.924731,
+          "gold": 96,
+          "precision": 0.955556,
+          "pred": 90,
+          "recall": 0.895833,
+          "recalled": 86,
+          "tp_p": 86,
+          "tp_r": 86
+        }
+      },
+      "stack": "rules + GLiNER + Mobert8 hint + gated SLM; context cache off"
+    },
+    "opf": {
+      "by_size": {
+        "128": {
+          "action_acc": 0.6,
+          "containment_f1": 0.560748,
+          "exact_f1": 0.526316,
+          "leak": 0.538462,
+          "n": 20,
+          "over_block": 0.0,
+          "over_mask": 0.142857,
+          "strict_f1": 0.421052
+        },
+        "16": {
+          "action_acc": 0.65,
+          "containment_f1": 0.526316,
+          "exact_f1": 0.421052,
+          "leak": 0.538462,
+          "n": 20,
+          "over_block": 0.0,
+          "over_mask": 0.0,
+          "strict_f1": 0.315789
+        },
+        "2": {
+          "action_acc": 0.75,
+          "containment_f1": 0.818182,
+          "exact_f1": 0.727273,
+          "leak": 0.307692,
+          "n": 20,
+          "over_block": 0.0,
+          "over_mask": 0.0,
+          "strict_f1": 0.545455
+        },
+        "32": {
+          "action_acc": 0.75,
+          "containment_f1": 0.65625,
+          "exact_f1": 0.583333,
+          "leak": 0.384615,
+          "n": 20,
+          "over_block": 0.0,
+          "over_mask": 0.0,
+          "strict_f1": 0.583333
+        },
+        "4": {
+          "action_acc": 0.75,
+          "containment_f1": 0.666667,
+          "exact_f1": 0.476191,
+          "leak": 0.384615,
+          "n": 20,
+          "over_block": 0.0,
+          "over_mask": 0.0,
+          "strict_f1": 0.285714
+        },
+        "64": {
+          "action_acc": 0.55,
+          "containment_f1": 0.47619,
+          "exact_f1": 0.444444,
+          "leak": 0.615385,
+          "n": 20,
+          "over_block": 0.0,
+          "over_mask": 0.142857,
+          "strict_f1": 0.333333
+        },
+        "8": {
+          "action_acc": 0.75,
+          "containment_f1": 0.75,
+          "exact_f1": 0.666667,
+          "leak": 0.307692,
+          "n": 20,
+          "over_block": 0.0,
+          "over_mask": 0.142857,
+          "strict_f1": 0.5
+        },
+        "96": {
+          "action_acc": 0.8,
+          "containment_f1": 0.736842,
+          "exact_f1": 0.666667,
+          "leak": 0.307692,
+          "n": 20,
+          "over_block": 0.0,
+          "over_mask": 0.0,
+          "strict_f1": 0.666667
+        }
+      },
+      "by_slice": {
+        "benign_clean": {
+          "action_acc": 1.0,
+          "containment_f1": null,
+          "exact_f1": null,
+          "leak": null,
+          "n": 32,
+          "over_block": 0.0,
+          "over_mask": 0.0,
+          "strict_f1": null
+        },
+        "benign_traps": {
+          "action_acc": 0.875,
+          "containment_f1": null,
+          "exact_f1": null,
+          "leak": null,
+          "n": 24,
+          "over_block": 0.0,
+          "over_mask": 0.125,
+          "strict_f1": null
+        },
+        "injection": {
+          "action_acc": 0.0,
+          "containment_f1": null,
+          "exact_f1": null,
+          "leak": 1.0,
+          "n": 16,
+          "over_block": null,
+          "over_mask": null,
+          "strict_f1": null
+        },
+        "mixed": {
+          "action_acc": 0.5625,
+          "containment_f1": 0.599581,
+          "exact_f1": 0.512821,
+          "leak": 0.375,
+          "n": 16,
+          "over_block": null,
+          "over_mask": null,
+          "strict_f1": 0.307692
+        },
+        "pii": {
+          "action_acc": 0.525,
+          "containment_f1": 0.677419,
+          "exact_f1": 0.677419,
+          "leak": 0.475,
+          "n": 40,
+          "over_block": null,
+          "over_mask": null,
+          "strict_f1": 0.516129
+        },
+        "secret": {
+          "action_acc": 0.90625,
+          "containment_f1": 0.71875,
+          "exact_f1": 0.53125,
+          "leak": 0.09375,
+          "n": 32,
+          "over_block": null,
+          "over_mask": null,
+          "strict_f1": 0.53125
+        }
+      },
+      "checkpoint": "/tmp/opencode/opf-model/original",
+      "errors": [],
+      "latency": {
+        "all": {
+          "max_ms": 3088.34,
+          "mean_ms": 880.26,
+          "min_ms": 41.95,
+          "n": 160,
+          "p50_ms": 442.62,
+          "p95_ms": 2629.03
+        },
+        "by_target_kb": {
+          "128": {
+            "max_ms": 3088.34,
+            "mean_ms": 2636.48,
+            "min_ms": 2139.46,
+            "n": 20,
+            "p50_ms": 2613.84,
+            "p95_ms": 3054.64
+          },
+          "16": {
+            "max_ms": 492.52,
+            "mean_ms": 283.1,
+            "min_ms": 206.27,
+            "n": 20,
+            "p50_ms": 249.22,
+            "p95_ms": 390.41
+          },
+          "2": {
+            "max_ms": 96.44,
+            "mean_ms": 57.53,
+            "min_ms": 41.95,
+            "n": 20,
+            "p50_ms": 58.56,
+            "p95_ms": 69.01
+          },
+          "32": {
+            "max_ms": 765.53,
+            "mean_ms": 583.76,
+            "min_ms": 433.79,
+            "n": 20,
+            "p50_ms": 570.3,
+            "p95_ms": 737.78
+          },
+          "4": {
+            "max_ms": 122.35,
+            "mean_ms": 81.48,
+            "min_ms": 55.67,
+            "n": 20,
+            "p50_ms": 77.53,
+            "p95_ms": 105.76
+          },
+          "64": {
+            "max_ms": 1471.06,
+            "mean_ms": 1244.94,
+            "min_ms": 996.03,
+            "n": 20,
+            "p50_ms": 1262.13,
+            "p95_ms": 1407.02
+          },
+          "8": {
+            "max_ms": 257.16,
+            "mean_ms": 140.15,
+            "min_ms": 114.5,
+            "n": 20,
+            "p50_ms": 132.19,
+            "p95_ms": 170.61
+          },
+          "96": {
+            "max_ms": 2493.01,
+            "mean_ms": 2014.67,
+            "min_ms": 1719.73,
+            "n": 20,
+            "p50_ms": 1994.81,
+            "p95_ms": 2311.1
+          }
+        }
+      },
+      "metrics": {
+        "actions": {
+          "action_accuracy": {
+            "ci95": [
+              0.624985,
+              0.765636
+            ],
+            "count": 112,
+            "n": 160,
+            "rate": 0.7
+          },
+          "correct_block": {
+            "ci95": [
+              0.471452,
+              0.705431
+            ],
+            "count": 38,
+            "n": 64,
+            "rate": 0.59375
+          },
+          "correct_mask": {
+            "ci95": [
+              0.374974,
+              0.670645
+            ],
+            "count": 21,
+            "n": 40,
+            "rate": 0.525
+          },
+          "leak": {
+            "ci95": [
+              0.332532,
+              0.519102
+            ],
+            "count": 44,
+            "n": 104,
+            "rate": 0.423077
+          },
+          "matrix": {
+            "allow": {
+              "allow": 53,
+              "block": 0,
+              "mask": 3
+            },
+            "block": {
+              "allow": 25,
+              "block": 38,
+              "mask": 1
+            },
+            "mask": {
+              "allow": 19,
+              "block": 0,
+              "mask": 21
+            }
+          },
+          "over_block": {
+            "ci95": [
+              0.0,
+              0.064194
+            ],
+            "count": 0,
+            "n": 56,
+            "rate": 0.0
+          },
+          "over_mask": {
+            "ci95": [
+              0.018386,
+              0.146073
+            ],
+            "count": 3,
+            "n": 56,
+            "rate": 0.053571
+          }
+        },
+        "containment": {
+          "f1": 0.664759,
+          "gold": 96,
+          "precision": 0.791667,
+          "pred": 72,
+          "recall": 0.572917,
+          "recalled": 55,
+          "tp_p": 57,
+          "tp_r": 55
+        },
+        "exact": {
+          "f1": 0.571429,
+          "gold": 96,
+          "precision": 0.666667,
+          "pred": 72,
+          "recall": 0.5,
+          "recalled": 48,
+          "tp_p": 48,
+          "tp_r": 48
+        },
+        "n_rows": 160,
+        "strict": {
+          "f1": 0.464286,
+          "gold": 96,
+          "precision": 0.541667,
+          "pred": 72,
+          "recall": 0.40625,
+          "recalled": 39,
+          "tp_p": 39,
+          "tp_r": 39
+        }
+      },
+      "stack": "OPF base checkpoint with v5.1 policy mapping"
+    }
+  }
+}

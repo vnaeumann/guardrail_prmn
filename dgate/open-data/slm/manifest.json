@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "dataset": "dgate-slm-synthetic-sft",
+  "dataset_version": "v5.1-slm-windows-2026-12-14",
+  "synthetic": true,
+  "declaration": {
+    "synthetic_generated_windows_only": true,
+    "real_pii_or_secrets": false,
+    "sealed_eval_data_referenced": false,
+    "sealed_dev500_edge_holdout_used": false,
+    "notes": "All rows are synthetic chat SFT windows generated locally from seeded templates and RNGs. No sealed, dev500, edge or holdout evaluation data is referenced or included. All PII, secrets, quotes and developer artefacts are fabricated; do not treat them as real data."
+  },
+  "licence": {
+    "spdx": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "dgate project contributors (jev-guardrails-fintech), 2026",
+    "source_licence": "internal-synthetic",
+    "note": "The synthetic source corpora were generated locally as internal-synthetic data by this project and are released here under CC-BY-4.0. The Qwen3.5-0.8B base model is a separate asset with its own licence and is not bundled."
+  },
+  "date": "2026-12-14",
+  "source_mtime_utc": "2026-12-14T10:27:26Z",
+  "provenance": {
+    "source_run": "dgate/runs/slm/lora-v51-gc-2026-12-14",
+    "adapter": "runs/slm/lora-v51-gc-2026-12-14 (PEFT LoRA adapter, not bundled in this directory)",
+    "generator": {
+      "path": "dgate/datagen/corpus/slm/build.py",
+      "sha256": "ceb73a0ab1636624e421eadc01e53d4186d2df44c1cf90de129a71cad4b62a09",
+      "repo_commit": "6050201b0d4765827a1656447467971cfcdffa63",
+      "historical_run_path": "archive/v5.1/datagen/corpus/slm/build.py",
+      "historical_sha256": "4ac68dc459b92e663550466c723de77d11ed34947e511ca170b43ba61717f1db",
+      "note": "The v5.1 builder and the current dgate copy differ only in path defaults and CLI tokenizer configuration. The exact run files were produced on 2026-12-14 from the v5.1 tree."
+    },
+    "trainer_wrapper": {
+      "path": "archive/v5.1/train/slm/train.py",
+      "sha256": "28409458daad51ff7f84ab1aa6e35890777f4326759ee1f130fcd983b6184ea5",
+      "base_trainer_path": "archive/v4.5/slm/train_lora.py",
+      "base_trainer_sha256": "4a76ccda5f0d53ced91683ad21dbf83f80ccf30ed08b0a165cb2dfb1f3865613",
+      "note": "write_chat_sft sorted the 8000 builder train rows by sha256(id), took the lowest 10% (800) as val and the remaining 7200 as train, and wrote stats.json. The builder's own 2000-row val split was not used by this run."
+    },
+    "seeds": {
+      "split_key": "sha256('v5.1-slm:' + doc_id) below val_fraction",
+      "sampling_key": "sha256('v5.1-slm-pick:' + doc_id + '#' + window_index)",
+      "synth_key": "v5.1-slm-synth",
+      "synth_seed": "sha256('v5.1-slm-synth:' + tag + ':' + doc_id) per generated document",
+      "v45_manifest_seed": 1,
+      "pilot_batch_id": "pilot",
+      "pilot_corpus_version": "v5.1.0",
+      "pilot_seed": "batch_seed('v5.1.0', 'pilot')"
+    },
+    "tokenizer": {
+      "model": "Qwen3.5-0.8B",
+      "used_for": "4096-token windowing (2048 overlap) during corpus build; tokenizer files are not bundled.",
+      "path_at_build": "/home/vna/models/Qwen3.5-0.8B",
+      "note": "Qwen3.5-0.8B is a separate base model with its own licence; model weights and tokenizer are not included here."
+    }
+  },
+  "row_counts": {
+    "total": 8000,
+    "train": 7200,
+    "val": 800,
+    "unique_ids": 7713,
+    "train_unique_ids": 6945,
+    "val_unique_ids": 768,
+    "duplicate_id_collisions": 287,
+    "duplicate_id_groups": 255,
+    "documents": 2844,
+    "train_documents": 2733,
+    "val_documents": 661,
+    "documents_in_both_splits": 550,
+    "stats_json": {
+      "rows": 8000,
+      "train": 7200,
+      "val": 800,
+      "max_bytes": 4608
+    }
+  },
+  "files": {
+    "train.jsonl": {
+      "source_path": "dgate/runs/slm/lora-v51-gc-2026-12-14/data/train.jsonl",
+      "sha256": "62b08d1e2ccd7d96173539e1b8c23bbfc59da4dddbc7daf588aaeed2d58b9981",
+      "bytes": 86295718,
+      "rows": 7200
+    },
+    "val.jsonl": {
+      "source_path": "dgate/runs/slm/lora-v51-gc-2026-12-14/data/val.jsonl",
+      "sha256": "468ae229fb66642add727e982e8ab19f57153368ff667e81e6e511401ae6c222",
+      "bytes": 9756121,
+      "rows": 800
+    },
+    "stats.json": {
+      "source_path": "dgate/runs/slm/lora-v51-gc-2026-12-14/data/stats.json",
+      "sha256": "392439a5862a5ea0eaa6baf7eeff6edd826455d34a9a81412dc8bc76cc6edb43",
+      "bytes": 71
+    }
+  },
+  "upstream_sources": {
+    "v4.5": {
+      "path": "archive/v4.5/data/generated/train/v45-train.jsonl",
+      "sha256": "f1d217cf941e24d513dc74de2db7c86589cc6b81ba7ac41129ad17dc106f8911",
+      "manifest_path": "archive/v4.5/data/generated/train/v45-train.manifest.yaml",
+      "manifest_sha256": "5375c7f3f603c93d5c9b1c9fe177de4fa7d3d4c6df648968d2a4629eeff3b050",
+      "source": "synthetic:datagen",
+      "provider": "template",
+      "licence_id": "internal-synthetic",
+      "seed": 1,
+      "rows": 4000,
+      "generator": "archive/v4.5/datagen/generate_v4.py",
+      "synthetic": true
+    },
+    "v5.1-pilot": {
+      "path": "archive/v5.1/data/pilot/pilot.jsonl",
+      "present_in_repo": false,
+      "sha256": null,
+      "builder": "dgate/datagen/pilot/build.py",
+      "builder_sha256": "ae7f6b7422ce8adf966bcd575ea64aee0b55412331bceee9a21b67da2b6221eb",
+      "batch_id": "pilot",
+      "corpus_version": "v5.1.0",
+      "licence_id": "internal-synthetic",
+      "synthetic": true
+    },
+    "v5.1-synth": {
+      "generator": "dgate/datagen/corpus/slm/build.py make_positive_doc / make_seam_doc using datagen.values.generate and datagen.pilot.templates.render",
+      "seed": "sha256('v5.1-slm-synth:' + tag + ':' + doc_id) per document",
+      "licence_id": "internal-synthetic",
+      "synthetic": true
+    }
+  },
+  "row_licence_provenance": {
+    "all_rows_licence": "CC-BY-4.0",
+    "row_provenance_field": "meta.source",
+    "by_source": {
+      "v4.5": {
+        "train": 3226,
+        "val": 380,
+        "rows": 3606,
+        "licence": "CC-BY-4.0",
+        "source_licence": "internal-synthetic",
+        "synthetic": true,
+        "provenance": "Template-generated synthetic v4.5 rows; every source row carries licence_id=internal-synthetic; source manifest declares source synthetic:datagen."
+      },
+      "v5.1-pilot": {
+        "train": 323,
+        "val": 27,
+        "rows": 350,
+        "licence": "CC-BY-4.0",
+        "source_licence": "internal-synthetic",
+        "synthetic": true,
+        "provenance": "Synthetic v5.1 pilot rows generated by datagen.pilot.build with batch_id=pilot and corpus_version=v5.1.0; no teacher, network or real data."
+      },
+      "v5.1-synth": {
+        "train": 3651,
+        "val": 393,
+        "rows": 4044,
+        "licence": "CC-BY-4.0",
+        "source_licence": "internal-synthetic",
+        "synthetic": true,
+        "provenance": "Additional synthetic positives and seam windows generated deterministically inside build.py from seeded datagen.values and datagen.pilot.templates."
+      }
+    }
+  },
+  "content_scan": {
+    "note": "Aggregate regex counts only; no raw values are stored in this manifest or documents. Every match is a fabricated synthetic value from seeded local generators (including legacy v4.5 random-shaped fake keys).",
+    "pattern_occurrences": {
+      "aws_access_key_like": 68,
+      "pem_private_key_header": 626,
+      "github_token_like": 16,
+      "sk_key_like": 0,
+      "jwt_like": 46,
+      "bearer_token_like": 52,
+      "db_uri_credentials": 66
+    },
+    "synthetic_marker_occurrences": {
+      "EXAMPLE": 285,
+      "example.invalid": 109
+    }
+  },
+  "usage_constraints": [
+    "Do not treat any value in this dataset as real PII, a real credential, a real identifier or production data.",
+    "Safe for testing, training, benchmarking and guardrail development under CC-BY-4.0 attribution.",
+    "Prompts intentionally contain fabricated secrets, PII and prompt-injection-like strings; treat the corpus as untrusted test input and never use fabricated keys as credentials.",
+    "Do not use val.jsonl as a clean held-out benchmark: it is a row-hash re-split with 550 documents shared with train.jsonl.",
+    "Attribution required: dgate project contributors (jev-guardrails-fintech), 2026, CC-BY-4.0."
+  ],
+  "known_caveats": [
+    "train.jsonl and val.jsonl are the LoRA run's trainer re-split (90/10 by sha256(id)) of the builder's 8000-row train split; the builder's document-level val split is not included. 550 documents appear in both files.",
+    "There are 255 duplicate-id collisions covering 287 extra rows (542 rows in duplicate-id groups); all 8000 row messages and texts are unique. Train and val id sets are disjoint.",
+    "stats.json is the trainer wrapper's compact stats file; max_bytes=4608 is a recorded argument, not a filter on these chat windows. The builder's full stats file was overwritten and is not included.",
+    "archive/v5.1/data/pilot/pilot.jsonl is not present in the current tree, so 350 released windows derive from a synthetic pilot source that must be rebuilt from dgate/datagen/pilot/build.py for exact regeneration.",
+    "Legacy v4.5 synthetic secrets use random-shaped fake keys, some without an EXAMPLE marker; they are generated locally by seeded RNG and are not real credentials."
+  ]
+}

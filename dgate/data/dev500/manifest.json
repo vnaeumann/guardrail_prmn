@@ -1,0 +1,64 @@
+{
+  "by_action": {
+    "allow": 130,
+    "block": 200,
+    "mask": 170
+  },
+  "by_difficulty": {
+    "easy": 153,
+    "hard": 141,
+    "medium": 206
+  },
+  "by_length_class": {
+    "long": 71,
+    "medium": 254,
+    "short": 158,
+    "xl": 17
+  },
+  "by_slice": {
+    "benign_clean": 55,
+    "benign_traps": 75,
+    "injection": 55,
+    "mixed": 35,
+    "pii": 170,
+    "secret": 110
+  },
+  "by_type": {
+    "AADHAAR": 20,
+    "ACCOUNT": 12,
+    "ADDRESS": 13,
+    "BOID": 7,
+    "CARD": 8,
+    "CKYC": 7,
+    "CUSTOMER_ID": 11,
+    "DOB": 11,
+    "DRIVING_LICENCE": 7,
+    "EMAIL": 19,
+    "EPIC": 7,
+    "GSTIN": 9,
+    "IFSC": 6,
+    "INJECTION": 81,
+    "IP": 8,
+    "NAME": 11,
+    "PAN": 18,
+    "PASSPORT": 7,
+    "PHONE": 18,
+    "SECRET": 136,
+    "UAN": 5,
+    "UPI": 8,
+    "VID": 4
+  },
+  "gold_spans": 433,
+  "max_bytes": 27833,
+  "min_bytes": 58,
+  "path": "data/dev500/dev500.jsonl",
+  "rows": 500,
+  "seed": 20261215,
+  "sha256": "12b497971aea81fb9e2310c9d50b1721af2329aeacd3b0a18c3f23615bc3bc1c",
+  "size_buckets": {
+    "2k_8k": 83,
+    "8k_64k": 17,
+    "le_2k": 400
+  },
+  "total_bytes": 1101065
+}
