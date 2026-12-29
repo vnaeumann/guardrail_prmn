@@ -7,8 +7,8 @@ dependencies and download everything into the gitignored `models/` paths.
 
 | Artifact | Path used by dgate | Size | Source |
 |---|---|---:|---|
-| GLiNER ONNX | `models/gliner/model.onnx` | ~1.5 GB export | HF `vnaemann/guardrail_prmn/gliner/` |
-| Mobert8 runtime | `models/mobert8/` | ~1.9 GB | HF `vnaemann/guardrail_prmn/mobert8/` |
+| GLiNER ONNX | `models/gliner/model.onnx` | ~350 MB quantized export | HF `vnaemann/guardrail_prmn/gliner/` |
+| Mobert8 runtime | `models/mobert8/` | ~600 MB (encoder + heads) | HF `vnaemann/guardrail_prmn/mobert8/` |
 | SLM LoRA adapter | `models/slm-lora/` | ~42 MB | Included in this repo and HF `slm-lora/` |
 | Qwen3.5-0.8B base | `models/Qwen3.5-0.8B/` | ~1.7 GB | HF `Qwen/Qwen3.5-0.8B` |
 

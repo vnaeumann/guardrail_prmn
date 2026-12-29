@@ -24,7 +24,7 @@ cd guardrail_prmn
 `setup.sh` creates `.venv`, installs the project with model extras, downloads
 GLiNER, Mobert8, the LoRA adapter and the Qwen3.5-0.8B base model from Hugging
 Face into `models/`, and checks that every artifact is present. Models total
-about 5 GB and download into gitignored paths.
+about 3 GB and download into gitignored paths.
 
 Run the full-stack CLI:
 
@@ -59,7 +59,9 @@ Hugging Face.
 | SLM LoRA adapter | `models/slm-lora/` | included in this repo and HF (`slm-lora/`) |
 | Qwen3.5-0.8B base | `models/Qwen3.5-0.8B/` | `Qwen/Qwen3.5-0.8B` on Hugging Face |
 
-`setup.sh` downloads the matching HF files into those paths. On a machine
+`setup.sh` downloads the matching HF files into those paths (GLiNER uses the
+quantized ONNX runtime and Mobert8 uses the encoder plus heads-only weights).
+On a machine
 where the base model is already installed elsewhere, set `DGATE_SLM_BASE` to
 its path instead. Missing artifacts fail closed; no model or tokenizer is
 silently substituted. To refresh or retry only the downloads:
