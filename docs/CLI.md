@@ -55,7 +55,12 @@ the same path overrides: `DGATE_GLINER_ONNX`, `DGATE_SLM_BASE`,
 - `models/gliner/model.onnx`
 - `models/slm-lora` (LoRA adapter, also included in this repository)
 - `models/mobert8`
-- `models/Qwen3.5-0.8B` (base model; installed separately from Hugging Face)
+- `models/Qwen3.5-0.8B` (base model; downloaded separately from Hugging Face by `./setup.sh`)
+
+dgate attaches the LoRA adapter to the base model with PEFT
+(`PeftModel.from_pretrained`) when both `DGATE_SLM_BASE` and
+`DGATE_SLM_ADAPTER` are set; see [`models/slm-lora/README.md`](../models/slm-lora/README.md)
+for a manual attach snippet.
 
 Synthetic SLM training and validation windows are in
 [`open-data/slm/`](../open-data/slm/) under CC-BY-4.0. Run `make check-models`

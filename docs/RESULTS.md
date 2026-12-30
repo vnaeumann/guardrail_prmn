@@ -346,7 +346,7 @@ Operating docs: [ABOUT.md](ABOUT.md), [USABILITY.md](USABILITY.md),
 [IMPACT.md](IMPACT.md), [SUBMISSION.md](SUBMISSION.md) and
 [../open-data/slm/](../open-data/slm/).
 
-Tests: 369 passed (13 tokenizer-gated corpus tests skip without the local Qwen tokenizer). Coverage includes `serve/tests/test_pramaan_layer.py`,
+Tests: 370 passed (13 tokenizer-gated corpus tests skip without the local Qwen tokenizer). Coverage includes `serve/tests/test_pramaan_layer.py`,
 `test_gateway_hardening.py`, `test_gateway_parity.py`,
 `test_hierarchy.py`, `test_context_cache.py`, `test_mobert8_adapter.py`,
 `test_mobert8_cache_robustness.py`, `eval/tests/test_robustness.py`,

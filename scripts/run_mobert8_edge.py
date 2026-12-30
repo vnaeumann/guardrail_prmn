@@ -38,7 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--edge", default=str(ROOT / "data/dev500/dev500.jsonl"))
     parser.add_argument("--out", default=str(ROOT / "results/mobert8-edge.jsonl"))
-    parser.add_argument("--run", default=None, help="M1 run directory")
+    parser.add_argument("--run", default=None, help="Mobert8 run directory")
     parser.add_argument("--mode", choices=["headtail", "window"], default="headtail")
     parser.add_argument("--device", default="auto")
     parser.add_argument("--batch", type=int, default=16, help="windows per forward")

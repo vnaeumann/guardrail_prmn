@@ -89,7 +89,7 @@ closed until the deployment owner supplies explicit values.
   verifier. No raw values appear in documentation.
 - **Test and CI gate.** `.github/workflows/ci.yml` installs `.[dev]` on
   Python 3.12 and runs `pytest -q` from the repository root. `make test` runs the
-  same suite locally; 369 tests passed with 46 gateway tests.
+  same suite locally; 370 tests passed with 46 gateway tests.
 
 ## Gateway and organization controls
 

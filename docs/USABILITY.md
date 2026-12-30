@@ -38,6 +38,11 @@ export DGATE_MOBERT8_RUN=models/mobert8
 ```
 
 Override any path in the environment or `.env` when models live elsewhere.
+dgate attaches the LoRA adapter to the Qwen3.5-0.8B base with PEFT
+(`PeftModel.from_pretrained`) when both `DGATE_SLM_BASE` and
+`DGATE_SLM_ADAPTER` are set. See
+[`models/slm-lora/README.md`](../models/slm-lora/README.md) for a manual attach
+snippet.
 
 `DGATE_MOBERT8_MODE` accepts `headtail` (default), `headtail-mid` or `window`.
 Mobert8 is hint-only unless `--mobert8-block` or `DGATE_MOBERT8_BLOCK=1` is

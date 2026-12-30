@@ -8,6 +8,8 @@ from pathlib import Path
 from typing import Mapping
 
 ROOT = Path(__file__).resolve().parents[1]
+# The old 349 MB int8 export collapsed GLiNER span recall; full export is ~1.1 GB.
+GLINER_FULL_MIN_BYTES = 1_000_000_000
 
 
 def model_locations(env: Mapping[str, str] | None = None) -> list[tuple[str, Path, tuple[str, ...]]]:
@@ -54,6 +56,13 @@ def check(env: Mapping[str, str] | None = None) -> list[tuple[str, Path, bool, s
             ok = False
         elif path.is_file() and path.stat().st_size == 0:
             status = "empty"
+            ok = False
+        elif (
+            label == "GLiNER ONNX"
+            and path.is_file()
+            and path.stat().st_size < GLINER_FULL_MIN_BYTES
+        ):
+            status = "incomplete: old or truncated GLiNER export; rerun ./setup.sh"
             ok = False
         else:
             status = "ok"

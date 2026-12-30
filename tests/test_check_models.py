@@ -16,8 +16,9 @@ def _module():
     return module
 
 
-def test_check_models_reports_missing_and_present_without_failing(tmp_path):
+def test_check_models_reports_missing_and_present_without_failing(tmp_path, monkeypatch):
     mod = _module()
+    monkeypatch.setattr(mod, "GLINER_FULL_MIN_BYTES", 2)
     base = tmp_path / "qwen"
     base.mkdir()
     (base / "config.json").write_text("{}", encoding="utf-8")
@@ -45,3 +46,7 @@ def test_check_models_reports_missing_and_present_without_failing(tmp_path):
     rows = mod.check(empty)
     assert any(not ok and label.startswith("SLM base") for label, _, ok, _ in rows)
     assert mod.main(["--rules-only"]) in (0, 1)
+
+    monkeypatch.setattr(mod, "GLINER_FULL_MIN_BYTES", 1000)
+    rows = mod.check(env)
+    assert any(not ok and label == "GLiNER ONNX" for label, _, ok, _ in rows)

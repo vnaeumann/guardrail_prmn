@@ -195,8 +195,8 @@ workspace; see [BENCHMARK.md](BENCHMARK.md#environment).
 - Multimodal and list `content` are rejected.
 - Unknown top-level or message keys and non-string tool arguments return 400.
 - Full model stack needs the `models` and `slm` extras and local artifact
-  paths. The Qwen3.5-0.8B base model is installed separately; the LoRA adapter
-  is included at `models/slm-lora/`.
+  paths. The Qwen3.5-0.8B base model is downloaded separately by `./setup.sh`;
+  the LoRA adapter is included at `models/slm-lora/`.
 - Secrets always block. Secret masking is not implemented.
 - Mobert8 `headtail` mode leaves prompts much longer than about three times
   `max_len` outside the head/middle/tail sample coverage. Use

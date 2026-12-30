@@ -42,8 +42,8 @@ Usage:
 
     .venv/bin/python datagen/corpus/slm/build.py
 
-The tokenizer defaults to SLM_TOKENIZER, then DGATE_SLM_BASE, then the local
-Spark path; pass --tokenizer to override.
+The tokenizer defaults to SLM_TOKENIZER, then DGATE_SLM_BASE, then
+models/Qwen3.5-0.8B; pass --tokenizer to override.
 """
 
 from __future__ import annotations

@@ -130,7 +130,7 @@ Current measured dgate values using taxonomy v5.1.4:
 | PII deep-path p95 | 3.416 s / 9.169 s / 15.681 s at 4 / 64 / 128 KB |
 | Context prefix cache | 1.913×; 96.5% of characters skipped |
 | SLM window cache repeat | 2019.6 ms → 4.9 ms |
-| Tests | 369 tests passed; 46 gateway tests |
+| Tests | 370 tests passed; 46 gateway tests |
 
 ## Measurement environment
 

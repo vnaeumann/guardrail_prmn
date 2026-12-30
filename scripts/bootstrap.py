@@ -9,6 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HF_MODEL_REPO = "vnaemann/guardrail_prmn"
 HF_BASE_REPO = "Qwen/Qwen3.5-0.8B"
+# The old 349 MB int8 export collapsed GLiNER span recall; full export is ~1.1 GB.
+GLINER_FULL_MIN_BYTES = 1_000_000_000
 
 
 def _require_hf():
@@ -33,7 +35,8 @@ def download_models(root: Path = ROOT, snapshot_download=None) -> list[str]:
     # Skip folders whose required files already exist so setup is idempotent
     # and does not write through pre-existing local symlinks.
     patterns: list[str] = []
-    if not (models_dir / "gliner/model.onnx").exists():
+    gliner_model = models_dir / "gliner/model.onnx"
+    if not gliner_model.exists() or gliner_model.stat().st_size < GLINER_FULL_MIN_BYTES:
         patterns.append("gliner/*")
     if not (models_dir / "mobert8/onnx/export.json").exists():
         patterns.append("mobert8/*")

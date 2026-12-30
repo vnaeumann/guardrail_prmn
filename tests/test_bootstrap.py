@@ -16,8 +16,9 @@ def _module():
     return module
 
 
-def test_bootstrap_rules_only_and_planned_downloads(tmp_path):
+def test_bootstrap_rules_only_and_planned_downloads(tmp_path, monkeypatch):
     mod = _module()
+    monkeypatch.setattr(mod, "GLINER_FULL_MIN_BYTES", 2)
     assert mod.main(["--rules-only"]) == 0
     calls = []
 
@@ -47,3 +48,28 @@ def test_bootstrap_rules_only_and_planned_downloads(tmp_path):
     calls.clear()
     assert mod.download_models(tmp_path, snapshot_download=fake_snapshot) == []
     assert calls == []
+
+
+def test_bootstrap_redownloads_old_quantized_gliner(tmp_path, monkeypatch):
+    mod = _module()
+    monkeypatch.setattr(mod, "GLINER_FULL_MIN_BYTES", 100)
+    target = tmp_path / "models/gliner/model.onnx"
+    target.parent.mkdir(parents=True)
+    target.write_bytes(b"x" * 10)
+    for rel, data in (
+        ("mobert8/onnx/export.json", b"{}"),
+        ("slm-lora/adapter_model.safetensors", b"ok"),
+        ("Qwen3.5-0.8B/config.json", b"{}"),
+    ):
+        path = tmp_path / "models" / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    calls = []
+
+    def fake_snapshot(**kwargs):
+        calls.append(kwargs)
+        return str(kwargs["local_dir"])
+
+    mod.download_models(tmp_path, snapshot_download=fake_snapshot)
+    assert len(calls) == 1
+    assert calls[0]["allow_patterns"] == ["gliner/*"]

@@ -78,7 +78,7 @@ Method and full tables are in
 | PII deep-path p95 | 3.416 s at 4 KB; 9.169 s at 64 KB; 15.681 s at 128 KB |
 | Context prefix cache | 1.913×; 96.5% of characters skipped (575 vs 16,433 scanned) |
 | SLM window cache repeat | 2019.6 ms → 4.9 ms |
-| Tests | 369 tests passed; 46 gateway tests |
+| Tests | 370 tests passed; 46 gateway tests |
 
 ## Measurement environment
 
@@ -99,9 +99,10 @@ Measurements were recorded on:
 - Runtime dependencies: `pyyaml`, `numpy`, `cryptography`.
 - Optional model extras: `models` (`onnxruntime`, `transformers`, `gliner`)
   and `slm` (`torch`, `peft`, `accelerate`).
-- Local model artifacts: GLiNER ONNX, Mobert8 run and Qwen3.5-0.8B LoRA
-  adapter. `./setup.sh` downloads the runtime models from Hugging Face into
-  `models/`; `DGATE_SLM_BASE` can point to another local base-model copy.
+- Local model artifacts: GLiNER ONNX, Mobert8 runtime, Qwen3.5-0.8B LoRA
+  adapter and Qwen3.5-0.8B base model. `./setup.sh` downloads the runtime
+  models and base model from Hugging Face into `models/`; `DGATE_SLM_BASE` can
+  point to another local base-model copy.
 - Synthetic SLM training and validation windows are released under
   `open-data/slm/` with a manifest, CC-BY-4.0 licence and verifier. No
   raw values appear in documentation.

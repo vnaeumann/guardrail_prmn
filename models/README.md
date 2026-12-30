@@ -7,13 +7,14 @@ dependencies and download everything into the gitignored `models/` paths.
 
 | Artifact | Path used by dgate | Size | Source |
 |---|---|---:|---|
-| GLiNER ONNX | `models/gliner/model.onnx` | ~350 MB quantized export | HF `vnaemann/guardrail_prmn/gliner/` |
+| GLiNER ONNX | `models/gliner/model.onnx` | ~1.1 GB full-precision export | HF `vnaemann/guardrail_prmn/gliner/` |
 | Mobert8 runtime | `models/mobert8/` | ~600 MB (encoder + heads) | HF `vnaemann/guardrail_prmn/mobert8/` |
 | SLM LoRA adapter | `models/slm-lora/` | ~42 MB | Included in this repo and HF `slm-lora/` |
 | Qwen3.5-0.8B base | `models/Qwen3.5-0.8B/` | ~1.7 GB | HF `Qwen/Qwen3.5-0.8B` |
 
 The base Qwen3.5-0.8B model is downloaded separately from the public Hugging
-Face repository and is not redistributed inside this repo.
+Face repository (`Qwen/Qwen3.5-0.8B`) and is not redistributed inside this
+repo.
 
 ## Included in git
 
@@ -36,6 +37,30 @@ Or use the bootstrap script:
 ```bash
 .venv/bin/python scripts/bootstrap.py
 ```
+
+## Attach the LoRA adapter
+
+`models/slm-lora/` is a PEFT LoRA adapter trained for the Qwen3.5-0.8B base
+model. dgate attaches it automatically with `PeftModel.from_pretrained` when
+`DGATE_SLM_BASE` and `DGATE_SLM_ADAPTER` are set. To attach it manually:
+
+```python
+from peft import PeftModel
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+base = "models/Qwen3.5-0.8B"
+adapter = "models/slm-lora"
+tokenizer = AutoTokenizer.from_pretrained(base, trust_remote_code=True)
+model = AutoModelForCausalLM.from_pretrained(
+    base, dtype="auto", device_map="auto", trust_remote_code=True
+)
+model = PeftModel.from_pretrained(model, adapter).eval()
+```
+
+The adapter config's `base_model_name_or_path` points at
+`models/Qwen3.5-0.8B`; pass your own base path if it lives elsewhere. Keep the
+tokenizer from the base model so `chat_template.jinja` matches the training
+prompt format.
 
 ## Three ways to run
 

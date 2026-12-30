@@ -27,7 +27,7 @@ and model window caches, and value-free JSONL audit records. The CLI and scan
 service use the same scanning core. The current measured dgate snapshot on
 dev500 is action accuracy 0.972, strict F1 0.953, exact F1 0.959, PII slice
 168/170 masked, secret slice 110/110 blocked and secret full-value leak 0/136.
-The test suite passes 369 tests including 46 gateway tests.
+The test suite passes 370 tests including 46 gateway tests.
 
 ## Problem solved
 
@@ -296,16 +296,16 @@ Full tables, methods and provenance are in [RESULTS.md](RESULTS.md),
 - **Runtime dependencies:** `pyyaml`, `numpy`, `cryptography`.
 - **Model extras:** `models` (`onnxruntime`, `transformers`, `gliner`);
   `slm` (`torch`, `peft`, `accelerate`).
-- **Models:** GLiNER ONNX, Mobert8 hint run, Qwen3.5-0.8B LoRA adapter; the
-  Qwen3.5-0.8B base model is installed separately and pointed to by
-  `DGATE_SLM_BASE`.
+- **Models:** GLiNER ONNX, Mobert8 runtime, Qwen3.5-0.8B LoRA adapter and
+  Qwen3.5-0.8B base model, downloaded into `models/` by `./setup.sh` from
+  Hugging Face; paths can be overridden with `DGATE_*` env vars.
 - **Gateway and storage:** Python HTTP server; AES-256-GCM vault; value-free
   JSONL audit; JSON/env configuration.
 - **Testing:** pytest; `make test`; GitHub Actions workflow.
 
 ## Tests/CI
 
-- 369 tests passed; 46 gateway tests.
+- 370 tests passed; 46 gateway tests.
 - Thirteen tokenizer-gated corpus tests skip when the local Qwen tokenizer is
   absent.
 - CI workflow `.github/workflows/ci.yml` runs on Ubuntu with Python 3.12:
@@ -318,8 +318,8 @@ Full tables, methods and provenance are in [RESULTS.md](RESULTS.md),
 ## Deployment/adoption
 
 - Deploy from a repository checkout or deploy bundle containing the repository root and
-  local runtime model artifacts. The Qwen3.5-0.8B base model is installed
-  separately.
+  local runtime model artifacts. Run `./setup.sh` or download the HF runtime
+  artifacts and the Qwen3.5-0.8B base model into `models/`.
 - Create `.env` locally with mode `0600`, set the upstream URL/model/key,
   auth token, principal, vault key and host allowlists. There is no default
   host or model; missing config fails closed.
