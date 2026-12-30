@@ -1,1 +1,1 @@
-"""SLM package for v4.5."""
+"""SLM runtime, data helpers and quote mapping."""

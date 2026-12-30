@@ -298,6 +298,28 @@ def test_hints_cover_injection_and_long_digit_pii():
     assert not prompt_has_pii_hint("Set the timeout to 500 ms and retry 3 times.")
 
 
+def test_slm_assignment_style_secret_quotes_are_normalized():
+    value = "Xk9Qm2Lp8Rt4Vw"
+    for text in (
+        f"password: {value}",
+        f"password = {value}",
+        f'AWS_SECRET="{value}"',
+    ):
+        g = guard(
+            lambda _w, quote=text: json.dumps({
+                "action": "mask",
+                "findings": [{"type": "SECRET", "quote": quote, "occurrence": 0}],
+            }),
+            window_tokens=64,
+            overlap_tokens=8,
+        )
+        found = g.scan(text)
+        assert any(
+            f.type == "SECRET" and text[f.start : f.end] == value
+            for f in found
+        ), (text, found)
+
+
 def test_slm_quoted_secret_strips_quotes_and_rejects_prose_name_address_dob():
     g = guard(
         lambda _w: json.dumps({"action": "mask", "findings": [

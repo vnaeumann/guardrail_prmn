@@ -54,12 +54,10 @@ _ENV_STEMS = {
     "clientsecret", "refresh",
 }
 _UUID = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
-_HEX16 = re.compile(r"^[0-9a-fA-F]{16}$")
 _NUMBER = re.compile(r"^[0-9]+(?:\.[0-9]+)?$")
 _CTX_OPEN = r"(?<![a-z0-9])"
 _CTX_CLOSE = r"(?![a-z0-9])"
 _AADHAAR_CTX = re.compile(_CTX_OPEN + r"(?:aadhaar|aadhar|uidai|uid)" + _CTX_CLOSE)
-_CARD_CTX = re.compile(_CTX_OPEN + r"(?:card|visa|mastercard|master|rupay|debit|credit\s+card)" + _CTX_CLOSE)
 _TEST_ACCOUNT_CTX = re.compile(
     _CTX_OPEN + r"(?:test[_\s]+account|dummy[_\s]+account)(?![a-z0-9])"
 )
@@ -107,7 +105,8 @@ def _with(finding, *, start=None, end=None, kind=None):
 
 
 def _env_key_type(key: str) -> str | None:
-    key = normalize(key)[0].strip("\"'").lower()
+    raw = normalize(key)[0].strip("\"'")
+    key = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", raw).lower()
     kind = _ENV_TYPES.get(key)
     if kind is not None:
         return kind
@@ -117,7 +116,7 @@ def _env_key_type(key: str) -> str | None:
     return None
 
 
-def _env_value_ok(value: str, key: str = "") -> bool:
+def _env_value_ok(value: str) -> bool:
     raw = value.strip()
     quoted = len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in "\"'"
     value = raw.strip("\"'").strip()
@@ -129,7 +128,7 @@ def _env_value_ok(value: str, key: str = "") -> bool:
     if any(marker in lowered for marker in PLACEHOLDER_MARKERS):
         if not SYNTHETIC_SECRET.match(value):
             return False
-    if _UUID.match(value) or (_HEX16.match(value) and "secret" not in key.lower()) or _NUMBER.match(value):
+    if _UUID.match(value) or _NUMBER.match(value):
         return False
     if value.isalpha() and value.islower() and len(value) < 12:
         return False
@@ -205,7 +204,7 @@ def filter_rule_findings(text: str, findings):
                     key = match.group(1) if match else ""
             kind = _env_key_type(key)
             folded_value = normalize(text[start:end])[0]
-            if kind is None or not _env_value_ok(folded_value, key):
+            if kind is None or not _env_value_ok(folded_value):
                 continue
             while start < end and text[start] in " \t\"'":
                 start += 1
@@ -261,7 +260,7 @@ def filter_rule_findings(text: str, findings):
                 continue
         if detector == "rule:card_luhn":
             before = _fold_context(text[max(0, start - 60):start])
-            if not _CARD_CTX.search(before):
+            if re.search(r"\b(?:discard|dummy|sample|fixture|credit\s+score)\b", before):
                 continue
         if detector == "rule:secret_aws":
             new_start, new_end = _expand_aws(text, start, end)

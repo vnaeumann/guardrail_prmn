@@ -625,7 +625,7 @@
     "error": null,
     "invalid_rows": 0,
     "matched": 500,
-    "path": "/home/vna/jev-guardrails-fintech/dgate/results/dev500-mobert8.jsonl",
+    "path": "results/dev500-mobert8.jsonl",
     "row_errors": [],
     "rows": 500,
     "scored_rows": 500,

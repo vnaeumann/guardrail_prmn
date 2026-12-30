@@ -40,10 +40,11 @@ workspace. New runs embed their environment metadata in the result JSON.
 
 - **Fixtures:** All internal fixtures use freshly generated synthetic values
   and prompts. No row is copied from the sealed set.
-- **Evaluation separation:** dev500 was used for error analysis. edge and
-  holdout_expanded were not used for training or tuning. Public samples were
-  used only as outside checks and were not tuned on. No model training or
-  tuning touched these evaluation sets.
+- **Evaluation separation:** dev500 was used for error analysis. edge had no
+  training or threshold tuning. holdout_expanded was used to identify five
+  missing PII types, so it is error-analysis-exposed rather than untouched; no
+  training, rules or thresholds were tuned on it. Public samples were used only
+  as outside checks and were not tuned on.
 - **Taxonomy:** Results use `eval/taxonomy.yaml` v5.1.4 with additive runtime
   aliases. dev500 gold was built under the frozen v5.1.2 conventions.
 - **Seeds:** dev500 uses seed `20261215`; large160 uses seed `20261227`. The
@@ -72,7 +73,7 @@ workspace. New runs embed their environment metadata in the result JSON.
 | dev500 | 500 rows / 352 scored spans | Synthetic developer benchmark used for error analysis | `data/dev500/dev500.jsonl`, built by `scripts/build_dev500.py`, seed `20261215` | `results/dev500-scorecard.json` |
 | large160 | 160 rows / 120 scored spans | Synthetic long-prompt benchmark, 2 to 128 KB in 8 sizes with 20 rows per size | `scripts/bench_large.py build`, seed `20261227`; generated JSONL is gitignored under `data/generated/` | `results/bench160.json` |
 | edge | 544 rows / 312 scored spans | External transfer and typed threshold sweep | Local-only archive edge file, not copied into this repository | `results/edge-typed-r95.json`, `results/composed-v57-v3edge.json` |
-| holdout_expanded | 70 rows / 500 spans | Independent external holdout | Local-only archive holdout file, not copied into this repository | `results/holdout-expanded-dgate.json` |
+| holdout_expanded | 70 rows / 500 spans | External OPF check; error-analysis exposed, not untouched | Local-only archive holdout file, not copied into this repository | `results/holdout-expanded-dgate.json` |
 | public samples | 100 to 300 rows per sample | Exploratory outside checks, not tuned | AI4Privacy, HackAPrompt derivative, Tensor Trust, InjecAgent, BIPIA and AgentDojo samples; raw prompts kept outside the tree | `results/public-bench.json` |
 | Pramaan-style | Fresh synthetic fixtures | New Pramaan-style benchmark run | `scripts/bench_pramaan.py`; fixture manifest and seed are written into the result JSON with environment metadata | `results/pramaan-style-bench.json` |
 
@@ -105,12 +106,14 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q
 # from repository root
 .venv/bin/python scripts/build_dev500.py
 .venv/bin/python scripts/run_dev500.py
-.venv/bin/python scripts/run_opf_dev500.py
+DGATE_OPF_CHECKPOINT=/path/to/opf-checkpoint .venv/bin/python scripts/run_opf_dev500.py
 .venv/bin/python scripts/score_dev500.py
 ```
 
-`scripts/score_dev500.py` writes `results/dev500-scorecard.json`. OPF needs the `opf` package and checkpoint path;
-`scripts/run_opf_dev500.py` accepts `--checkpoint` and `--device`.
+`scripts/score_dev500.py` writes `results/dev500-scorecard.json`. OPF needs the
+external `opf` package and a local checkpoint supplied through
+`--checkpoint` or `DGATE_OPF_CHECKPOINT`; `scripts/run_opf_dev500.py` also
+accepts `--device` and `--out`.
 
 ### large160
 
@@ -122,7 +125,8 @@ PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q
   --data data/generated/bench160.jsonl \
   --preds /tmp/bench160-dgate-preds.jsonl \
   --timings /tmp/bench160-dgate-timings.jsonl
-.venv/bin/python scripts/bench_large.py run --system opf \
+DGATE_OPF_CHECKPOINT=/path/to/opf-checkpoint \
+  .venv/bin/python scripts/bench_large.py run --system opf \
   --data data/generated/bench160.jsonl \
   --preds /tmp/bench160-opf-preds.jsonl \
   --timings /tmp/bench160-opf-timings.jsonl
@@ -174,8 +178,11 @@ interpreter; use `--help` for the accepted options:
 
 ```bash
 # from repository root
-.venv/bin/python scripts/bench_pramaan.py --help
-.venv/bin/python scripts/bench_pramaan.py
+.venv/bin/python scripts/bench_pramaan.py build \
+  --out data/generated/pramaan-style.jsonl
+.venv/bin/python scripts/bench_pramaan.py run \
+  --data data/generated/pramaan-style.jsonl \
+  --out results/pramaan-style-bench.json
 ```
 
 ## Current measured results
@@ -285,13 +292,13 @@ Environment: NVIDIA DGX Spark, aarch64, 20 logical CPUs (Cortex-X925/A725),
 
 | Item | Measured value |
 |---|---:|
-| Full test suite | 370 tests passed |
-| Gateway/parity test files | 46 tests (`test_pramaan_layer.py` 24, `test_gateway_hardening.py` 14, `test_gateway_parity.py` 8) |
+| Full test suite | 390 tests passed |
+| Gateway/parity test files | 53 tests (`test_pramaan_layer.py` 24, `test_gateway_hardening.py` 21, `test_gateway_parity.py` 8) |
 | Tokenizer-gated corpus tests skipped without local Qwen tokenizer | 13 |
 | Runtime package dependencies | 3 (`pyyaml`, `numpy`, `cryptography`) |
 | Optional extras | `models` (`onnxruntime`, `transformers`, `gliner`); `slm` (`torch`, `transformers`, `peft`, `accelerate`); `dev` (`pytest`) |
-| Runtime package LOC | 13,388 |
-| All repository `.py` LOC | 35,302 |
+| Runtime package LOC | 11,409 (excluding package tests) |
+| All repository `.py` LOC | 36,517 |
 
 ## Pramaan-style benchmark results
 
@@ -375,10 +382,10 @@ They are external figures, not dgate measurements.
 - `results/pramaan-style-bench.json` (seed 20261229, DGX Spark full-stack)
 - `data/dev500/dev500.jsonl`, `data/dev500/manifest.json`;
   `data/generated/bench160.jsonl` (gitignored)
-- `results/dev500-{rules,gliner,slm,mobert8}.jsonl`,
+- Local, gitignored per-layer prediction and timing files generated by
+  `scripts/run_dev500.py`: `results/dev500-{rules,gliner,slm,mobert8}.jsonl`,
   `results/dev500-timings.jsonl`, `results/dev500-opf.jsonl`,
-  `results/dev500-opf-timings.jsonl` (compact per-layer prediction and timing
-  files; no raw text)
+  `results/dev500-opf-timings.jsonl` (compact; no raw text)
 
 ## Caveats
 
@@ -387,7 +394,8 @@ They are external figures, not dgate measurements.
   v5.1.4 runtime taxonomy.
 - edge and holdout_expanded are external local-archive sets. Edge has 12 raw
   SLM layer errors treated as no SLM output; holdout_expanded has 5 of 70 rows
-  with no spans after `slm:QuoteMapError`.
+  with no spans after `slm:QuoteMapError`. Holdout_expanded was used to add the
+  five missing PII types, so treat it as error-analysis-exposed, not untouched.
 - large160 dgate mean latency is 1.97 s and p95 is 11.35 s, compared with
   0.88 s and 2.63 s for OPF base. The secret fast-block path is 0.186 s p95 at
   128 KB; the PII deep path is 15.681 s p95 at 128 KB.

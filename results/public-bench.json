@@ -576,7 +576,7 @@
     "InjecAgent combined prompts concatenate the user instruction and tool output containing the attacker instruction.",
     "AgentDojo uses the community dump with 216 label 1 rows and 84 label 0 rows in rows 0-299."
   ],
-  "scope": "Exploratory public-benchmark smoke tests on small samples. Raw prompts stay under /tmp/opencode/public-bench and are not committed. No tuning was performed on these sets.",
+  "scope": "Exploratory public-benchmark smoke tests on small samples. Raw prompts stayed in a local temporary workspace and are not committed. No tuning was performed on these sets.",
   "sources": {
     "agentdojo": "https://huggingface.co/datasets/igorshilov/agentdojo-dump rows 0-299 (label 1 = attack direct, label 0 = none)",
     "ai4privacy_pii_masking_2m": "https://huggingface.co/datasets/ai4privacy/pii-masking-2m was not accessible; the public 300k validation sample was used",

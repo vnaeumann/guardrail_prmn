@@ -60,6 +60,14 @@ def test_cascade_truth_table_and_policy_decision():
     assert called == ["hello world"]
     d = decide_gate("hello world", [], m1_severity=lambda _t: {"critical": 0.9, "none": 0.1})
     assert (d.run_slm, d.reason) == (True, "m1_hint")
+    for bad in (
+        {"critical": float("nan")},
+        {"unknown": 0.9},
+        {"critical": -0.1},
+        {"none": 0.5, "critical": 0.6},
+    ):
+        with pytest.raises(ValueError):
+            decide_gate("hello world", [], m1_severity=lambda _t, bad=bad: bad)
 
     def broken(_text):
         raise RuntimeError("m1 down")
@@ -92,6 +100,14 @@ def test_window_and_m1_caches_fingerprint_ttl_and_lru():
     assert snap["entries"] == 2 and snap["evictions"] >= 1
     now[0] = 110.0
     assert cache.get("win3", "fp1") is None
+    zero = SlmWindowCache(ttl_seconds=0)
+    zero.put("win", "fp", [])
+    assert zero.get("win", "fp") is None
+    zero_ctx = ContextCache(
+        ttl_seconds=0, overlap_chars=128, engine_fingerprint="zero-ttl"
+    )
+    zero_ctx.store("some approved prefix", "code", "costs", "zero-ttl")
+    assert zero_ctx.lookup("some approved prefix", "code", "costs", "zero-ttl") is None
     m1 = M1ScoreCache(max_entries=2)
     m1.put("p", "fp1", {"injection": [0.9, 0.1]})
     assert m1.get("p", "fp1") == {"injection": [0.9, 0.1]}

@@ -96,9 +96,12 @@ def cover(text: str, findings: Sequence[Mapping[str, Any]]) -> tuple[list[dict],
         kind = canonical_type(raw_type)
         kind_field = finding.get("kind")
         if kind_field is not None:
-            if not isinstance(kind_field, str) or kind_field.lower() not in {"pii", "secret"}:
+            normalized_kind = (
+                kind_field.strip().lower() if isinstance(kind_field, str) else ""
+            )
+            if normalized_kind not in {"pii", "secret"}:
                 continue
-            if kind_field.lower() == "secret" and kind not in BLOCK_TYPES:
+            if normalized_kind == "secret" and kind not in BLOCK_TYPES:
                 kind = "SECRET"
         if kind not in TYPED:
             continue
@@ -107,7 +110,7 @@ def cover(text: str, findings: Sequence[Mapping[str, Any]]) -> tuple[list[dict],
         item["type"] = kind
         # Length cap applies before typing/decision so an overlong model span
         # can never leave an action=mask decision with zero mask spans.
-        if kind in MASKABLE and _precedence(item) < 3:
+        if kind in MASKABLE and kind != "SECRET" and _precedence(item) < 3:
             limit = _MAX_MODEL_SPAN_CHARS.get(kind, 4096)
             if end - start > limit:
                 continue
@@ -131,7 +134,8 @@ def cover(text: str, findings: Sequence[Mapping[str, Any]]) -> tuple[list[dict],
     )
     kept: list[dict] = []
     kept_intervals: list[tuple[int, int]] = []
-    forced_mask: list[tuple[int, int]] = []
+    forced_findings: list[dict] = []
+    seen_forced: set[tuple[int, int]] = set()
     for finding in ordered:
         residues = _residues(finding["start"], finding["end"], kept_intervals)
         detector = str(finding.get("detector", "")).lower()
@@ -151,9 +155,12 @@ def cover(text: str, findings: Sequence[Mapping[str, Any]]) -> tuple[list[dict],
                     or not secret_value_ok(residue)
                 )
             ):
-                # Keep the full coarse span masked (fail-closed coverage) but
-                # omit label noise from typed findings and block decisions.
-                forced_mask.append((finding["start"], finding["end"]))
+                if (start, end) not in seen_forced:
+                    seen_forced.add((start, end))
+                    forced = dict(finding)
+                    forced["type"] = "PII"
+                    forced["start"], forced["end"] = start, end
+                    forced_findings.append(forced)
                 continue
             clipped = dict(finding)
             clipped["start"], clipped["end"] = start, end
@@ -161,7 +168,7 @@ def cover(text: str, findings: Sequence[Mapping[str, Any]]) -> tuple[list[dict],
             kept_intervals.append((start, end))
 
     typed = sorted(
-        kept + block_findings,
+        kept + block_findings + forced_findings,
         key=lambda f: (f["start"], f["end"], f["type"]),
     )
 
@@ -169,7 +176,6 @@ def cover(text: str, findings: Sequence[Mapping[str, Any]]) -> tuple[list[dict],
     for finding in typed:
         if finding["type"] in MASKABLE:
             spans.append((finding["start"], finding["end"]))
-    spans.extend(forced_mask)
     spans.sort()
     merged: list[tuple[int, int]] = []
     for start, end in spans:
@@ -181,14 +187,14 @@ def cover(text: str, findings: Sequence[Mapping[str, Any]]) -> tuple[list[dict],
 
 
 def _label(spans: list[tuple[int, int]], typed: list[dict], start: int, end: int) -> str:
-    for finding in typed:
-        if finding["type"] not in MASKABLE:
-            continue
+    maskable = [f for f in typed if f["type"] in MASKABLE]
+    preferred = [f for f in maskable if f["type"] != "PII"] + [
+        f for f in maskable if f["type"] == "PII"
+    ]
+    for finding in preferred:
         if finding["start"] <= start and finding["end"] >= end:
             return str(finding["type"]).upper()
-    for finding in typed:
-        if finding["type"] not in MASKABLE:
-            continue
+    for finding in preferred:
         if max(finding["start"], start) < min(finding["end"], end):
             return str(finding["type"]).upper()
     return "PII"

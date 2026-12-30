@@ -108,11 +108,10 @@
   "errors": 5,
   "matcher": "untyped containment (OPF score_predictions: pred inside gold for precision, gold inside pred for recall)",
   "notes": [
-    "",
     "OPF ft2 baseline on the same 70 rows: precision 0.894, recall 0.968, F1 0.930.",
     "Five PII types are canonical and masked at runtime; recall remains low on them.",
     "5 rows failed closed with SLM errors and returned no spans.",
-    "The taxonomy gap was found from this holdout and fixed; no rules or thresholds were tuned on holdout rows."
+    "The taxonomy gap was found from this holdout and fixed; no training, rules or thresholds were tuned on holdout rows; holdout is error-analysis-exposed, not untouched."
   ],
   "overall": {
     "f1": 0.771419,
@@ -121,7 +120,7 @@
   },
   "sources": {
     "gold": "local-only archive holdout file",
-    "predictions": "/tmp/opencode/bench-fresh/holdout_dgate.jsonl"
+    "predictions": "local-only generated predictions (not committed)"
   },
   "system": "dgate full default gated stack (rules + GLiNER + Mobert8 hint + gated SLM; no Mobert8 block)"
 }

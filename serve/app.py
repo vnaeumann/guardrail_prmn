@@ -12,8 +12,9 @@ a span finding.
 
 Fast-block short-circuit: if rules findings alone already force a policy block
 under the actual cost matrix/profile, GLiNER/SLM and the Mobert8 gate are
-skipped because adding lower-precedence findings cannot undo a block. Known gap
-(not fixed here): GLiNER truncates long prompts to 512 tokens and costs ~0.9 s.
+skipped because adding lower-precedence findings cannot undo a block. Long
+prompts are split into overlapping token windows by the GLiNER adapter so the
+model does not silently truncate at its 512-token limit.
 """
 from __future__ import annotations
 
@@ -130,6 +131,7 @@ def _validate_finding(item: Any, text_len: int) -> dict[str, Any] | None:
             number = float(value)
             if not math.isfinite(number) or number < 0 or number > 1:
                 return None
+    normalized_kind = None
     if "kind" in item:
         kind = item["kind"]
         if not isinstance(kind, str) or kind.strip().lower() not in {"pii", "secret"}:
@@ -159,6 +161,8 @@ def _validate_finding(item: Any, text_len: int) -> dict[str, Any] | None:
         return None
     if not isinstance(clean, dict):
         return None
+    if normalized_kind is not None:
+        clean["kind"] = normalized_kind
     return clean
 
 

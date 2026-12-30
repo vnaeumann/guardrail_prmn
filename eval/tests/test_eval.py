@@ -11,7 +11,7 @@ from eval.match import (
     match_spans,
     require_types,
 )
-from eval.score import build_records, score_rows
+from eval.score import EVAL_VERSION, build_records, score_rows
 
 TAX = load_taxonomy()
 EXPECTED_TYPES = {
@@ -40,6 +40,10 @@ PRED = [
     S("ADDRESS", 50, 60),
     S("PERSON", 52, 58),
 ]
+
+
+def test_eval_version_matches_taxonomy_minor():
+    assert EVAL_VERSION == TAX["taxonomy_version"].removeprefix("v")
 
 
 @pytest.mark.parametrize(

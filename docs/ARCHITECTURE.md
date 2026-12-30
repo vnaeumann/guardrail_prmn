@@ -67,8 +67,9 @@ Five PII types added earlier remain canonical and maskable at runtime:
 `CREDIT_SCORE`. `INJECTION`, `CONFIDENTIAL` and `UNSAFE` are row-level
 classes and score as `OTHER` for spans.
 
-All result artifacts in `results/` were refreshed using
-taxonomy v5.1.4. dev500 gold was built under the frozen v5.1.2 conventions.
+Current result artifacts in `results/` use taxonomy v5.1.4; the legacy
+`results/composed-v57-v3edge.json` retains its recorded v5.1.2 metadata and
+paths. dev500 gold was built under the frozen v5.1.2 conventions.
 See [RESULTS.md](RESULTS.md). Measurements were produced in the DGX Spark
 workspace; see [BENCHMARK.md](BENCHMARK.md#environment). The names `v5.2`,
 `v6` and `v57` in historical artifact files and fields are historical; the
@@ -295,5 +296,6 @@ score rows. Bad rows fail closed with structured `row_errors` or explicit
 error records instead of crashing. `eval/composed.py` verifies gold and
 prediction text digests on ID joins, reports missing or malformed prediction
 files and never treats an absent detector as clean. Result artifacts were
-rescored on  using taxonomy v5.1.4. dev500 gold was built under
-the frozen v5.1.2 conventions.
+rescored using taxonomy v5.1.4; the legacy `composed-v57-v3edge.json` retains
+its v5.1.2 metadata. dev500 gold was built under the frozen v5.1.2
+conventions.

@@ -182,12 +182,12 @@ labels become generic PII masks and are not cached.
 | 18 | Tool use (`read_file hello.txt`) | allow / `BANANA42` | allow / `First line: BANANA42` |
 
 Caching during the 18 runs: 38 audit events, 36 with non-zero
-`cache_prefix_messages`. Context cache had 28 prefix and 6 exact hits, with
-64,993 chars skipped. SLM window cache had 7 hits and M1 score cache had 1
-hit. Dedicated 3-call exact and append check: 2.613 s first call, 0.959 s
-repeat, prefix-cache counts `[0, 2, 1]`. Machine summary:
-`results/ainxt-live-tests.json`. Measurements were produced in the DGX Spark
-workspace; see [BENCHMARK.md](BENCHMARK.md#environment).
+`cache_prefix_messages`. Machine summary `results/ainxt-live-tests.json` stores
+per-test actions, `cache_prefix_messages` and `elapsed_s`. Additional workspace
+cache counters and 3-call cache timings are summarized in
+[RESULTS.md](RESULTS.md); their raw local logs are not committed. Measurements
+were produced in the DGX Spark workspace; see
+[BENCHMARK.md](BENCHMARK.md#environment).
 
 ## Current scope
 

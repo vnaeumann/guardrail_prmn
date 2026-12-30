@@ -172,6 +172,10 @@ def test_cli_help_and_build_without_loading_models(tmp_path, monkeypatch):
     with pytest.raises(SystemExit, match="tokenizer unavailable"):
         mod.main(["build", "--out", str(tmp_path / "missing.jsonl")])
 
+    monkeypatch.setattr(mod, "load_qwen_tokenizer", fake_loader)
+    with pytest.raises(SystemExit, match="reserved"):
+        mod.main(["build", "--out", str(tmp_path / "reserved.jsonl"), "--seed", str(mod.RESERVED_SEEDS[0])])
+
 
 def test_run_result_aggregate_has_no_raw_values_and_has_environment(
     tmp_path, monkeypatch

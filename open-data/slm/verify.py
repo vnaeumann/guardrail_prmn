@@ -113,6 +113,11 @@ def main() -> int:
         if path.stat().st_size != info.get("bytes"):
             fail(f"{name} byte size does not match manifest")
 
+    generator = ((manifest.get("provenance") or {}).get("generator") or {})
+    generator_path = ROOT.parents[1] / str(generator.get("path") or "")
+    if generator_path.is_file() and sha256_file(generator_path) != generator.get("sha256"):
+        fail("generator sha256 does not match manifest")
+
     try:
         stats = json.loads((ROOT / "stats.json").read_text(encoding="utf-8"))
     except Exception as exc:

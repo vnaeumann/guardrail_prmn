@@ -158,11 +158,12 @@ scope of the release.
   are gitignored. `.env` is created locally with mode `0600`.
 - Health endpoint returns counters without values or keys; cache counters on
   `/healthz` require a valid bearer token.
-- CI installs `.[dev]` on Python 3.12 and runs `pytest -q`.
+- The local `.github/workflows/ci.yml` is not part of the public push; run
+  `pip install -e ".[dev]"` then `pytest -q` or `make test` in CI.
 
 ## Verification and measurement environment
 
-Tests: 370 tests passed; 46 gateway tests cover vault, restore, org matching,
+Tests: 390 tests passed; 53 gateway tests cover vault, restore, org matching,
 config validation, lanes, egress, audit, HTTP hardening, streaming, tool
 passthrough, prefix caching and concurrency. Thirteen tokenizer-gated corpus
 tests skip when the local Qwen tokenizer is absent.

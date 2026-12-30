@@ -4,70 +4,63 @@ from __future__ import annotations
 
 import argparse
 import os
+import sys
 from pathlib import Path
 from typing import Mapping
 
 ROOT = Path(__file__).resolve().parents[1]
-# The old 349 MB int8 export collapsed GLiNER span recall; full export is ~1.1 GB.
-GLINER_FULL_MIN_BYTES = 1_000_000_000
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from serve.paths import ARTIFACTS, artifact_path, missing_parts  # noqa: E402
 
 
-def model_locations(env: Mapping[str, str] | None = None) -> list[tuple[str, Path, tuple[str, ...]]]:
+def _env_file_values(path: Path) -> dict[str, str]:
+    values: dict[str, str] = {}
+    if not path.is_file():
+        return values
+    for line in path.read_text(encoding="utf-8").splitlines():
+        text = line.strip()
+        if not text or text.startswith("#"):
+            continue
+        if text.startswith("export "):
+            text = text[7:].strip()
+        if "=" not in text:
+            continue
+        key, value = text.split("=", 1)
+        key = key.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        if key:
+            values[key] = value
+    return values
+
+
+def model_locations(
+    env: Mapping[str, str] | None = None,
+) -> list[tuple[str, Path, tuple[str, ...]]]:
     values = os.environ if env is None else env
     return [
-        (
-            "SLM base Qwen3.5-0.8B",
-            Path(values.get("DGATE_SLM_BASE") or ROOT / "models/Qwen3.5-0.8B"),
-            ("config.json",),
-        ),
-        (
-            "SLM LoRA adapter",
-            Path(values.get("DGATE_SLM_ADAPTER") or ROOT / "models/slm-lora"),
-            ("adapter_config.json", "adapter_model.safetensors"),
-        ),
-        (
-            "GLiNER ONNX",
-            Path(
-                values.get("DGATE_GLINER_ONNX")
-                or ROOT / "models/gliner/model.onnx"
-            ),
-            (),
-        ),
-        (
-            "Mobert8 run",
-            Path(
-                values.get("DGATE_MOBERT8_RUN")
-                or ROOT / "models/mobert8"
-            ),
-            ("onnx/export.json", "best/model.pt"),
-        ),
+        (spec["label"], artifact_path(spec["name"], values), tuple(spec["files"]))
+        for spec in ARTIFACTS
     ]
 
 
 def check(env: Mapping[str, str] | None = None) -> list[tuple[str, Path, bool, str]]:
+    values = os.environ if env is None else env
     results = []
-    for label, path, files in model_locations(env):
-        missing = [name for name in files if not (path / name).exists()]
-        if not path.exists():
-            status = "missing"
-            ok = False
-        elif missing:
-            status = "incomplete: " + ", ".join(missing)
-            ok = False
-        elif path.is_file() and path.stat().st_size == 0:
-            status = "empty"
-            ok = False
-        elif (
-            label == "GLiNER ONNX"
-            and path.is_file()
-            and path.stat().st_size < GLINER_FULL_MIN_BYTES
-        ):
-            status = "incomplete: old or truncated GLiNER export; rerun ./setup.sh"
-            ok = False
-        else:
+    for spec in ARTIFACTS:
+        path = artifact_path(spec["name"], values)
+        missing = missing_parts(spec["name"], path)
+        ok = not missing
+        if ok:
             status = "ok"
-            ok = True
-        results.append((label, path, ok, status))
+        elif missing in (["missing file"], ["missing directory"]):
+            status = "missing"
+        else:
+            status = "incomplete: " + ", ".join(missing)
+        results.append((spec["label"], path, ok, status))
     return results
 
 
@@ -79,7 +72,8 @@ def main(argv: list[str] | None = None) -> int:
         help="always exit 0; print model status as informational",
     )
     args = parser.parse_args(argv)
-    rows = check()
+    values = {**_env_file_values(ROOT / ".env"), **os.environ}
+    rows = check(values)
     for label, path, ok, status in rows:
         print(f"{'OK' if ok else 'MISSING':8} {label:24} {path} [{status}]")
     if args.rules_only:

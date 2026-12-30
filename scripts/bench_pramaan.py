@@ -649,6 +649,10 @@ def _validate_fixture_rows(rows: Sequence[dict]) -> None:
 
 def build_rows(seed: int = SEED, tokenizer: Any = None) -> list[dict]:
     """Build all deterministic synthetic fixture records."""
+    if seed in RESERVED_SEEDS:
+        raise SystemExit(
+            f"seed {seed} is reserved for another benchmark; choose a fresh seed"
+        )
     if tokenizer is None:
         tokenizer = load_qwen_tokenizer(resolve_tokenizer_path(None))
     rng = random.Random(seed)

@@ -40,7 +40,7 @@ from .match import (
     taxonomy_sha256,
 )
 
-EVAL_VERSION = "5.1.2"
+EVAL_VERSION = "5.1.4"
 BUCKETS = (
     ("le_2k", 2048),
     ("2k_8k", 8192),

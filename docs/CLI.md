@@ -48,14 +48,19 @@ Mobert8 about 4 s and SLM about 10 to 12 s. Later calls reuse them. `--json`
 adds `skipped_detectors` and `slm_skipped`.
 
 `./setup.sh` downloads the runtime artifacts into `models/` from Hugging Face
-(`vnaemann/guardrail_prmn`) and `Qwen/Qwen3.5-0.8B`. The CLI and gateway read
-the same path overrides: `DGATE_GLINER_ONNX`, `DGATE_SLM_BASE`,
-`DGATE_SLM_ADAPTER` and `DGATE_MOBERT8_RUN`. Defaults are:
+(`vnaemann/guardrail_prmn`) and `Qwen/Qwen3.5-0.8B`. The CLI and benchmark
+scripts default to these paths, and both CLI and gateway read the overrides
+`DGATE_GLINER_ONNX`, `DGATE_SLM_BASE`, `DGATE_SLM_ADAPTER` and
+`DGATE_MOBERT8_RUN`:
 
 - `models/gliner/model.onnx`
 - `models/slm-lora` (LoRA adapter, also included in this repository)
 - `models/mobert8`
 - `models/Qwen3.5-0.8B` (base model; downloaded separately from Hugging Face by `./setup.sh`)
+
+The gateway uses only explicit `DGATE_*` environment/config paths; when those
+are unset it runs rules-only. Set the four paths in `.env` or the JSON config
+for the full stack.
 
 dgate attaches the LoRA adapter to the base model with PEFT
 (`PeftModel.from_pretrained`) when both `DGATE_SLM_BASE` and
@@ -165,7 +170,8 @@ external data sets themselves are not copied here.
   --data data/generated/bench160.jsonl \
   --preds /tmp/bench160-dgate-preds.jsonl \
   --timings /tmp/bench160-dgate-timings.jsonl
-.venv/bin/python scripts/bench_large.py run --system opf \
+DGATE_OPF_CHECKPOINT=/path/to/opf-checkpoint \
+  .venv/bin/python scripts/bench_large.py run --system opf \
   --data data/generated/bench160.jsonl \
   --preds /tmp/bench160-opf-preds.jsonl \
   --timings /tmp/bench160-opf-timings.jsonl

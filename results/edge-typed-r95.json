@@ -186,7 +186,7 @@
   },
   "sources": {
     "gold": "archive/v4.5/data/eval/edge/edge.jsonl",
-    "layers": "/tmp/opencode/bench-fresh/edge_layers.jsonl"
+    "layers": "local-only layer predictions (not committed)"
   },
   "system": "dgate full default gated stack (rules + GLiNER + Mobert8 hint + gated SLM)"
 }

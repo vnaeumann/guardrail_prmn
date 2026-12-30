@@ -78,7 +78,7 @@ Method and full tables are in
 | PII deep-path p95 | 3.416 s at 4 KB; 9.169 s at 64 KB; 15.681 s at 128 KB |
 | Context prefix cache | 1.913×; 96.5% of characters skipped (575 vs 16,433 scanned) |
 | SLM window cache repeat | 2019.6 ms → 4.9 ms |
-| Tests | 370 tests passed; 46 gateway tests |
+| Tests | 390 tests passed; 53 gateway tests |
 
 ## Measurement environment
 
@@ -123,5 +123,5 @@ Measurements were recorded on:
 | [GOVERNANCE.md](GOVERNANCE.md) | Policy, change control, decision rights and open data |
 | [SECURITY_HARDENING.md](SECURITY_HARDENING.md) | Threat model and hardening controls |
 | [SUBMISSION.md](SUBMISSION.md) | Submission-style overview of the project |
-| [RESULTS.md](RESULTS.md) | Synthetic benchmark composition and slices |
-| [RESULTS.md](RESULTS.md) | Metric definitions and current evidence notes |
+| [BENCHMARK.md](BENCHMARK.md) | Benchmark protocol, environment, reproduction and caveats |
+| [IMPACT.md](IMPACT.md) | Measured quality, latency and derived impact notes |

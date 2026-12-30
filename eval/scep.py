@@ -32,7 +32,9 @@ def _bucket(nbytes: int) -> str:
         return "2k_8k"
     if nbytes <= 65536:
         return "8k_64k"
-    return "64k_128k"
+    if nbytes <= 131072:
+        return "64k_128k"
+    return "gt_128k"
 
 
 def audit(
@@ -110,7 +112,7 @@ def audit(
             ):
                 failures.append("non-integer span")
                 continue
-            if not (0 <= start < end <= len(text.encode("utf-8"))):
+            if not (0 <= start < end <= len(text)):
                 failures.append("span out of bounds")
             raw_label = span.get("type")
             if raw_label is None:

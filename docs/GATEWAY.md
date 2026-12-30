@@ -422,7 +422,7 @@ codenames/customers/internal hosts, runtime `update_org_lists`, optional
 confirmation events, display-gate origin/prose/tool-argument restore, PIN
 detector and postal-code exclusion, vault origin sets and request signing.
 
-The full suite's recorded baseline is 370 tests (13 tokenizer-gated corpus
+The full suite's recorded baseline is 390 tests (13 tokenizer-gated corpus
 tests skip without the local Qwen tokenizer).
 
 ## Current scope

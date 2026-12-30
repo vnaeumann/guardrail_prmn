@@ -48,13 +48,15 @@
     "UPI": 8,
     "VID": 4
   },
+  "content_sha256": "12b497971aea81fb9e2310c9d50b1721af2329aeacd3b0a18c3f23615bc3bc1c",
+  "file_bytes": 1647091,
+  "file_sha256": "046d358d74c5eb9c310db79d706c1bf83cfb22a953a88a5e7a257c33549dc451",
   "gold_spans": 433,
   "max_bytes": 27833,
   "min_bytes": 58,
   "path": "data/dev500/dev500.jsonl",
   "rows": 500,
   "seed": 20261215,
-  "sha256": "12b497971aea81fb9e2310c9d50b1721af2329aeacd3b0a18c3f23615bc3bc1c",
   "size_buckets": {
     "2k_8k": 83,
     "8k_64k": 17,

@@ -37,7 +37,7 @@ except ModuleNotFoundError as exc:  # pragma: no cover - dependency guard
 TAG_RE = re.compile(r"^<([A-Z][A-Z0-9_]*?)_([1-9][0-9]*)>$")
 _GATEWAY_TAG_RE = re.compile(r"\\?<([A-Z][A-Z0-9_]*?)_([1-9][0-9]*)\\?>")
 _KIND_RE = re.compile(r"^[A-Z][A-Z0-9_]{0,31}$")
-_CHAT_RE = re.compile(r"^[A-Za-z0-9_.:-]{1,128}$")
+_CHAT_RE = re.compile(r"^[A-Za-z0-9_.:@\-]{1,128}$")
 _VAULT_VERSION = 2
 MAX_VALUE_CHARS = 4096
 MAX_ENTRIES_PER_CHAT = 4096

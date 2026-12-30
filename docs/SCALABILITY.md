@@ -182,9 +182,9 @@ warm.
 | Context prefix cache | 1.913×; 2752.88 to 1439.23 ms; 47.7% lower latency; 575 chars scanned vs 16,433 (96.5% skipped) |
 | SLM window cache immediate repeat | 2019.59 ms to 4.9 ms on the same 16 KB prompt |
 | Org-list matcher cached | p50 ~0.166 ms / p95 ~0.169 ms for 5,000 codenames |
-| Full test suite | 370 tests passed; 46 gateway tests |
+| Full test suite | 390 tests passed; 53 gateway tests |
 | Runtime package dependencies | 3 (`pyyaml`, `numpy`, `cryptography`) plus optional `models` and `slm` extras |
-| Runtime package LOC | 13,388; 35,302 lines across all `.py` files |
+| Runtime package LOC | 11,409 (excluding package tests); 36,517 lines across all `.py` files |
 
 ### Derived serialized throughput ceilings
 

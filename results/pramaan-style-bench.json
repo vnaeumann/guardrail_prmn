@@ -172,10 +172,10 @@
       "slm_base": "d5713715cc6e8d0ae24c07183fdcc1d131fd256020895f8ec9a2872bc60b277d"
     },
     "model_paths": {
-      "gliner_onnx": "runs/m2/edge-epoch2/onnx/model.onnx",
-      "mobert8_run": "runs/m1/control",
+      "gliner_onnx": "models/gliner/model.onnx",
+      "mobert8_run": "models/mobert8",
       "slm_adapter": "models/slm-lora",
-      "slm_base": "/home/vna/models/Qwen3.5-0.8B"
+      "slm_base": "models/Qwen3.5-0.8B"
     },
     "packages": {
       "PyYAML": "6.0.4",
@@ -193,7 +193,7 @@
     "python_implementation": "CPython",
     "ram_gib": 121.69,
     "stack": "full-stack",
-    "tokenizer_path": "/home/vna/models/Qwen3.5-0.8B",
+    "tokenizer_path": "models/Qwen3.5-0.8B",
     "trial_counts": {
       "gateway_cases": 125,
       "gateway_field_cases": 11,
@@ -1933,7 +1933,7 @@
       "explicit": true,
       "fast": true,
       "name": "Qwen3_5Tokenizer",
-      "path": "/home/vna/models/Qwen3.5-0.8B"
+      "path": "models/Qwen3.5-0.8B"
     },
     "total_tokens": 30000,
     "turns": 20

@@ -100,8 +100,12 @@ class _LRU:
 
     def _prune_locked(self, now: float) -> None:
         if self.ttl_seconds <= 0:
-            return
-        stale = [key for key, (created, _) in self._entries.items() if now - created > self.ttl_seconds]
+            stale = list(self._entries)
+        else:
+            stale = [
+                key for key, (created, _) in self._entries.items()
+                if now - created > self.ttl_seconds
+            ]
         for key in stale:
             self._entries.pop(key, None)
             self._stats["expired"] += 1

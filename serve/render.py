@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import Any, Iterable, Mapping, Sequence
 
-from .display_gate import line_prose_at
+from .display_gate import iter_line_prose
 from .fusion import MASKABLE, cover
 from .vault import VaultError
 
@@ -164,10 +164,15 @@ def find_org_spans(text: str, codenames: Iterable[str]) -> list[tuple[int, int, 
 
 
 def _label(text: str, typed: Sequence[Mapping[str, Any]], start: int, end: int) -> str:
-    for finding in typed:
+    maskable = [
+        finding
+        for finding in typed
+        if str(finding["type"]).upper() in MASKABLE
+    ]
+    for finding in maskable:
         if finding["start"] <= start and finding["end"] >= end:
             return str(finding["type"]).upper()
-    for finding in typed:
+    for finding in maskable:
         if max(finding["start"], start) < min(finding["end"], end):
             return str(finding["type"]).upper()
     return "PII"
@@ -355,9 +360,8 @@ def _restore_text(
             display_gate=display_gate,
         )
     parts: list[str] = []
-    offset = 0
-    for line in text.splitlines(keepends=True):
-        line_role = "author" if line_prose_at(text, offset) else "other"
+    for line, prose in iter_line_prose(text):
+        line_role = "author" if prose else "other"
         parts.append(
             _restore_segment(
                 line, role=line_role, chat_id=chat_id, vault=vault,
@@ -365,7 +369,6 @@ def _restore_text(
                 display_gate=display_gate,
             )
         )
-        offset += len(line)
     if not text:
         return ""
     return "".join(parts)

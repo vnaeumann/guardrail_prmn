@@ -3,6 +3,8 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
+from serve import paths
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -16,35 +18,64 @@ def _module():
     return module
 
 
+def _write_complete_artifacts(root: Path) -> None:
+    files = {
+        "qwen": {
+            "config.json": b"{}",
+            "tokenizer.json": b"{}",
+            "tokenizer_config.json": b"{}",
+            "model.safetensors.index.json": b"{}",
+            "chat_template.jinja": b"chat",
+            "model.safetensors": b"weights",
+        },
+        "adapter": {
+            "adapter_config.json": b"{}",
+            "adapter_model.safetensors": b"weights",
+        },
+        "gliner": {
+            "model.onnx": b"ok",
+            "gliner_config.json": b"{}",
+            "tokenizer.json": b"{}",
+            "tokenizer_config.json": b"{}",
+        },
+        "mobert8": {
+            "onnx/export.json": b"{}",
+            "onnx/encoder/config.json": b"{}",
+            "onnx/encoder/model.safetensors": b"weights",
+            "onnx/encoder/tokenizer.json": b"{}",
+            "onnx/encoder/tokenizer_config.json": b"{}",
+            "best/model.pt": b"heads",
+        },
+    }
+    for name, entries in files.items():
+        base = paths.artifact_path(name, {}, root=root)
+        for rel, data in entries.items():
+            target = base / rel if not paths.ARTIFACT_BY_NAME[name].get("file") else base.parent / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+
+
 def test_bootstrap_rules_only_and_planned_downloads(tmp_path, monkeypatch):
     mod = _module()
-    monkeypatch.setattr(mod, "GLINER_FULL_MIN_BYTES", 2)
+    monkeypatch.setattr(paths, "GLINER_FULL_MIN_BYTES", 2)
     assert mod.main(["--rules-only"]) == 0
     calls = []
 
     def fake_snapshot(**kwargs):
         calls.append(kwargs)
-        target = Path(kwargs["local_dir"])
-        target.mkdir(parents=True, exist_ok=True)
-        return str(target)
+        return str(kwargs["local_dir"])
 
     repos = mod.download_models(tmp_path, snapshot_download=fake_snapshot)
     assert repos == [mod.HF_MODEL_REPO, mod.HF_BASE_REPO]
     assert calls[0]["repo_id"] == mod.HF_MODEL_REPO
+    assert calls[0]["revision"] == mod.HF_MODEL_REVISION
     assert calls[0]["allow_patterns"] == ["gliner/*", "mobert8/*", "slm-lora/*"]
     assert calls[1]["repo_id"] == mod.HF_BASE_REPO
+    assert calls[1]["revision"] == mod.HF_BASE_REVISION
     assert calls[1]["local_dir"] == str(tmp_path / "models/Qwen3.5-0.8B")
 
-    # Second run is idempotent when required files exist.
-    for rel in (
-        "gliner/model.onnx",
-        "mobert8/onnx/export.json",
-        "slm-lora/adapter_model.safetensors",
-        "Qwen3.5-0.8B/config.json",
-    ):
-        target = tmp_path / "models" / rel
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(b"ok")
+    # Second run is idempotent when the complete runtime file set exists.
+    _write_complete_artifacts(tmp_path)
     calls.clear()
     assert mod.download_models(tmp_path, snapshot_download=fake_snapshot) == []
     assert calls == []
@@ -52,18 +83,10 @@ def test_bootstrap_rules_only_and_planned_downloads(tmp_path, monkeypatch):
 
 def test_bootstrap_redownloads_old_quantized_gliner(tmp_path, monkeypatch):
     mod = _module()
-    monkeypatch.setattr(mod, "GLINER_FULL_MIN_BYTES", 100)
-    target = tmp_path / "models/gliner/model.onnx"
-    target.parent.mkdir(parents=True)
+    monkeypatch.setattr(paths, "GLINER_FULL_MIN_BYTES", 100)
+    _write_complete_artifacts(tmp_path)
+    target = paths.artifact_path("gliner", {}, root=tmp_path)
     target.write_bytes(b"x" * 10)
-    for rel, data in (
-        ("mobert8/onnx/export.json", b"{}"),
-        ("slm-lora/adapter_model.safetensors", b"ok"),
-        ("Qwen3.5-0.8B/config.json", b"{}"),
-    ):
-        path = tmp_path / "models" / rel
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data)
     calls = []
 
     def fake_snapshot(**kwargs):

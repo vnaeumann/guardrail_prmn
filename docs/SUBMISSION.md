@@ -27,7 +27,7 @@ and model window caches, and value-free JSONL audit records. The CLI and scan
 service use the same scanning core. The current measured dgate snapshot on
 dev500 is action accuracy 0.972, strict F1 0.953, exact F1 0.959, PII slice
 168/170 masked, secret slice 110/110 blocked and secret full-value leak 0/136.
-The test suite passes 370 tests including 46 gateway tests.
+The test suite passes 390 tests including 53 gateway tests.
 
 ## Problem solved
 
@@ -118,9 +118,10 @@ are in [ARCHITECTURE.md](ARCHITECTURE.md) and [GATEWAY.md](GATEWAY.md).
   chat, sequence, lane and committed-history digest, verified before transport
   and committed only after upstream success.
 - Evaluation provenance: no sealed data read; no retraining or quantization for
-  the current measured refresh; dev500 and large160 are synthetic; edge and
-  holdout_expanded are external checks; public samples are outside checks kept
-  outside the repository.
+  the current measured refresh; dev500 and large160 are synthetic; edge had no
+  threshold tuning; holdout_expanded was used for error analysis to add five
+  canonical PII types, so it is error-analysis-exposed rather than untouched;
+  public samples are outside checks kept outside the repository.
 
 ## Compliance
 
@@ -274,8 +275,7 @@ Measurement environment:
 - numpy 2.5.5, cryptography 51.0.1, pytest 9.2.0
 
 Full tables, methods and provenance are in [RESULTS.md](RESULTS.md),
-[RESULTS.md](RESULTS.md) and
-[RESULTS.md](RESULTS.md).
+[BENCHMARK.md](BENCHMARK.md) and [IMPACT.md](IMPACT.md).
 
 ## Impact
 
@@ -301,15 +301,15 @@ Full tables, methods and provenance are in [RESULTS.md](RESULTS.md),
   Hugging Face; paths can be overridden with `DGATE_*` env vars.
 - **Gateway and storage:** Python HTTP server; AES-256-GCM vault; value-free
   JSONL audit; JSON/env configuration.
-- **Testing:** pytest; `make test`; GitHub Actions workflow.
+- **Testing:** pytest; `make test`.
 
 ## Tests/CI
 
-- 370 tests passed; 46 gateway tests.
+- 390 tests passed; 53 gateway tests.
 - Thirteen tokenizer-gated corpus tests skip when the local Qwen tokenizer is
   absent.
-- CI workflow `.github/workflows/ci.yml` runs on Ubuntu with Python 3.12:
-  `pip install -e ".[dev]"` then `pytest -q` from the repository root.
+- The local `.github/workflows/ci.yml` is not part of the public GitHub push;
+  run `pip install -e ".[dev]"` then `pytest -q` (or `make test`) in CI.
 - Coverage spans rule detection, fusion, policy, hierarchy, context and window
   caches, Mobert8 validation, SLM adapter, vault, restore, org matching, config
   validation, lanes, egress, audit, HTTP hardening, streaming, tool passthrough,
@@ -342,7 +342,8 @@ Full tables, methods and provenance are in [RESULTS.md](RESULTS.md),
   manifest; large160 generator in `scripts/bench_large.py`; compact
   metrics in `results/`.
 - No sealed data was read or used. No external evaluation set was used for
-  training or tuning.
+  training; holdout_expanded was used for taxonomy error analysis, not
+  training or threshold tuning.
 
 ## Honest current scope
 

@@ -320,8 +320,16 @@ def main(argv: list[str] | None = None) -> int:
         label for label, data in (
             ("timings", timings), ("opf", opf_rows), ("opf_timings", opf_timings),
             ("mobert8", mobert8_scores),
+            ("rules", sets["rules"].get("findings")),
+            ("gliner", sets["gliner"].get("findings")),
+            ("slm", sets["slm"].get("findings")),
         ) if not data
     ]
+    missing.extend(
+        name
+        for name in ("rules", "gliner", "slm")
+        if sets[name].get("error") and name not in missing
+    )
     if missing:
         raise SystemExit("required dev500 artifacts missing/empty: " + ", ".join(missing))
 

@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GOLD = ROOT / "data/dev500/dev500.jsonl"
-CHECKPOINT = os.environ.get("DGATE_OPF_CHECKPOINT") or "/tmp/opencode/opf-model/original"
+CHECKPOINT = os.environ.get("DGATE_OPF_CHECKPOINT") or None
 OUT = ROOT / "results/dev500-opf.jsonl"
 TIMINGS = ROOT / "results/dev500-opf-timings.jsonl"
 
@@ -30,6 +30,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timings", default=str(TIMINGS))
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args(argv)
+    if not args.checkpoint:
+        raise SystemExit(
+            "OPF checkpoint required: pass --checkpoint or set DGATE_OPF_CHECKPOINT"
+        )
 
     from opf import OPF
 
@@ -78,8 +82,13 @@ def main(argv: list[str] | None = None) -> int:
             }) + "\n")
             if index % 25 == 0 or index == len(rows):
                 print(f"{index}/{len(rows)} last_ms={elapsed}", flush=True)
-    summary = {"model": "opf-base-original", "rows": len(rows), "load_ms": load_ms}
-    (ROOT / "results/dev500-opf-summary.json").write_text(
+    summary = {
+        "model": "opf-base-original",
+        "checkpoint": args.checkpoint,
+        "rows": len(rows),
+        "load_ms": load_ms,
+    }
+    (out_path.parent / "dev500-opf-summary.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     return 0

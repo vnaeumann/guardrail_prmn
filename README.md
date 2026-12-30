@@ -71,9 +71,10 @@ downloads:
 make check-models
 ```
 
-For rules-only use, run `./setup.sh` with no downloads needed: `pip install -e ".[dev]"`
-and pass `--no-gliner --no-slm --no-mobert8` (or leave gateway model env
-unset). `models/README.md` describes the layout, sizes and alternatives.
+For rules-only use, run `./setup.sh --rules-only` (or `make setup ARGS=--rules-only`)
+to install only `.[dev]` without downloading models, then pass
+`--no-gliner --no-slm --no-mobert8` (or leave gateway model env unset).
+`models/README.md` describes the layout, sizes and alternatives.
 
 Large artifacts are not stored in normal git. The HF repo holds them with
 LFS-friendly downloads; the GitHub repo includes the small LoRA adapter and
@@ -149,6 +150,8 @@ cost-aware provider selection and value-free audit.
 ```bash
 cp .env.example .env
 # edit .env: upstream URL/model/key, DGATE_AUTH_TOKEN, DGATE_VAULT_KEY
+# uncomment DGATE_GLINER_ONNX/SLM_BASE/SLM_ADAPTER/MOBERT8_RUN for full stack;
+# without model paths the gateway runs rules-only
 .venv/bin/python -m serve.gateway --env-file .env --host 127.0.0.1 --port 8080
 ```
 

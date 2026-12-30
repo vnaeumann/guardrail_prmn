@@ -2,7 +2,7 @@
 
 Long prompts are split into token windows with overlap. The model returns quotes;
 the wrapper maps them back to character offsets and fails closed on an unmappable
-quote. This is the object `slm.server` and the proxy client use.
+quote. This is the object `serve.slm_adapter` and the proxy client use.
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Callable
 
 from model.chunk import Span, merge, windows
@@ -124,14 +125,28 @@ class SlmGuard:
         from peft import PeftModel
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
-        self.tokenizer = AutoTokenizer.from_pretrained(base, trust_remote_code=True)
+        root = Path(__file__).resolve().parents[1]
+
+        def local_path(value: str) -> Path:
+            path = Path(value).expanduser()
+            return path if path.is_absolute() else root / path
+
+        base_path = local_path(base)
+        adapter_path = local_path(adapter)
+        if not (base_path / "config.json").is_file():
+            raise FileNotFoundError(f"SLM base model not found: {base_path}")
+        if not (adapter_path / "adapter_config.json").is_file():
+            raise FileNotFoundError(f"SLM adapter not found: {adapter_path}")
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            str(base_path), local_files_only=True
+        )
         model = AutoModelForCausalLM.from_pretrained(
-            base,
+            str(base_path),
             dtype=model_dtype(),
             device_map=device_map(),
-            trust_remote_code=True,
+            local_files_only=True,
         )
-        self.model = PeftModel.from_pretrained(model, adapter).eval()
+        self.model = PeftModel.from_pretrained(model, str(adapter_path)).eval()
 
     def _tokenizer_spans(self, text: str) -> list[tuple[int, int]]:
         encoded = self.tokenizer(

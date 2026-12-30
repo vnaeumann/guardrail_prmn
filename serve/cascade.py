@@ -12,7 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Callable, Mapping, Sequence
 
-from .app import highest_severity, raise_severity, severity_distribution
+from .app import _extra_severity, highest_severity, raise_severity, severity_distribution
 from .fusion import cover, fuse
 from .model_filter import prompt_has_injection_hint, prompt_has_pii_hint
 
@@ -67,9 +67,7 @@ def decide_gate(
         return GateDecision(True, "lexical_hint")
     if m1_severity is None:
         return GateDecision(False, "no_hint")
-    severity = m1_severity(text)
-    if not isinstance(severity, Mapping):
-        raise TypeError("m1 severity must be a mapping")
+    severity = _extra_severity(m1_severity(text))
     if highest_severity(severity) != "none":
         return GateDecision(True, "m1_hint")
     return GateDecision(False, "m1_none")

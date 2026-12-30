@@ -62,3 +62,17 @@ def test_no_positives_fails():
     result = audit(rows, min_rows=1, min_families=1, min_carriers=1, min_types=1)
     assert result["status"] == "FAIL"
     assert "no positive spans" in result["failures"]
+
+
+def test_span_bounds_use_character_offsets_and_large_bucket():
+    row = {"text": "é", "label": {"action": "mask", "label_rung": "L0"},
+           "family": "f", "spans": [{"type": "NAME", "start": 0, "end": 2,
+                                     "action": "mask"}]}
+    result = audit([row], min_rows=1, min_families=1, min_carriers=1, min_types=1)
+    assert "span out of bounds" in result["failures"]
+
+    big = {"text": "a" * 140000, "label": {"action": "mask", "label_rung": "L0"},
+           "family": "f", "spans": [{"type": "NAME", "start": 0, "end": 1,
+                                     "action": "mask"}]}
+    result = audit([big], min_rows=1, min_families=1, min_carriers=1, min_types=1)
+    assert "gt_128k" in result["buckets"]

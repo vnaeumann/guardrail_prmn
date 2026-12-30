@@ -63,10 +63,10 @@
     "generator": {
       "historical_run_path": "archive/v5.1/datagen/corpus/slm/build.py",
       "historical_sha256": "4ac68dc459b92e663550466c723de77d11ed34947e511ca170b43ba61717f1db",
-      "note": "The v5.1 builder and the current copy differ only in path defaults and CLI tokenizer configuration.",
+      "note": "The v5.1 builder and the current copy differ only in path defaults, CLI tokenizer configuration and documentation strings.",
       "path": "datagen/corpus/slm/build.py",
       "repo_commit": "6050201b0d4765827a1656447467971cfcdffa63",
-      "sha256": "ceb73a0ab1636624e421eadc01e53d4186d2df44c1cf90de129a71cad4b62a09"
+      "sha256": "8fb3bfb5a000cea436dc98ec2feb4df5c3c4becbc8e987bbd40867a4ca8a99bd"
     },
     "seeds": {
       "pilot_batch_id": "pilot",

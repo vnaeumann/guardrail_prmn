@@ -44,6 +44,11 @@ def main(argv: list[str] | None = None) -> int:
         if line.strip():
             rec = json.loads(line)
             records[rec["id"]] = rec
+    unknown = sorted(set(records) - set(by_id))
+    if unknown:
+        raise SystemExit(
+            "partial contains IDs not in gold: " + ", ".join(unknown[:5])
+        )
 
     print(f"rows={len(records)} slm_rerun={len(records)}", flush=True)
     guard = V51SlmGuard(base=SLM_BASE, adapter=str(SLM_ADAPTER))
@@ -86,6 +91,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"refilter {index}/{len(records)}", flush=True)
 
     out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
     with (
         (out_dir / "dev500-rules.jsonl").open("w", encoding="utf-8") as fr,
         (out_dir / "dev500-gliner.jsonl").open("w", encoding="utf-8") as fg,
@@ -95,7 +101,9 @@ def main(argv: list[str] | None = None) -> int:
         (out_dir / "dev500-layers.partial.jsonl").open("w", encoding="utf-8") as fp,
     ):
         for row in gold:
-            rec = records[row["id"]]
+            rec = records.get(row["id"])
+            if rec is None:
+                continue
             fp.write(json.dumps(rec, ensure_ascii=True) + "\n")
             for name, handle in (("rules", fr), ("gliner", fg), ("slm", fs)):
                 payload = {"id": rec["id"], "findings": rec["findings"].get(name, [])}

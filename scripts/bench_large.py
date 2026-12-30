@@ -55,7 +55,7 @@ SLM_ADAPTER = Path(
 MOBERT8_RUN = Path(
     os.environ.get("DGATE_MOBERT8_RUN") or ROOT / "models/mobert8"
 )
-OPF_CHECKPOINT = os.environ.get("DGATE_OPF_CHECKPOINT") or "/tmp/opencode/opf-model/original"
+OPF_CHECKPOINT = os.environ.get("DGATE_OPF_CHECKPOINT") or None
 
 _MARKER = re.compile(r"@@([A-Z0-9_]+)@@")
 _ALNUM = string.ascii_letters + string.digits
@@ -689,6 +689,10 @@ def cmd_run(args: argparse.Namespace) -> int:
                 if index % 10 == 0 or index == len(rows):
                     print(f"{index}/{len(rows)} last_ms={elapsed} action={action} error={error}", flush=True)
     else:
+        if not args.checkpoint:
+            raise SystemExit(
+                "OPF checkpoint required: pass --checkpoint or set DGATE_OPF_CHECKPOINT"
+            )
         from opf import OPF
 
         redactor = OPF(model=args.checkpoint, device=args.device)
@@ -723,6 +727,7 @@ def cmd_run(args: argparse.Namespace) -> int:
                     "bytes": row["actual_bytes"],
                     "slice": row["slice"],
                     "gold_action": row["label"]["action"],
+                    "checkpoint": args.checkpoint,
                     "ms": elapsed,
                     "error": error,
                 }) + "\n")
@@ -904,6 +909,15 @@ def cmd_score(args: argparse.Namespace) -> int:
             "opf_leak": os["actions"]["leak"]["rate"],
         })
 
+    checkpoints = sorted({
+        str(t["checkpoint"])
+        for t in opf_times
+        if t.get("checkpoint")
+    })
+    if len(checkpoints) > 1:
+        raise SystemExit("OPF timing rows contain multiple checkpoints")
+    opf_checkpoint = checkpoints[0] if checkpoints else OPF_CHECKPOINT
+
     man = manifest(rows)
     result = {
         "dataset": man,
@@ -921,7 +935,7 @@ def cmd_score(args: argparse.Namespace) -> int:
             },
             "opf": {
                 "stack": "OPF base checkpoint with v5.1 policy mapping",
-                "checkpoint": OPF_CHECKPOINT,
+                "checkpoint": opf_checkpoint,
                 "metrics": _compact(opf_score),
                 "by_slice": _subset_metrics(opf_records, tax, "slice"),
                 "by_size": _subset_metrics(opf_records, tax, "target_kb"),

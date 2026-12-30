@@ -91,7 +91,7 @@ cryptography 51.0.1, pytest 9.2.0.
 | SLM window cache repeat | 2019.59 ms cold to 4.9 ms immediate repeat on the same 16 KB prompt |
 | Org-list matcher | Cached matcher p50 ~0.166 ms / p95 ~0.169 ms for 5,000 codenames on the DGX Spark |
 | Gateway concurrency | One gateway-wide inference lock; default connection cap 64; single-replica state |
-| Test and dependency footprint | 370 tests passed, 46 gateway tests, 3 runtime dependencies |
+| Test and dependency footprint | 390 tests passed, 53 gateway tests, 3 runtime dependencies |
 
 ### Derived throughput and latency economics
 
@@ -117,9 +117,9 @@ end-to-end throughput benchmarks.
 - **Org-list matcher cost:** with the cached normalized matcher, 5,000
   codenames measure p50 ~0.166 ms / p95 ~0.169 ms per call on the DGX Spark.
   The earlier uncached spot-check was about 18.3 ms.
-- **Operational footprint:** 370 tests passed (46 gateway tests), 3 runtime
+- **Operational footprint:** 390 tests passed (53 gateway tests), 3 runtime
   dependencies (`pyyaml`, `numpy`, `cryptography`) plus optional model extras,
-  13,388 runtime package LOC and 35,302 lines across all `.py` files.
+  11,409 runtime package LOC (excluding package tests) and 36,517 lines across all `.py` files.
 - **No combined multiplier:** the cache, fast-block and repeat figures come
   from different fixtures and conditions. Multiplying them would not describe
   one real workload, so this repository makes no combined 1000× claim.

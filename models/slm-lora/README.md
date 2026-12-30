@@ -15,8 +15,9 @@ base-model path. This adapter is also published in the Hugging Face model repo
 ## Attach to the base model
 
 dgate attaches the adapter automatically with `PeftModel.from_pretrained` when
-`DGATE_SLM_BASE` and `DGATE_SLM_ADAPTER` are set (defaults after `./setup.sh`
-are `models/Qwen3.5-0.8B` and `models/slm-lora`). To attach it manually:
+`DGATE_SLM_BASE` and `DGATE_SLM_ADAPTER` are set. The CLI defaults to
+`models/Qwen3.5-0.8B` and `models/slm-lora`; the gateway requires the paths to
+be set in `.env` or its JSON config. To attach it manually:
 
 ```python
 from peft import PeftModel

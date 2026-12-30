@@ -3,10 +3,13 @@
 All internal benchmark numbers below were refreshed after
 the hardening pass and the SLM unknown-label fallback using taxonomy v5.1.4.
 No sealed data was read. No model was retrained or quantized. dev500 was used
-for error analysis and is not a clean holdout. edge and holdout were not used
-for training or tuning. Public samples were used only as an outside check.
+for error analysis and is not a clean holdout. edge had no training or
+threshold tuning. holdout_expanded was used for error analysis to add five
+missing PII types, so it is error-analysis-exposed rather than untouched; no
+training, rules or thresholds were tuned on it. Public samples were used only
+as an outside check.
 
-Measurement environment: existing  artifacts were produced in
+Measurement environment: existing artifacts were produced in
 the DGX Spark workspace: NVIDIA DGX Spark, aarch64, 20 logical CPUs
 (Cortex-X925/A725), 121 GiB RAM, NVIDIA GB10 (driver 580.178.04), Linux
 7.0.0-1019-nvidia, Ubuntu 24.04.5 LTS, Python 3.14.9. These earlier JSON artifacts
@@ -22,7 +25,7 @@ the product is dgate.
 | large160 | 160 rows / 120 scored spans | New synthetic 2 to 128 KB developer benchmark | `scripts/bench_large.py` (generated under `data/generated/`, gitignored) |
 | dev500 | 500 rows / 352 scored spans (manifest 433 raw; 81 INJECTION excluded) | Synthetic developer benchmark used for error analysis | `data/dev500/` |
 | edge | 544 rows / 312 scored spans | External transfer and threshold sweep | Local archive `archive/v4.5/data/eval/edge/edge.jsonl` |
-| holdout_expanded | 70 rows / 500 spans | Independent external OPF holdout | Local archive `local-only archive holdout file` |
+| holdout_expanded | 70 rows / 500 spans | External OPF check; error-analysis exposed, not untouched | Local archive `local-only archive holdout file` |
 | public samples | 100 to 300 rows each | Exploratory outside checks, not tuned | See public benchmark section and `results/public-bench.json` |
 
 External data sets are not copied into this repository.
@@ -234,7 +237,7 @@ Measured p95 is 0.006/0.094/0.186 s for secret fast-block and
   16 KB prompt. Hits 2, cold lookups 18, stores 18. Only validated findings are
   stored. Malformed or incomplete output fails closed and is never cached.
   Rows with unknown SLM type labels are also not cached.
-- Gateway live cache test from : 18 ainxt prompts produced 38
+- Gateway live cache test: 18 ainxt prompts produced 38
   audit events, 36 with `cache_prefix_messages > 0`. Context cache had 28
   prefix and 6 exact hits, skipping 64,993 chars. SLM window cache had 7 hits
   and M1 score cache had 1 hit. A dedicated 3-call exact and append test went
@@ -270,7 +273,7 @@ This avoids copying external data with licence constraints, keeps the sealed
 set untouched and lets us measure latency at fixed sizes. The external edge
 and holdout sets provide transfer checks from earlier work.
 
-## Public benchmark smoke tests ()
+## Public benchmark smoke tests
 
 Small public samples were evaluated as an outside check. Raw prompts stay
 under `/tmp/opencode/public-bench` and are not committed. Only aggregate
@@ -346,7 +349,7 @@ Operating docs: [ABOUT.md](ABOUT.md), [USABILITY.md](USABILITY.md),
 [IMPACT.md](IMPACT.md), [SUBMISSION.md](SUBMISSION.md) and
 [../open-data/slm/](../open-data/slm/).
 
-Tests: 370 passed (13 tokenizer-gated corpus tests skip without the local Qwen tokenizer). Coverage includes `serve/tests/test_pramaan_layer.py`,
+Tests: 390 passed (13 tokenizer-gated corpus tests skip without the local Qwen tokenizer). Coverage includes `serve/tests/test_pramaan_layer.py`,
 `test_gateway_hardening.py`, `test_gateway_parity.py`,
 `test_hierarchy.py`, `test_context_cache.py`, `test_mobert8_adapter.py`,
 `test_mobert8_cache_robustness.py`, `eval/tests/test_robustness.py`,
@@ -371,6 +374,9 @@ the core suites.
 - Mobert8 `headtail` adds a centred middle sample; prompts much longer than
   about three times `max_len` extend beyond the head, middle and tail samples.
   `window` covers every token at higher cost.
+- holdout_expanded was used to identify the five missing PII types; it is
+  error-analysis-exposed rather than an untouched holdout. No training, rules
+  or thresholds were tuned on it.
 - OPF ft2 weights are not on disk. OPF dev500 and large160 use the base
   checkpoint. The `drawio` export CLI is absent, so diagrams are validated
   XML; two PNG exports exist (architecture.png, context-cache.png) and

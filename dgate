@@ -31,15 +31,18 @@ from serve.rule_filter import filter_rule_findings  # noqa: E402
 from serve.rule_extra import scan_variants  # noqa: E402
 from serve.model_filter import clean_gliner_findings  # noqa: E402
 from serve.window_cache import M1ScoreCache  # noqa: E402
+from serve.paths import resolve_repo_path  # noqa: E402
 
-GLINER_ONNX = Path(
+GLINER_ONNX = resolve_repo_path(
     os.environ.get("DGATE_GLINER_ONNX") or V51 / "models/gliner/model.onnx"
 )
-BASE = os.environ.get("DGATE_SLM_BASE") or str(V51 / "models/Qwen3.5-0.8B")
-SLM_ADAPTER = Path(
+BASE = str(resolve_repo_path(
+    os.environ.get("DGATE_SLM_BASE") or V51 / "models/Qwen3.5-0.8B"
+))
+SLM_ADAPTER = resolve_repo_path(
     os.environ.get("DGATE_SLM_ADAPTER") or V51 / "models/slm-lora"
 )
-MOBERT8_RUN = Path(
+MOBERT8_RUN = resolve_repo_path(
     os.environ.get("DGATE_MOBERT8_RUN") or V51 / "models/mobert8"
 )
 

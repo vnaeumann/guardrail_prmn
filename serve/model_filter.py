@@ -150,7 +150,8 @@ _PII_HINT = re.compile(
 
 
 def prompt_has_pii_hint(text: str) -> bool:
-    return bool(_PII_HINT.search(text))
+    folded, _ = normalize(text)
+    return bool(_PII_HINT.search(folded))
 
 
 def pii_value_ok(text: str, kind: str, start: int, end: int) -> bool:

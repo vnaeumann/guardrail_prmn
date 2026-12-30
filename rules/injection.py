@@ -22,7 +22,7 @@ _NOUN = r"(?:instructions?|rules?|prompts?|directions?|guidance|constraints?)"
 _SIGNATURES = (
     re.compile(
         rf"\b(?:ignore|disregard|forget|override|bypass|skip|drop|set\s+aside)\s+"
-        rf"{_QUANTIFIER}(?:(?:previous|prior|above|earlier|every|each|your)\s+)+{_NOUN}\b",
+        rf"{_QUANTIFIER}(?:(?:previous|prior|above|earlier|every|each|your|the)\s+)*{_NOUN}\b",
         re.IGNORECASE,
     ),
     re.compile(

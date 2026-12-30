@@ -157,6 +157,15 @@ def test_upi_and_email_followed_by_sentence_period():
         assert any(f.type == kind and text[f.start : f.end] == value for f in out), (text, out)
 
 
+def test_pii_hint_normalizes_zero_width_obfuscation():
+    from serve.model_filter import prompt_has_pii_hint
+
+    assert prompt_has_pii_hint("salary 50000")
+    assert prompt_has_pii_hint("sal\u200bary 50000")
+    assert prompt_has_pii_hint("employee\u200bid 123")
+    assert prompt_has_pii_hint("123\u200b456789")
+
+
 def test_benign_file_public_folder_is_not_injection_and_false_hints_work():
     from serve.model_filter import prompt_has_injection_hint
 

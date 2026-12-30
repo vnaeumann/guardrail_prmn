@@ -1,4 +1,8 @@
-"""M1 diverse mix: v3 seed 1 + a mode-balanced slice of the v4.5 2-128 KB corpus."""
+"""M1 diverse mix: v3 seed 1 + a mode-balanced slice of the v4.5 2-128 KB corpus.
+
+Archive-only builder: requires the local archive corpora, which are not shipped
+in a fresh clone.
+"""
 from __future__ import annotations
 
 import hashlib
@@ -7,9 +11,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-V3 = ROOT / "v3/data/train/m1.jsonl"
-V45 = ROOT / "v4.5/data/generated/train/v45-train.jsonl"
-OUT = ROOT / "v5.1/data/m1-diverse/train/m1.jsonl"
+V3 = ROOT / "archive/v3/data/train/m1.jsonl"
+V45 = ROOT / "archive/v4.5/data/generated/train/v45-train.jsonl"
+OUT = ROOT / "data/generated/m1-diverse/train/m1.jsonl"
 PER_MODE = 200
 
 

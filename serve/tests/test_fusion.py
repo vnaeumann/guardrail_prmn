@@ -154,9 +154,47 @@ def test_coarse_gliner_secret_label_residue_masks_without_blocking():
     out = fuse(text, findings, MEDIUM, costs=COSTS)
     assert out["action"] == "mask"
     assert [(f["type"], f["start"], f["end"]) for f in out["findings"]] == [
-        ("GSTIN", 6, len(text))
+        ("PII", 0, 6), ("GSTIN", 6, len(text))
     ]
-    assert out["masked_text"] == "<GSTIN>"
+    assert out["masked_text"] == "<PII><GSTIN>"
+
+
+def test_coarse_gliner_secret_only_forced_mask_is_not_allowed():
+    text = "password: secret123"
+    findings = [
+        {"type": "SECRET", "start": 0, "end": len(text), "detector": "gliner:pii_spans"}
+    ]
+    out = fuse(text, findings, MEDIUM, costs=COSTS)
+    assert out["action"] == "mask"
+    assert out["masked_text"] == "<PII>"
+    assert [(f["type"], f["start"], f["end"]) for f in out["findings"]] == [
+        ("PII", 0, len(text))
+    ]
+
+
+def test_overlong_model_secret_is_not_silently_allowed():
+    text = "x" * 5000
+    out = fuse(
+        text,
+        [{"type": "SECRET", "start": 0, "end": len(text), "detector": "slm:slm"}],
+        MEDIUM,
+        costs=COSTS,
+    )
+    assert out["action"] == "block"
+    assert out["findings"]
+
+
+def test_kind_field_whitespace_is_normalized():
+    text = "ABCDE1234F"
+    out = fuse(
+        text,
+        [{"type": "PAN", "kind": " PII ", "start": 0, "end": len(text),
+          "detector": "rule:pan"}],
+        MEDIUM,
+        costs=COSTS,
+    )
+    assert out["action"] == "mask"
+    assert out["findings"][0]["type"] == "PAN"
 
 
 def test_gliner_secret_residue_with_real_token_still_blocks():

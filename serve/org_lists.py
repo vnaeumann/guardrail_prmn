@@ -17,7 +17,7 @@ from .render import ORG_TYPE, find_org_spans
 
 ORG_HOST_TYPE = "ORG_HOST"
 _HOST_TOKEN_RE = re.compile(
-    r"(?<![A-Za-z0-9.-])[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?(?![A-Za-z0-9.-])"
+    r"(?<![A-Za-z0-9.-])[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?\.?(?![A-Za-z0-9.-])"
 )
 _HOST_RE = re.compile(r"^(?:\*\.)?[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?$")
 _LITERAL_TASK_RE = re.compile(
@@ -141,11 +141,9 @@ class OrgLists:
         spans.sort(key=lambda item: (item[0], -item[1], item[2]))
         merged: list[tuple[int, int, str]] = []
         for start, end, kind in spans:
-            if merged and start < merged[-1][1]:
-                prev_start, prev_end, prev_kind = merged[-1]
-                # Prefer codename/customer kind over host kind on overlap.
-                keep_kind = prev_kind if prev_kind != ORG_HOST_TYPE else kind
-                merged[-1] = (prev_start, max(prev_end, end), keep_kind)
+            if merged and start < merged[-1][1] and merged[-1][2] == kind:
+                prev_start, prev_end, _ = merged[-1]
+                merged[-1] = (prev_start, max(prev_end, end), kind)
             else:
                 merged.append((start, end, kind))
         return merged

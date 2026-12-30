@@ -1258,7 +1258,7 @@ def stats(rows: list[dict]) -> dict:
             buckets["gt_128k"] += 1
     return {
         "rows": len(rows),
-        "sha256": hashlib.sha256(
+        "content_sha256": hashlib.sha256(
             "".join(r["text_sha256"] for r in rows).encode()
         ).hexdigest(),
         "by_slice": dict(sorted(by_slice.items())),
@@ -1284,6 +1284,9 @@ def main(argv: list[str] | None = None) -> int:
     manifest = stats(rows)
     manifest["seed"] = SEED
     manifest["path"] = str(OUT.relative_to(ROOT))
+    raw = OUT.read_bytes()
+    manifest["file_sha256"] = hashlib.sha256(raw).hexdigest()
+    manifest["file_bytes"] = len(raw)
     MANIFEST.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(manifest, indent=2, sort_keys=True))
     return 0

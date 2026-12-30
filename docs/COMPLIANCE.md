@@ -88,8 +88,10 @@ classification and DPDP timing.
   `data/generated/`; only compact metrics are committed.
 - **No sealed data.** No sealed data is read, and no model was retrained or
   quantized for the current measured refresh.
-- **No tuning on external sets.** edge and holdout_expanded are external
-  checks and were not used for training or tuning. Public smoke samples were
+- **No external training or threshold tuning.** edge had no training or
+  threshold tuning. holdout_expanded was used for error analysis to add five
+  canonical PII types, so it is error-analysis-exposed rather than untouched;
+  no training, rules or thresholds were tuned on it. Public smoke samples were
   used only as an outside check and kept outside the repository.
 - **Open data licence.** Synthetic SLM training and validation windows are
   released under `open-data/slm/` with a manifest, CC-BY-4.0 licence and

@@ -14,6 +14,8 @@ From the repository root, one command creates the virtual environment, installs 
 For rules-only setup without downloading models:
 
 ```bash
+./setup.sh --rules-only
+# or manually:
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 make test
@@ -28,7 +30,7 @@ Runtime dependencies are `pyyaml`, `numpy` and `cryptography`. Model extras are
 ## Configure model paths
 
 `./setup.sh` downloads the runtime models into `models/` automatically. The
-defaults used by the CLI and gateway are:
+CLI and benchmark scripts default to these paths:
 
 ```bash
 export DGATE_GLINER_ONNX=models/gliner/model.onnx
@@ -37,7 +39,9 @@ export DGATE_SLM_ADAPTER=models/slm-lora
 export DGATE_MOBERT8_RUN=models/mobert8
 ```
 
-Override any path in the environment or `.env` when models live elsewhere.
+The gateway defaults to rules-only unless those paths are set in `.env` or the
+JSON config. Override any path in the environment or `.env` when models live
+elsewhere.
 dgate attaches the LoRA adapter to the Qwen3.5-0.8B base with PEFT
 (`PeftModel.from_pretrained`) when both `DGATE_SLM_BASE` and
 `DGATE_SLM_ADAPTER` are set. See

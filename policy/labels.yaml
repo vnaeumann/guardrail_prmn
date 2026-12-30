@@ -99,6 +99,31 @@ detectors:
   - rule:credential_prefix
   - rule:confidential_list
   - rule:injection_phrase
+  - rule:hex_secret_context
+  - rule:b64_secret_context
+  - rule:jwt_context
+  - rule:iban_context
+  - rule:credential_url
+  - rule:customer_uuid_context
+  - rule:customer_id_context
+  - rule:dob_context
+  - rule:ckyc_context_wide
+  - rule:epic_context_wide
+  - rule:uan_context_wide
+  - rule:customer_event_context
+  - rule:public_ip
+  - rule:aadhaar_dotted_context
+  - rule:otp_context
+  - rule:pin_context
+  - rule:bearer_token
+  - rule:phone_us
+  - rule:phone_in_flex
+  - rule:aadhaar_raw
+  - rule:dl_flex
+  - rule:ifsc_flex
+  - rule:upi_flex
+  - rule:email_flex
+  - rule:injection_phrase_extra
   - mobert8:safety
   - mobert8:injection
   - mobert8:confidential

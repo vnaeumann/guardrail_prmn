@@ -748,7 +748,7 @@
           "strict_f1": 0.53125
         }
       },
-      "checkpoint": "/tmp/opencode/opf-model/original",
+      "checkpoint": "opf-model/original (local external checkpoint)",
       "errors": [],
       "latency": {
         "all": {

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 
 import yaml
@@ -65,3 +66,16 @@ def test_labels_yaml_matches_taxonomy_and_heads():
         assert len(labels["heads"][head]) == NUM_LABELS[HEADS.index(head)]
     assert "gliner:pii_spans" in labels["detectors"]
     assert "slm:slm" in labels["detectors"]
+    root = POLICY.parent
+    emitted = set()
+    for source in (
+        root / "rules/india.py",
+        root / "rules/secrets.py",
+        root / "rules/injection.py",
+        root / "rules/confidential.py",
+        root / "serve/rule_extra.py",
+    ):
+        emitted.update(
+            re.findall(r'"(rule:[a-zA-Z0-9_]+)"', source.read_text(encoding="utf-8"))
+        )
+    assert emitted <= set(labels["detectors"]), sorted(emitted - set(labels["detectors"]))

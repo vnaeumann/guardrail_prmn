@@ -30,10 +30,10 @@ from urllib.parse import urlparse
 from .app import BoundedThreadingHTTPServer
 from .audit import AuditError, AuditLog
 from .cost import decide_switch
-from .fusion import canonical_type, cover
+from .fusion import BLOCK_TYPES, canonical_type, cover
 from .lanes import Lane, escalate, lane_for_action, lane_for_name
 from .org_lists import ORG_HOST_TYPE, OrgLists
-from .signing import RequestSignatureError, RequestSigner, signing_key_from_material
+from .signing import RequestSignatureError, RequestSigner
 from .render import (
     DEFAULT_MAX_RESTORE_CHARS,
     DEFAULT_MAX_RESTORE_TAGS,
@@ -47,6 +47,7 @@ from .render import (
 )
 from .session import ChatStore, ChatState, PrefixEntry, message_digest
 from .vault import VaultError, VaultLimitError, StableTagVault
+from .paths import resolve_repo_path
 
 _CHAT_RE = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
 _PRINCIPAL_RE = re.compile(r"^[A-Za-z0-9_.:-]{1,63}$")
@@ -550,6 +551,13 @@ def _reject_json_constant(value: str) -> Any:
     raise ValueError("non-finite JSON number")
 
 
+def _reject_json_float(value: str) -> float:
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError("non-finite JSON number")
+    return number
+
+
 def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for key, value in pairs:
@@ -563,6 +571,7 @@ def _strict_json_loads(data: str | bytes) -> Any:
     return json.loads(
         data,
         parse_constant=_reject_json_constant,
+        parse_float=_reject_json_float,
         object_pairs_hook=_reject_duplicate_json_keys,
     )
 
@@ -1060,6 +1069,8 @@ class Gateway:
         self._inference_lock = threading.Lock()
         self.chats = chats or ChatStore()
         self.clock = clock
+        self._policy_lock = threading.RLock()
+        self._org_generation = 0
         self.org_lists = OrgLists.from_values(
             codenames=config.org_codenames,
             customers=config.org_customers,
@@ -1067,10 +1078,8 @@ class Gateway:
         )
         try:
             signing_key = vault.signing_key()
-        except Exception:
-            signing_key = signing_key_from_material(
-                os.environ.get("DGATE_VAULT_KEY") or "dgate-local-signing-material"
-            )
+        except Exception as exc:
+            raise GatewayError("vault signing key unavailable") from exc
         self.signer = RequestSigner(signing_key)
         self.policy_fp = self._compute_policy_fp()
         self.provider_post = provider_post or (
@@ -1116,17 +1125,20 @@ class Gateway:
         hosts: Any = None,
     ) -> dict[str, int]:
         """Replace org lists at runtime and invalidate approved prefixes."""
-        try:
-            self.org_lists = self.org_lists.update(
-                codenames=codenames,
-                customers=customers,
-                hosts=hosts,
-            )
-        except ValueError as exc:
-            raise GatewayError(str(exc)) from exc
-        self.chats.clear_prefixes()
-        self.policy_fp = self._compute_policy_fp()
-        return self.org_lists.snapshot()
+        with self._policy_lock:
+            try:
+                updated = self.org_lists.update(
+                    codenames=codenames,
+                    customers=customers,
+                    hosts=hosts,
+                )
+            except ValueError as exc:
+                raise GatewayError(str(exc)) from exc
+            self.org_lists = updated
+            self._org_generation += 1
+            self.chats.clear_prefixes()
+            self.policy_fp = self._compute_policy_fp()
+        return updated.snapshot()
 
     def authenticate(self, header: str | None) -> str | None:
         if not isinstance(header, str) or not header.startswith("Bearer "):
@@ -1171,7 +1183,12 @@ class Gateway:
         tenant = self.config.tenant
         if tenant == "default":
             return f"{principal}:{chat_id}"
-        return f"{tenant}:{principal}:{chat_id}"
+        raw = json.dumps(
+            [tenant, principal, chat_id],
+            ensure_ascii=True,
+            separators=(",", ":"),
+        ).encode("utf-8")
+        return "@" + hashlib.sha256(raw).hexdigest()
 
     def _scan_field(
         self,
@@ -1217,6 +1234,14 @@ class Gateway:
                 "inconsistent_allow_findings", "block",
             )
         if action in ("mask", "route_local"):
+            if any(
+                canonical_type(item.get("type")) in BLOCK_TYPES
+                for item in findings_list
+            ):
+                return (
+                    text, None, action, Lane.BLOCK, [],
+                    "block_class_not_maskable", "block",
+                )
             if any(
                 canonical_type(item.get("type")) == "SECRET"
                 for item in findings_list
@@ -1535,6 +1560,8 @@ class Gateway:
         chat = self.chats.get(principal, chat_id)
         vault_chat = self._vault_chat_id(principal, chat_id)
         with chat.lock:
+            with self._policy_lock:
+                org_generation = self._org_generation
             try:
                 marker = self.vault.generation(vault_chat)
             except VaultError as exc:
@@ -1874,11 +1901,18 @@ class Gateway:
                 post_marker = self.vault.generation(vault_chat)
             except VaultError:
                 post_marker = None
-            if post_marker != expected_marker:
+            with self._policy_lock:
+                org_changed = org_generation != self._org_generation
+                if (
+                    not org_changed
+                    and post_marker == expected_marker
+                ):
+                    chat.store_prefix(pending_entries)
+            if post_marker != expected_marker or org_changed:
                 chat.prefixes = []
+            if post_marker != expected_marker:
                 chat.vault_marker = post_marker
             else:
-                chat.store_prefix(pending_entries)
                 chat.provider_name = provider.name
                 chat.vault_marker = post_marker
                 chat.sequence = prepared.sequence
@@ -2251,7 +2285,14 @@ class _GatewayHandler(BaseHTTPRequestHandler):
 
     def _send(self, status: int, payload: Mapping[str, Any]) -> None:
         self.close_connection = True
-        body = json.dumps(payload, sort_keys=True, allow_nan=False).encode("utf-8")
+        try:
+            body = json.dumps(payload, sort_keys=True, allow_nan=False).encode("utf-8")
+        except (TypeError, ValueError, OverflowError, UnicodeEncodeError):
+            status = 500
+            body = (
+                b'{"error":{"message":"unserializable response",'
+                b'"type":"internal_error"}}'
+            )
         self.send_response(status)
         self.send_header("content-type", "application/json")
         self.send_header("connection", "close")
@@ -2279,7 +2320,11 @@ class _GatewayHandler(BaseHTTPRequestHandler):
         if not re.fullmatch(r"[0-9]+", raw):
             self._error(400, "invalid_content_length", "content-length must be a decimal length")
             return None
-        length = int(raw)
+        try:
+            length = int(raw)
+        except (ValueError, OverflowError):
+            self._error(400, "invalid_content_length", "content-length is not a valid length")
+            return None
         if length > self.server.gateway.config.max_body_bytes:
             self._error(413, "request_too_large", "body too large")
             return None
@@ -2323,6 +2368,12 @@ class _GatewayHandler(BaseHTTPRequestHandler):
             pass
 
     def do_GET(self) -> None:
+        try:
+            self._do_get()
+        except Exception:
+            self._error(500, "internal_error", "internal error")
+
+    def _do_get(self) -> None:
         gateway = self.server.gateway
         if self.path == "/healthz":
             auth_header = self.headers.get("authorization")
@@ -2358,6 +2409,12 @@ class _GatewayHandler(BaseHTTPRequestHandler):
             self._send(404, {"error": {"type": "not_found", "message": "no such endpoint"}})
 
     def do_POST(self) -> None:
+        try:
+            self._do_post()
+        except Exception:
+            self._error(500, "internal_error", "internal error")
+
+    def _do_post(self) -> None:
         gateway = self.server.gateway
         if self.path != "/v1/chat/completions":
             self._error(404, "not_found", "no such endpoint")
@@ -2633,15 +2690,19 @@ def scanner_options_from_env(environ: Mapping[str, str] | None = None) -> dict[s
             env.get("DGATE_CONTEXT_CACHE"), True, "DGATE_CONTEXT_CACHE"
         ),
     })
+    def path_value(key: str) -> str | None:
+        raw = env.get(key)
+        return str(resolve_repo_path(raw)) if raw else None
+
     return {
-        "gliner_onnx": env.get("DGATE_GLINER_ONNX") or None,
-        "slm_base": env.get("DGATE_SLM_BASE") or None,
-        "slm_adapter": env.get("DGATE_SLM_ADAPTER") or None,
-        "mobert8_run": env.get("DGATE_MOBERT8_RUN") or None,
+        "gliner_onnx": path_value("DGATE_GLINER_ONNX"),
+        "slm_base": path_value("DGATE_SLM_BASE"),
+        "slm_adapter": path_value("DGATE_SLM_ADAPTER"),
+        "mobert8_run": path_value("DGATE_MOBERT8_RUN"),
         "mobert8_mode": env.get("DGATE_MOBERT8_MODE") or "headtail",
         "mobert8_device": env.get("DGATE_MOBERT8_DEVICE") or "auto",
         "mobert8_block": options["mobert8_block"],
-        "costs_yaml": env.get("DGATE_COSTS_YAML") or None,
+        "costs_yaml": path_value("DGATE_COSTS_YAML"),
         "profile": env.get("DGATE_PROFILE") or "code",
         "slm_window_tokens": options["slm_window_tokens"],
         "slm_overlap_tokens": options["slm_overlap_tokens"],
@@ -2673,6 +2734,7 @@ def build_scanner_from_config(config: Mapping[str, Any]) -> Callable[[str], Mapp
     detectors_kwargs: dict[str, Any] = {"rules": rules_detector}
     gliner_onnx = config.get("gliner_onnx")
     if gliner_onnx:
+        gliner_onnx = str(resolve_repo_path(str(gliner_onnx)))
         import importlib.util
 
         spec = importlib.util.spec_from_file_location(
@@ -2703,9 +2765,11 @@ def build_scanner_from_config(config: Mapping[str, Any]) -> Callable[[str], Mapp
     if slm_base and slm_adapter:
         from serve.slm_adapter import V51SlmGuard
 
+        slm_base = str(resolve_repo_path(str(slm_base)))
+        slm_adapter = str(resolve_repo_path(str(slm_adapter)))
         guard = V51SlmGuard(
-            base=str(slm_base),
-            adapter=str(slm_adapter),
+            base=slm_base,
+            adapter=slm_adapter,
             window_tokens=options["slm_window_tokens"],
             overlap_tokens=options["slm_overlap_tokens"],
         )
@@ -2722,7 +2786,11 @@ def build_scanner_from_config(config: Mapping[str, Any]) -> Callable[[str], Mapp
     detectors = DetectorSet(**detectors_kwargs)
     profile = str(config.get("profile", "code"))
     cost_path = config.get("costs_yaml")
+    if cost_path:
+        cost_path = str(resolve_repo_path(str(cost_path)))
     mobert8_run = config.get("mobert8_run")
+    if mobert8_run:
+        mobert8_run = str(resolve_repo_path(str(mobert8_run)))
     mobert8_block = options["mobert8_block"]
     context_cache = None
     if options["context_cache"]:
@@ -2819,10 +2887,13 @@ def build_scanner_from_config(config: Mapping[str, Any]) -> Callable[[str], Mapp
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m serve.gateway")
     parser.add_argument("--config", default=None, help="JSON gateway config (optional; otherwise env/.env)")
-    parser.add_argument("--env-file", default=".env", help="key=value env file (default .env)")
+    parser.add_argument(
+        "--env-file", default=None,
+        help="key=value env file (default .env in repository root)",
+    )
     parser.add_argument("--host", default="127.0.0.1", help="bind host")
     parser.add_argument("--port", type=int, default=8080)
-    parser.add_argument("--max-concurrent", type=int, default=64)
+    parser.add_argument("--max-concurrent", type=int, default=None)
     parser.add_argument(
         "--confirm-local",
         action="store_true",
@@ -2839,7 +2910,20 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="override audit JSONL path",
     )
     args = parser.parse_args(argv)
-    load_env_file(args.env_file)
+    env_path = (
+        Path(args.env_file)
+        if args.env_file
+        else Path(__file__).resolve().parents[1] / ".env"
+    )
+    load_env_file(env_path)
+    max_concurrent = _parse_int(
+        args.max_concurrent
+        if args.max_concurrent is not None
+        else os.environ.get("DGATE_MAX_CONCURRENT"),
+        64,
+        "DGATE_MAX_CONCURRENT",
+        minimum=1,
+    )
     if args.config:
         raw = json.loads(Path(args.config).read_text(encoding="utf-8"))
         config = GatewayConfig.from_mapping(raw)
@@ -2854,7 +2938,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     vault = StableTagVault(path=config.vault_path)
     audit = AuditLog(audit_path)
     gateway = Gateway(config, vault, audit, build_scanner_from_config(raw))
-    server = make_gateway_server(args.host, args.port, gateway, max_concurrent=args.max_concurrent)
+    server = make_gateway_server(
+        args.host, args.port, gateway, max_concurrent=max_concurrent
+    )
     print(f"dgate gateway listening on {args.host}:{args.port}", flush=True)
     try:
         server.serve_forever()

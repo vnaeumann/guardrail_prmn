@@ -16,8 +16,13 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
-models = ["onnxruntime>=1.20", "transformers>=4.48", "gliner>=0.2.30"]
-slm = ["torch>=2.4", "transformers>=4.48", "peft>=0.14", "accelerate>=1"]
+models = [
+  "onnxruntime>=1.20",
+  "transformers>=4.57",
+  "gliner>=0.2.30",
+  "huggingface_hub>=0.23",
+]
+slm = ["torch>=2.4", "transformers>=4.57", "peft>=0.22", "accelerate>=1"]
 
 [project.scripts]
 dgate-gateway = "serve.gateway:main"

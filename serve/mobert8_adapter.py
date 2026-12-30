@@ -183,7 +183,9 @@ class Mobert8Scorer:
             raise ValueError("max_len must be >=32 and 0 < stride < max_len")
         if int(batch) <= 0:
             raise ValueError("batch must be positive")
-        self.run_dir = Path(run_dir)
+        self.run_dir = Path(run_dir).expanduser()
+        if not self.run_dir.is_absolute():
+            self.run_dir = Path(__file__).resolve().parents[1] / self.run_dir
         self.mode = mode
         self.batch = max(1, int(batch))
         self.max_len = int(max_len)

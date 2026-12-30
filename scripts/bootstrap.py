@@ -7,10 +7,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from serve.paths import artifact_complete, artifact_path  # noqa: E402
+
 HF_MODEL_REPO = "vnaemann/guardrail_prmn"
+HF_MODEL_REVISION = "f8b87f781edf7ce51e7a9e02bc25ffbf09324656"
 HF_BASE_REPO = "Qwen/Qwen3.5-0.8B"
-# The old 349 MB int8 export collapsed GLiNER span recall; full export is ~1.1 GB.
-GLINER_FULL_MIN_BYTES = 1_000_000_000
+HF_BASE_REVISION = "2fc06364715b967f1860aea9cf38778875588b17"
 
 
 def _require_hf():
@@ -35,28 +40,29 @@ def download_models(root: Path = ROOT, snapshot_download=None) -> list[str]:
     # Skip folders whose required files already exist so setup is idempotent
     # and does not write through pre-existing local symlinks.
     patterns: list[str] = []
-    gliner_model = models_dir / "gliner/model.onnx"
-    if not gliner_model.exists() or gliner_model.stat().st_size < GLINER_FULL_MIN_BYTES:
+    if not artifact_complete("gliner", root=root):
         patterns.append("gliner/*")
-    if not (models_dir / "mobert8/onnx/export.json").exists():
+    if not artifact_complete("mobert8", root=root):
         patterns.append("mobert8/*")
-    if not (models_dir / "slm-lora/adapter_model.safetensors").exists():
+    if not artifact_complete("adapter", root=root):
         patterns.append("slm-lora/*")
     if patterns:
         snapshot_download(
             repo_id=HF_MODEL_REPO,
             repo_type="model",
+            revision=HF_MODEL_REVISION,
             local_dir=str(models_dir),
             allow_patterns=patterns,
         )
         downloaded.append(HF_MODEL_REPO)
 
     # Base Qwen model is public on Hugging Face and kept separate from the adapter.
-    base_dir = models_dir / "Qwen3.5-0.8B"
-    if not (base_dir / "config.json").exists():
+    base_dir = artifact_path("qwen", root=root)
+    if not artifact_complete("qwen", root=root):
         snapshot_download(
             repo_id=HF_BASE_REPO,
             repo_type="model",
+            revision=HF_BASE_REVISION,
             local_dir=str(base_dir),
         )
         downloaded.append(HF_BASE_REPO)

@@ -16,12 +16,11 @@ decisions that change the product contract.
 | Lanes | `serve/lanes.py` | Upgrade-only `CLEAN < MASK < LOCAL < BLOCK` |
 | Gateway policy | `serve/gateway.py`, `.env.example`, `docs/gateway.example.json` | Auth, provider allowlists, lanes, org controls, restore, egress, audit and confirmation |
 | Model gates | `serve/cascade.py`, `policy/models.yaml` | Rules first; fast block skips models; Mobert8 is hint-only by default unless `--mobert8-block` or `DGATE_MOBERT8_BLOCK=1`; SLM runs through the hierarchical gate |
-| Org lists | `policy/confidential.yaml`, `policy/allowlist.yaml`, `DGATE_ORG_CODENAMES`, admin-managed customer/internal-host lists | Organization vocabulary and routing controls with original-offset preservation and literal-aware LOCAL routing |
+| Org lists | `policy/confidential.yaml`, `DGATE_ORG_CODENAMES`, admin-managed customer/internal-host lists | Organization vocabulary and routing controls with original-offset preservation and literal-aware LOCAL routing |
 
 `policy/costs.yaml` states that its values are illustrative placeholders for
 sensitivity analysis; product and compliance owners supply the real matrix.
-`policy/allowlist.yaml` and `policy/confidential.yaml` are configuration-only
-and hold names, not secrets.
+`policy/confidential.yaml` is configuration-only and holds names, not secrets.
 
 ## Decision rights and open decisions
 
@@ -75,10 +74,12 @@ closed until the deployment owner supplies explicit values.
 
 - **No sealed data.** The sealed set is not read without final candidate
   sign-off.
-- **No tuning on evaluation sets.** Training does not use dev500, edge or
-  holdout sets. dev500 is synthetic and used for error analysis; edge and
-  holdout_expanded are external checks; public samples are outside checks kept
-  outside the repository.
+- **No training on evaluation sets.** Training does not use dev500, edge or
+  holdout sets. dev500 is synthetic and used for error analysis; edge had no
+  threshold tuning; holdout_expanded was used to add five canonical PII types,
+  so it is error-analysis-exposed rather than untouched and had no training,
+  rule or threshold tuning; public samples are outside checks kept outside the
+  repository.
 - **No retraining hidden in results.** The current results refresh did not
   retrain or quantize a model.
 - **Synthetic values only.** dev500 and large160 contain fabricated values.
@@ -87,9 +88,9 @@ closed until the deployment owner supplies explicit values.
 - **Open SLM data.** Synthetic SLM training and validation windows are
   released under `open-data/slm/` with a manifest, CC-BY-4.0 licence and
   verifier. No raw values appear in documentation.
-- **Test and CI gate.** `.github/workflows/ci.yml` installs `.[dev]` on
-  Python 3.12 and runs `pytest -q` from the repository root. `make test` runs the
-  same suite locally; 370 tests passed with 46 gateway tests.
+- **Test gate.** `make test` runs `pytest -q` from the repository root; 390
+  tests passed with 53 gateway tests. The local `.github/workflows/ci.yml` is
+  not part of the public GitHub push; run `make test` in CI instead.
 
 ## Gateway and organization controls
 
@@ -112,7 +113,7 @@ closed until the deployment owner supplies explicit values.
 ## Review and reporting
 
 The current measured evidence is recorded in [RESULTS.md](RESULTS.md) and
-[RESULTS.md](RESULTS.md). The measurement environment is recorded
+[BENCHMARK.md](BENCHMARK.md). The measurement environment is recorded
 in [ABOUT.md](ABOUT.md), [ACCOUNTABILITY.md](ACCOUNTABILITY.md),
 [SECURITY_HARDENING.md](SECURITY_HARDENING.md) and
 [SUBMISSION.md](SUBMISSION.md). Open deployment decisions should be resolved

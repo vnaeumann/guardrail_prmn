@@ -1,5 +1,0 @@
-# Config-only allowlist. A name here is never masked.
-# Build the git-author list with scripts/build_allowlist.py; do not learn values
-# from model output.
-names: []
-emails: []

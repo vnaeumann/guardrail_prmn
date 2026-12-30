@@ -241,6 +241,14 @@ class V51SlmGuard(SlmGuard):
             start += 1
             end -= 1
         quote = text[start:end]
+        prefix = re.match(r"^[A-Za-z_][A-Za-z0-9_.-]*\s*[:=](?!/)\s*", quote)
+        if prefix:
+            start += prefix.end()
+            quote = text[start:end]
+        while end - start >= 2 and text[start] == text[end - 1] and text[start] in "\"'`":
+            start += 1
+            end -= 1
+        quote = text[start:end]
         bearer = re.fullmatch(r"(?i)Bearer\s+(\S+)", quote)
         if bearer is not None:
             offset = quote.find(bearer.group(1))
@@ -251,10 +259,6 @@ class V51SlmGuard(SlmGuard):
             return None
         if any(ch.isspace() for ch in quote):
             return None
-        prefix = re.match(r"^[A-Za-z_][A-Za-z0-9_.-]*\s*[:=](?!/)\s*", quote)
-        if prefix:
-            start += prefix.end()
-            quote = text[start:end]
         left, right = start, end
         while left > 0 and re.match(r"[A-Za-z0-9@._:/+\-\u200b]", text[left - 1]):
             left -= 1

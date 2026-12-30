@@ -2,7 +2,8 @@
 
 Mixes the 24k v5.1 M2 rows with free-text spans from the edge and pilot corpora.
 Only NAME, ADDRESS, DOB, CUSTOMER_ID and SECRET are kept; structured IDs stay
-with the rules.
+with the rules. Archive-only builder: requires local archive inputs that are
+not shipped in a fresh clone.
 """
 from __future__ import annotations
 
@@ -14,9 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 FIVE = {"NAME", "ADDRESS", "DOB", "CUSTOMER_ID", "SECRET"}
 SOURCES = [
-    ("m2", ROOT / "v5.1/data/m2/data/train/m2.jsonl"),
-    ("edge", ROOT / "v5.1/data/edge/edge.jsonl"),
-    ("pilot", ROOT / "v5.1/data/pilot/pilot.jsonl"),
+    ("m2", ROOT / "archive/v5.1/data/m2/data/train/m2.jsonl"),
+    ("edge", ROOT / "archive/v5.1/data/edge/edge.jsonl"),
+    ("pilot", ROOT / "archive/v5.1/data/pilot/pilot.jsonl"),
 ]
 
 
@@ -29,7 +30,7 @@ def free_text(row: dict) -> list[dict]:
 
 
 def main() -> int:
-    out = ROOT / "v5.1/data/m2-edge/data"
+    out = ROOT / "data/generated/m2-edge/data"
     (out / "train").mkdir(parents=True, exist_ok=True)
     (out / "dev").mkdir(parents=True, exist_ok=True)
 

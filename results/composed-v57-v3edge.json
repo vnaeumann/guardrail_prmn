@@ -23,7 +23,7 @@
     "rows_with_pred": 351,
     "rows_with_pred_action": 544
   },
-  "edge": "../v3/data/eval/edge/edge.jsonl",
+  "edge": "archive/v3/data/eval/edge/edge.jsonl",
   "eval_version": "5.1.2",
   "join": {
     "gold_rows": 544,
@@ -36,7 +36,8 @@
   "notes": [
     "spans are fused typed spans, not raw detector output: a span that loses the precedence overlap is masked but not scored",
     "absent prediction sets were not supplied, so they are absent, not zero-detection: mobert8",
-    "only rows covered by at least one prediction set are scored"
+    "only rows covered by at least one prediction set are scored",
+    "Legacy v5.1.2 artifact; its per-layer prediction streams were local and are not committed, and edge path is normalized to the local archive."
   ],
   "params": {
     "bootstrap": 0,

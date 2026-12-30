@@ -27,16 +27,20 @@ repo.
 
 ```bash
 hf download vnaemann/guardrail_prmn --local-dir models \
-  --include "gliner/*" "mobert8/*" "slm-lora/*"
+  --include "gliner/*" --include "mobert8/*" --include "slm-lora/*"
 hf download Qwen/Qwen3.5-0.8B --local-dir models/Qwen3.5-0.8B
 make check-models
 ```
 
-Or use the bootstrap script:
+Or use the bootstrap script (downloads pinned revisions):
 
 ```bash
 .venv/bin/python scripts/bootstrap.py
 ```
+
+The repository's `scripts/bootstrap.py` pins the Hugging Face revisions used
+for setup; pass `--revision <commit>` to `hf download` to reproduce them
+manually.
 
 ## Attach the LoRA adapter
 

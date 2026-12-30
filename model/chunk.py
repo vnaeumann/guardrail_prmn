@@ -69,17 +69,19 @@ def windows(
     total_bytes = len(text.encode())
     out: list[Window] = []
     start = 0
+    previous_end = 0
     while start < len(tokens):
         end = min(start + window_tokens, len(tokens))
-        char_start = 0 if start == 0 else tokens[start][0]
+        if start == 0:
+            byte_start = 0
+        elif overlap_tokens == 0:
+            byte_start = previous_end
+        else:
+            byte_start = len(text[: tokens[start][0]].encode())
         char_end = tokens[end - 1][1]
         byte_end = total_bytes if end == len(tokens) else len(text[:char_end].encode())
-        out.append(
-            Window(
-                start=len(text[:char_start].encode()),
-                end=byte_end,
-            )
-        )
+        out.append(Window(start=byte_start, end=byte_end))
+        previous_end = byte_end
         if end == len(tokens):
             break
         start += step
